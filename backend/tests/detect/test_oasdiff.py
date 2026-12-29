@@ -53,5 +53,5 @@ def test_missing_program_is_a_note(tmp_path: Path) -> None:
 
 
 def test_timeout_is_a_note(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(oasdiff, "TIMEOUT_S", 0.01)
-    assert "did not finish" in run(tmp_path, "").note
+    monkeypatch.setattr(oasdiff, "TIMEOUT_S", 0.5)
+    assert "did not finish" in run(tmp_path, "import time; time.sleep(20)").note
