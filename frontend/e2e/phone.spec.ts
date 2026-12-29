@@ -13,6 +13,16 @@ for (const width of [390, 320]) {
   });
 }
 
+// Linux and some phones use wider letters than Windows.
+test("every screen fits a narrow phone with a wide font", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const address of ADDRESSES) {
+    await open(page, address);
+    await page.evaluate(() => document.documentElement.style.setProperty("--font", "Verdana, 'DejaVu Sans'"));
+    expect(await sidewaysScroll(page), address).toBe(0);
+  }
+});
+
 test("tables become lists that name each value", async ({ page }) => {
   await open(page, "/runs/run_e5rejected");
   const row = page.getByRole("row", { name: /New code matches the new API/ });

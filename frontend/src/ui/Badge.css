@@ -48,3 +48,9 @@
 .badge-accent {
   color: var(--accent);
 }
+
+@media (max-width: 40rem) {
+  .badge {
+    white-space: normal;
+  }
+}
