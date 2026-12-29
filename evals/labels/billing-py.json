@@ -1,0 +1,72 @@
+{
+  "id": "billing-py",
+  "split": "B",
+  "repo": "fixtures/repos/billing-py",
+  "release": {
+    "provider": "stripe",
+    "from_version": "15.6.2",
+    "to_version": "16.0.0",
+    "old": "sdk/stripe-15.6.2-py3-none-any.whl",
+    "new": "sdk/stripe-16.0.0-py3-none-any.whl"
+  },
+  "source": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16",
+  "tests": "pytest",
+  "labels": [
+    {
+      "path": "billing/accounts.py",
+      "label": "edit",
+      "change": "stripe._customer_service:CustomerService.retrieve",
+      "find": "retrieve(customer=customer_id)",
+      "replace": "retrieve(customer_id)"
+    },
+    {
+      "path": "billing/accounts.py",
+      "label": "edit",
+      "change": "stripe._customer_service:CustomerService.update",
+      "find": "update(customer=customer_id, params={\"name\": name})",
+      "replace": "update(customer_id, params={\"name\": name})"
+    },
+    {
+      "path": "billing/accounts.py",
+      "label": "edit",
+      "change": "stripe._payment_intent_service:PaymentIntentService.retrieve",
+      "find": "retrieve(\n            intent=intent_id,\n            params={\"expand\": [\"customer\"]},\n        )",
+      "replace": "retrieve(\n            intent_id,\n            params={\"expand\": [\"customer\"]},\n        )"
+    },
+    {
+      "path": "billing/accounts.py",
+      "label": "flag",
+      "change": "stripe._customer_service:CustomerService.retrieve",
+      "find": "retrieve(**filters)",
+      "why": "The arguments are not visible"
+    },
+    {
+      "path": "billing/accounts.py",
+      "label": "edit",
+      "change": "stripe._reversal:Reversal",
+      "find": "stripe.Reversal",
+      "replace": "stripe.TransferReversal"
+    },
+    {
+      "path": "billing/local.py",
+      "label": "ignore",
+      "change": null,
+      "find": "retrieve(customer=name)",
+      "why": "Our own class"
+    },
+    {
+      "path": "tests/fakes/stripe.py",
+      "label": "ignore",
+      "change": null,
+      "find": "Reversal = TransferReversal",
+      "why": "A stand-in for the SDK"
+    },
+    {
+      "path": "tests/test_billing.py",
+      "label": "ignore",
+      "change": null,
+      "find": "accounts.lookup(customer=\"cus_2\")",
+      "why": "Our own method"
+    }
+  ]
+}

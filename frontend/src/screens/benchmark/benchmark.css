@@ -1,0 +1,99 @@
+.benchmark-about {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.benchmark-notes {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--prose);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.benchmark-detail,
+.benchmark-limits {
+  color: var(--muted);
+}
+
+.benchmark-detail {
+  font-size: var(--size-small);
+  font-weight: 400;
+}
+
+.benchmark-count {
+  font-weight: 600;
+}
+
+.benchmark-wrong {
+  color: var(--bad);
+}
+
+/* The dot at 0% or 100% reaches past the end of the line. */
+.benchmark-plot {
+  display: block;
+  width: calc(100% - 12px);
+  margin-inline: 6px;
+  overflow: visible;
+}
+
+.benchmark-axis {
+  stroke: var(--line);
+}
+
+.benchmark-range {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-opacity: 0.55;
+  stroke-linecap: round;
+}
+
+.benchmark-limit {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 2;
+}
+
+.benchmark-dot {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.benchmark-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.benchmark-key li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40.01rem) {
+  .benchmark-metrics .table {
+    table-layout: fixed;
+  }
+
+  .benchmark-metrics th:nth-child(1) {
+    width: 30%;
+  }
+
+  .benchmark-metrics th:nth-child(2) {
+    width: 21%;
+  }
+
+  .benchmark-metrics th:nth-child(3) {
+    width: 12%;
+  }
+
+  .benchmark-metrics th:nth-child(5) {
+    width: 14%;
+  }
+}

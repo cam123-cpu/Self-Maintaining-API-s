@@ -1,0 +1,69 @@
+{
+  "snapshot_id": "snap_24c961292e8af167",
+  "release_id": "rel_e69584b03bb9f04c",
+  "detected_version": null,
+  "sites": [
+    {
+      "start_byte": 169,
+      "end_byte": 190,
+      "id": "site_378456a4eb064c4a",
+      "change_id": "chg_b6413ac66ea16c81",
+      "language": "python",
+      "path": "reports/daily.py",
+      "line": 8,
+      "end_line": 8,
+      "target": "GET https://api.acmepay.example/v1/payments/{}",
+      "confidence": "exact",
+      "reason": "Method and URL resolve to one operation",
+      "window": {
+        "start_byte": 58,
+        "end_byte": 190
+      },
+      "import_spans": []
+    },
+    {
+      "start_byte": 225,
+      "end_byte": 293,
+      "id": "site_101d90681e6a2f69",
+      "change_id": "chg_1273750213ce45c9",
+      "language": "python",
+      "path": "reports/daily.py",
+      "line": 12,
+      "end_line": 12,
+      "target": "POST https://api.acmepay.example/v1/payouts",
+      "confidence": "exact",
+      "reason": "Method and URL resolve to one operation",
+      "window": {
+        "start_byte": 193,
+        "end_byte": 300
+      },
+      "import_spans": []
+    },
+    {
+      "start_byte": 333,
+      "end_byte": 425,
+      "id": "site_db71576c64a0d6a3",
+      "change_id": "chg_f2262e7485f7a541",
+      "language": "python",
+      "path": "reports/daily.py",
+      "line": 16,
+      "end_line": 16,
+      "target": "POST https://api.acmepay.example/v1/payment-links",
+      "confidence": "exact",
+      "reason": "Method and URL resolve to one operation",
+      "window": {
+        "start_byte": 303,
+        "end_byte": 432
+      },
+      "import_spans": []
+    }
+  ],
+  "skipped": [
+    {
+      "path": "reports/legacy.py",
+      "code": "parse_error",
+      "detail": "Python 2 print statement at line 3"
+    }
+  ],
+  "complete": false
+}

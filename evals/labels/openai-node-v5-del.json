@@ -1,0 +1,100 @@
+{
+  "id": "openai-node-v5-del",
+  "split": "A",
+  "repo": "evals/cases/openai-node-v5-del",
+  "release": {
+    "provider": "openai",
+    "from_version": "4.104.0",
+    "to_version": "5.0.0",
+    "old": "sdk/openai-4.104.0.tgz",
+    "new": "sdk/openai-5.0.0.tgz"
+  },
+  "source": "https://github.com/openai/openai-node/blob/master/MIGRATION.md",
+  "tests": null,
+  "labels": [
+    {
+      "path": "src/clean.ts",
+      "label": "edit",
+      "change": "openai/resources/files:Files.del",
+      "find": "client.files.del",
+      "replace": "client.files.delete"
+    },
+    {
+      "path": "src/clean.ts",
+      "label": "edit",
+      "change": "openai/resources/models:Models.del",
+      "find": "client.models.del",
+      "replace": "client.models.delete"
+    },
+    {
+      "path": "src/clean.ts",
+      "label": "edit",
+      "change": "openai/resources/vector-stores/vector-stores:VectorStores.del",
+      "find": "vectorStores.del",
+      "replace": "vectorStores.delete"
+    },
+    {
+      "path": "src/clean.ts",
+      "label": "flag",
+      "change": "openai/resources/vector-stores/files:Files.del",
+      "find": "vectorStores.files.del",
+      "why": "The argument order changes with the name; renaming alone swaps the two IDs"
+    },
+    {
+      "path": "src/clean.ts",
+      "label": "flag",
+      "change": "openai/resources/files:Files.del",
+      "find": "client.files[name]",
+      "why": "A computed name"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "await redis.del",
+      "why": "Another object"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "router.del",
+      "why": "Another object"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "  del(id: string)",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "= files.del",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "\"client.files.del(fileId)\"",
+      "why": "Text in a string"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "items.delete",
+      "why": "A Map"
+    },
+    {
+      "path": "src/migrated.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "client.files.delete",
+      "why": "Already migrated"
+    }
+  ]
+}

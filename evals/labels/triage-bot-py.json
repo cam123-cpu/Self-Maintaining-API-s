@@ -1,0 +1,72 @@
+{
+  "id": "triage-bot-py",
+  "split": "B",
+  "repo": "fixtures/repos/triage-bot-py",
+  "release": {
+    "provider": "github",
+    "from_version": "2022-11-28",
+    "to_version": "2026-03-10",
+    "old": "github/2022-11-28.excerpt.json",
+    "new": "github/2026-03-10.excerpt.json"
+  },
+  "source": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes",
+  "tests": "pytest",
+  "labels": [
+    {
+      "path": "bot/github.py",
+      "label": "edit",
+      "change": "pin",
+      "find": "\"2022-11-28\"",
+      "replace": "\"2026-03-10\""
+    },
+    {
+      "path": "bot/github.py",
+      "label": "edit",
+      "change": "POST /repos/{owner}/{repo}/issues /assignee",
+      "find": "\"assignee\": login},  #",
+      "replace": "\"assignees\": [login]},  #"
+    },
+    {
+      "path": "bot/github.py",
+      "label": "edit",
+      "change": "PATCH /repos/{owner}/{repo}/issues/{issue_number} /assignee",
+      "find": "\"assignee\": login, \"state\"",
+      "replace": "\"assignees\": [login], \"state\""
+    },
+    {
+      "path": "bot/github.py",
+      "label": "edit",
+      "change": "GET /rate_limit /rate",
+      "find": "data[\"rate\"][\"remaining\"]",
+      "replace": "data[\"resources\"][\"core\"][\"remaining\"]"
+    },
+    {
+      "path": "bot/rules.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"assignee\": SHELVES",
+      "why": "A local dict"
+    },
+    {
+      "path": "bot/rules.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"rate\": 1",
+      "why": "A local dict"
+    },
+    {
+      "path": "tests/test_bot.py",
+      "label": "ignore",
+      "change": null,
+      "find": "body[\"assignee\"]",
+      "why": "A stand-in for the API"
+    },
+    {
+      "path": "tests/test_bot.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"rate\": core",
+      "why": "A stand-in for the API"
+    }
+  ]
+}

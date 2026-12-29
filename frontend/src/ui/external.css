@@ -1,0 +1,24 @@
+.external {
+  overflow-wrap: anywhere;
+}
+
+.external-block {
+  max-width: var(--prose);
+  white-space: pre-wrap;
+}
+
+.external-host {
+  color: var(--muted);
+  font-size: var(--size-small);
+  overflow-wrap: anywhere;
+}
+
+.code-block {
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  line-height: 1.55;
+  overflow-x: auto;
+  tab-size: 4;
+}

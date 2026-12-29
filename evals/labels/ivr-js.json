@@ -1,0 +1,51 @@
+{
+  "id": "ivr-js",
+  "split": "B",
+  "repo": "fixtures/repos/ivr-js",
+  "release": {
+    "provider": "twilio",
+    "from_version": "3.84.1",
+    "to_version": "4.0.0",
+    "old": "sdk/twilio-3.84.1.tgz",
+    "new": "sdk/twilio-4.0.0.tgz"
+  },
+  "source": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md",
+  "tests": "node",
+  "labels": [
+    {
+      "path": "src/calls.js",
+      "label": "edit",
+      "change": "twilio/lib/twiml/VoiceResponse:VoiceResponse.Say.ssmlEmphasis",
+      "find": "say.ssmlEmphasis",
+      "replace": "say.emphasis"
+    },
+    {
+      "path": "src/calls.js",
+      "label": "edit",
+      "change": "twilio/lib/twiml/VoiceResponse:VoiceResponse.Say.ssmlBreak",
+      "find": "say.ssmlBreak",
+      "replace": "say.break"
+    },
+    {
+      "path": "src/calls.js",
+      "label": "edit",
+      "change": "twilio/lib/twiml/VoiceResponse:VoiceResponse.Say.ssmlSayAs",
+      "find": ".ssmlSayAs",
+      "replace": ".sayAs"
+    },
+    {
+      "path": "src/screen.js",
+      "label": "ignore",
+      "change": null,
+      "find": "ssmlEmphasis: (text)",
+      "why": "Our own object"
+    },
+    {
+      "path": "src/screen.js",
+      "label": "ignore",
+      "change": null,
+      "find": "screen.ssmlEmphasis",
+      "why": "Our own object"
+    }
+  ]
+}

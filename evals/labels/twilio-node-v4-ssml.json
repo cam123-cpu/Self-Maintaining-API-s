@@ -1,0 +1,107 @@
+{
+  "id": "twilio-node-v4-ssml",
+  "split": "A",
+  "repo": "evals/cases/twilio-node-v4-ssml",
+  "release": {
+    "provider": "twilio",
+    "from_version": "3.84.1",
+    "to_version": "4.0.0",
+    "old": "sdk/twilio-3.84.1.tgz",
+    "new": "sdk/twilio-4.0.0.tgz"
+  },
+  "source": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md",
+  "tests": null,
+  "labels": [
+    {
+      "path": "src/menu.js",
+      "label": "edit",
+      "change": "twilio/lib/twiml/VoiceResponse:VoiceResponse.Say.ssmlEmphasis",
+      "find": "say.ssmlEmphasis",
+      "replace": "say.emphasis"
+    },
+    {
+      "path": "src/menu.js",
+      "label": "edit",
+      "change": "twilio/lib/twiml/VoiceResponse:VoiceResponse.Say.ssmlBreak",
+      "find": "say.ssmlBreak",
+      "replace": "say.break"
+    },
+    {
+      "path": "src/menu.js",
+      "label": "edit",
+      "change": "twilio/lib/twiml/VoiceResponse:VoiceResponse.Say.ssmlSayAs",
+      "find": ".ssmlSayAs",
+      "replace": ".sayAs"
+    },
+    {
+      "path": "src/menu.js",
+      "label": "flag",
+      "change": "twilio/lib/twiml/VoiceResponse:VoiceResponse.Say.ssmlLang",
+      "find": "say[\"ssmlLang\"]",
+      "why": "A computed name"
+    },
+    {
+      "path": "src/other.js",
+      "label": "ignore",
+      "change": null,
+      "find": "  ssmlEmphasis(text) {",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/other.js",
+      "label": "ignore",
+      "change": null,
+      "find": "this.ssmlEmphasis",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/other.js",
+      "label": "ignore",
+      "change": null,
+      "find": "function ssmlBreak",
+      "why": "Our own function"
+    },
+    {
+      "path": "src/other.js",
+      "label": "ignore",
+      "change": null,
+      "find": "speaker.ssmlSayAs",
+      "why": "Our own object"
+    },
+    {
+      "path": "src/other.js",
+      "label": "ignore",
+      "change": null,
+      "find": "return ssmlBreak(1)",
+      "why": "Our own function"
+    },
+    {
+      "path": "src/other.js",
+      "label": "ignore",
+      "change": null,
+      "find": "\"ssmlProsody\"",
+      "why": "A string"
+    },
+    {
+      "path": "src/speaker.js",
+      "label": "ignore",
+      "change": null,
+      "find": "ssmlSayAs(text)",
+      "why": "Our own object"
+    },
+    {
+      "path": "src/migrated.js",
+      "label": "ignore",
+      "change": null,
+      "find": "say.emphasis",
+      "why": "Already migrated"
+    },
+    {
+      "path": "src/migrated.js",
+      "label": "ignore",
+      "change": null,
+      "find": "say.break",
+      "why": "Already migrated"
+    }
+  ]
+}

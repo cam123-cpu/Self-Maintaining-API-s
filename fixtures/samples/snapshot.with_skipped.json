@@ -1,0 +1,26 @@
+{
+  "id": "snap_24c961292e8af167",
+  "repo_id": "repo_reports-py",
+  "base_ref": "main",
+  "base_sha": "3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f",
+  "files": [
+    {
+      "path": "reports/daily.py",
+      "size": 433,
+      "mode": "100644",
+      "sha256": "bff82a80f2274246c8dc056cb0de8a5c4801ff75fdb1c45ab53dee5373b92f6a"
+    }
+  ],
+  "skipped": [
+    {
+      "path": ".env",
+      "code": "secret_file",
+      "detail": "Environment files are never read"
+    },
+    {
+      "path": "data/dump.py",
+      "code": "too_large",
+      "detail": "2.4 MB; the limit is 1 MB"
+    }
+  ]
+}

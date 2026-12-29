@@ -1,0 +1,114 @@
+{
+  "id": "github-api-2026-assignee",
+  "split": "A",
+  "repo": "evals/cases/github-api-2026-assignee",
+  "release": {
+    "provider": "github",
+    "from_version": "2022-11-28",
+    "to_version": "2026-03-10",
+    "old": "github/2022-11-28.excerpt.json",
+    "new": "github/2026-03-10.excerpt.json"
+  },
+  "source": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes",
+  "tests": null,
+  "labels": [
+    {
+      "path": "app/issues.py",
+      "label": "flag",
+      "change": "pin",
+      "find": "\"2022-11-28\"",
+      "why": "The version can move only when every other place is fixed"
+    },
+    {
+      "path": "app/issues.py",
+      "label": "edit",
+      "change": "POST /repos/{owner}/{repo}/issues /assignee",
+      "find": "\"assignee\": login},\n        timeout",
+      "replace": "\"assignees\": [login]},\n        timeout"
+    },
+    {
+      "path": "app/issues.py",
+      "label": "edit",
+      "change": "PATCH /repos/{owner}/{repo}/issues/{issue_number} /assignee",
+      "find": "\"assignee\": person",
+      "replace": "\"assignees\": [person]"
+    },
+    {
+      "path": "app/issues.py",
+      "label": "edit",
+      "change": "POST /repos/{owner}/{repo}/issues /assignee",
+      "find": "\"assignee\": \"octocat\"",
+      "replace": "\"assignees\": [\"octocat\"]"
+    },
+    {
+      "path": "app/issues.py",
+      "label": "flag",
+      "change": "PATCH /repos/{owner}/{repo}/issues/{issue_number} /assignee",
+      "find": "\"assignee\": None",
+      "why": "An empty value does not become a list with one empty value"
+    },
+    {
+      "path": "app/issues.py",
+      "label": "flag",
+      "change": "POST /repos/{owner}/{repo}/issues /assignee",
+      "find": "{**extra, \"assignee\": login}",
+      "why": "The unpacked dict may already hold assignees"
+    },
+    {
+      "path": "app/issues.py",
+      "label": "flag",
+      "change": "GET /repos/{owner}/{repo}/issues/{issue_number} /assignee",
+      "find": "issue[\"assignee\"]",
+      "why": "The list that replaces it can be empty"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"assignee\": task.owner",
+      "why": "A local row, not a request"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "json={\"assignee\": login}",
+      "why": "Another host with the same path"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"name\": \"for\", \"assignee\": login",
+      "why": "Another operation"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\\\"assignee\\\" is set",
+      "why": "Text in a log message"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "row[\"assignee\"]",
+      "why": "A local row"
+    },
+    {
+      "path": "app/migrated.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"assignees\": [login]",
+      "why": "Already migrated"
+    },
+    {
+      "path": "app/migrated.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"2026-03-10\"",
+      "why": "Already migrated"
+    }
+  ]
+}

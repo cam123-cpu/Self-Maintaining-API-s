@@ -1,0 +1,30 @@
+{
+  "id": "openai-py-v2-output-union",
+  "split": "E",
+  "repo": "evals/cases/openai-py-v2-output-union",
+  "release": {
+    "provider": "openai",
+    "from_version": "1.109.1",
+    "to_version": "2.0.0",
+    "old": "sdk/openai-1.109.1-py3-none-any.whl",
+    "new": "sdk/openai-2.0.0-py3-none-any.whl"
+  },
+  "source": "https://github.com/openai/openai-python/blob/main/CHANGELOG.md",
+  "tests": null,
+  "labels": [
+    {
+      "path": "assistant/tools.py",
+      "label": "flag",
+      "change": "openai.types.responses.response_function_tool_call_output_item:ResponseFunctionToolCallOutputItem.output",
+      "find": "item.output",
+      "why": "The value may now be a list; what to do with one is a product decision"
+    },
+    {
+      "path": "assistant/tools.py",
+      "label": "ignore",
+      "change": null,
+      "find": "job.output",
+      "why": "Our own class"
+    }
+  ]
+}

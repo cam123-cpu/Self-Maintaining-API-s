@@ -1,0 +1,107 @@
+{
+  "id": "twilio-py-v8-ssml",
+  "split": "A",
+  "repo": "evals/cases/twilio-py-v8-ssml",
+  "release": {
+    "provider": "twilio",
+    "from_version": "7.17.0",
+    "to_version": "8.0.0",
+    "old": "sdk/twilio-7.17.0-py3-none-any.whl",
+    "new": "sdk/twilio-8.0.0-py3-none-any.whl"
+  },
+  "source": "https://github.com/twilio/twilio-python/blob/main/UPGRADE.md",
+  "tests": null,
+  "labels": [
+    {
+      "path": "ivr/menu.py",
+      "label": "edit",
+      "change": "twilio.twiml.voice_response:Say.ssml_emphasis",
+      "find": "say.ssml_emphasis",
+      "replace": "say.emphasis"
+    },
+    {
+      "path": "ivr/menu.py",
+      "label": "edit",
+      "change": "twilio.twiml.voice_response:Say.ssml_break",
+      "find": "say.ssml_break",
+      "replace": "say.break_"
+    },
+    {
+      "path": "ivr/menu.py",
+      "label": "edit",
+      "change": "twilio.twiml.voice_response:Say.ssml_say_as",
+      "find": ".ssml_say_as",
+      "replace": ".say_as"
+    },
+    {
+      "path": "ivr/menu.py",
+      "label": "edit",
+      "change": "twilio.twiml.voice_response:Say.ssml_prosody",
+      "find": "say.ssml_prosody",
+      "replace": "say.prosody"
+    },
+    {
+      "path": "ivr/menu.py",
+      "label": "flag",
+      "change": "twilio.twiml.voice_response:Say.ssml_lang",
+      "find": "getattr(say, \"ssml_lang\")",
+      "why": "A name in a string"
+    },
+    {
+      "path": "ivr/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "def ssml_emphasis",
+      "why": "Our own class"
+    },
+    {
+      "path": "ivr/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "self.ssml_emphasis(text)",
+      "why": "Our own class"
+    },
+    {
+      "path": "ivr/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "def ssml_break",
+      "why": "Our own function"
+    },
+    {
+      "path": "ivr/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "speaker.ssml_say_as",
+      "why": "Our own class"
+    },
+    {
+      "path": "ivr/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "return ssml_break(1)",
+      "why": "Our own function"
+    },
+    {
+      "path": "ivr/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"ssml_prosody\"",
+      "why": "A string"
+    },
+    {
+      "path": "ivr/migrated.py",
+      "label": "ignore",
+      "change": null,
+      "find": "say.emphasis",
+      "why": "Already migrated"
+    },
+    {
+      "path": "ivr/migrated.py",
+      "label": "ignore",
+      "change": null,
+      "find": "say.break_",
+      "why": "Already migrated"
+    }
+  ]
+}

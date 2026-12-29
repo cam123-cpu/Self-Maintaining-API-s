@@ -1,0 +1,22 @@
+.pull-request-notice {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pull-request-notice-dry {
+  border: 2px dashed var(--line-strong);
+  background: var(--sunken);
+}
+
+.pull-request-notice-title {
+  font-size: var(--size-section);
+  font-weight: 600;
+}
+
+/* A description is prose with long lines, so wrap it. Code in a patch still scrolls. */
+.pull-request-text .code-block {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

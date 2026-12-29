@@ -1,0 +1,93 @@
+{
+  "id": "stripe-py-v16-positional-path",
+  "split": "A",
+  "repo": "evals/cases/stripe-py-v16-positional-path",
+  "release": {
+    "provider": "stripe",
+    "from_version": "15.6.2",
+    "to_version": "16.0.0",
+    "old": "sdk/stripe-15.6.2-py3-none-any.whl",
+    "new": "sdk/stripe-16.0.0-py3-none-any.whl"
+  },
+  "source": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16",
+  "tests": null,
+  "labels": [
+    {
+      "path": "shop/customers.py",
+      "label": "edit",
+      "change": "stripe._customer_service:CustomerService.retrieve",
+      "find": "retrieve(customer=customer_id)",
+      "replace": "retrieve(customer_id)"
+    },
+    {
+      "path": "shop/customers.py",
+      "label": "edit",
+      "change": "stripe._customer_service:CustomerService.retrieve",
+      "find": "retrieve(customer=customer_id, params={\"expand\": [\"sources\"]})",
+      "replace": "retrieve(customer_id, params={\"expand\": [\"sources\"]})"
+    },
+    {
+      "path": "shop/customers.py",
+      "label": "edit",
+      "change": "stripe._customer_service:CustomerService.update",
+      "find": "update(customer=customer_id, params={\"name\": name})",
+      "replace": "update(customer_id, params={\"name\": name})"
+    },
+    {
+      "path": "shop/customers.py",
+      "label": "edit",
+      "change": "stripe._payment_intent_service:PaymentIntentService.retrieve",
+      "find": "retrieve(intent=intent_id)",
+      "replace": "retrieve(intent_id)"
+    },
+    {
+      "path": "shop/customers.py",
+      "label": "flag",
+      "change": "stripe._customer_service:CustomerService.retrieve",
+      "find": "retrieve(**kwargs)",
+      "why": "The arguments are not visible"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "directory.retrieve(customer=customer_id)",
+      "why": "Our own class"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "client.v1.customers.retrieve(customer_id)",
+      "why": "Already positional"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "stripe.Customer.retrieve(customer_id)",
+      "why": "Another method"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "dict(customer=customer_id)",
+      "why": "Not a Stripe call"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "retrieve(customer='cus_1')",
+      "why": "Text in a string"
+    },
+    {
+      "path": "shop/migrated.py",
+      "label": "ignore",
+      "change": null,
+      "find": ".v1.customers.retrieve(customer_id, params=",
+      "why": "Already migrated"
+    }
+  ]
+}

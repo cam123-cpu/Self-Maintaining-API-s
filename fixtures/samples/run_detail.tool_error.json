@@ -1,0 +1,94 @@
+{
+  "run": {
+    "id": "run_f6toolerror",
+    "repo_id": "repo_snack-shop-ts",
+    "repo_name": "snack-shop-ts",
+    "release_id": "rel_e69584b03bb9f04c",
+    "provider": "acmepay",
+    "package": "acmepay-api",
+    "from_version": "2026-01-15",
+    "to_version": "2026-10-01",
+    "status": "tool_error",
+    "outcome": null,
+    "label": null,
+    "created_at": "2026-12-28T15:00:00Z",
+    "finished_at": "2026-12-28T15:01:00Z",
+    "sites_total": 0,
+    "sites_fixed": 0,
+    "cost_micro_usd": 0
+  },
+  "stages": [
+    {
+      "name": "snapshot",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:00Z",
+      "finished_at": "2026-12-28T15:00:06Z",
+      "detail": null,
+      "artifact_sha256": "9063feb1e6b069501557b93a0c3ab14ad7331ed9fda7e443e5e2e144d9b4e102"
+    },
+    {
+      "name": "scan",
+      "status": "failed",
+      "started_at": "2026-12-28T15:00:06Z",
+      "finished_at": "2026-12-28T15:00:12Z",
+      "detail": "The TypeScript worker stopped twice",
+      "artifact_sha256": null
+    },
+    {
+      "name": "plan",
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "detail": null,
+      "artifact_sha256": null
+    },
+    {
+      "name": "fix",
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "detail": null,
+      "artifact_sha256": null
+    },
+    {
+      "name": "verify",
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "detail": null,
+      "artifact_sha256": null
+    },
+    {
+      "name": "review",
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "detail": null,
+      "artifact_sha256": null
+    },
+    {
+      "name": "deliver",
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "detail": null,
+      "artifact_sha256": null
+    }
+  ],
+  "detected_version": null,
+  "scan_complete": null,
+  "skipped": [],
+  "delivery_mode": null,
+  "delivery_reason": null,
+  "required_upgrade": null,
+  "sites": [],
+  "patch": null,
+  "verification": null,
+  "review": null,
+  "delivery": null,
+  "model_usage": null,
+  "error": {
+    "code": "worker_failed",
+    "message": "The TypeScript worker stopped twice"
+  }
+}

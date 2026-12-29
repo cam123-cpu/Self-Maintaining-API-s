@@ -1,0 +1,50 @@
+{
+  "release_id": "rel_e69584b03bb9f04c",
+  "surface": "openapi",
+  "kind": "server.changed",
+  "location": {
+    "method": null,
+    "path": null,
+    "pointer": null,
+    "symbol": null,
+    "direction": null
+  },
+  "contract_effect": "conditional",
+  "before": "AcmePay-Version: 2026-01-15",
+  "after": "AcmePay-Version: 2026-10-01",
+  "basis": "reviewed_pack",
+  "replacement": {
+    "target": "2026-10-01",
+    "basis": "reviewed_pack",
+    "quote": null,
+    "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+  },
+  "transform": {
+    "type": "set_version_pin",
+    "pin": "http_header",
+    "name": "AcmePay-Version",
+    "from_values": [
+      "2026-01-15"
+    ],
+    "to_value": "2026-10-01"
+  },
+  "works_on": "new_only",
+  "evidence": [
+    {
+      "source": "old_spec",
+      "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+      "pointer": null,
+      "excerpt": "AcmePay-Version: 2026-01-15",
+      "url": null
+    },
+    {
+      "source": "new_spec",
+      "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+      "pointer": null,
+      "excerpt": "AcmePay-Version: 2026-10-01",
+      "url": null
+    }
+  ],
+  "id": "chg_d724e4157d41bf40",
+  "fingerprint": "38cd16d0814f4c96063af6a705853e8198f9f2492dbb4982a9fd6a19386c75db"
+}

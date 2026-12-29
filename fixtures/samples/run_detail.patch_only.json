@@ -1,0 +1,234 @@
+{
+  "run": {
+    "id": "run_c3patchonly",
+    "repo_id": "repo_ledger-py",
+    "repo_name": "ledger-py",
+    "release_id": "rel_e69584b03bb9f04c",
+    "provider": "acmepay",
+    "package": "acmepay-api",
+    "from_version": "2026-01-15",
+    "to_version": "2026-10-01",
+    "status": "finished",
+    "outcome": "patch_only",
+    "label": "not_verified",
+    "created_at": "2026-12-28T15:00:00Z",
+    "finished_at": "2026-12-28T15:01:00Z",
+    "sites_total": 1,
+    "sites_fixed": 1,
+    "cost_micro_usd": 0
+  },
+  "stages": [
+    {
+      "name": "snapshot",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:00Z",
+      "finished_at": "2026-12-28T15:00:06Z",
+      "detail": null,
+      "artifact_sha256": "9063feb1e6b069501557b93a0c3ab14ad7331ed9fda7e443e5e2e144d9b4e102"
+    },
+    {
+      "name": "scan",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:06Z",
+      "finished_at": "2026-12-28T15:00:12Z",
+      "detail": null,
+      "artifact_sha256": "645c068e9bb53b77b1ceccdc5e6ae88a0b20b1ab46b260e2e60a57e762f8fed4"
+    },
+    {
+      "name": "plan",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:12Z",
+      "finished_at": "2026-12-28T15:00:18Z",
+      "detail": null,
+      "artifact_sha256": "1881b310bd8af80c7c090fe5f9ac4fd2a03d115ce4bc7fabbd1d799afe705da8"
+    },
+    {
+      "name": "fix",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:18Z",
+      "finished_at": "2026-12-28T15:00:24Z",
+      "detail": null,
+      "artifact_sha256": "2bdeae3b4a4019f8a31d472c1bbc881762430f08d7096f31b6143271219c5d5b"
+    },
+    {
+      "name": "verify",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:24Z",
+      "finished_at": "2026-12-28T15:00:30Z",
+      "detail": null,
+      "artifact_sha256": "fb2b25ba093750ab86ffb0382a1558d1821fd5c45f34a37174f2f54f9f7b373e"
+    },
+    {
+      "name": "review",
+      "status": "skipped",
+      "started_at": null,
+      "finished_at": null,
+      "detail": "No AI-written edits",
+      "artifact_sha256": null
+    },
+    {
+      "name": "deliver",
+      "status": "skipped",
+      "started_at": null,
+      "finished_at": null,
+      "detail": "This run does not produce a pull request",
+      "artifact_sha256": null
+    }
+  ],
+  "detected_version": null,
+  "scan_complete": true,
+  "skipped": [],
+  "delivery_mode": "patch_only",
+  "delivery_reason": "The new code fails on the old version, and the version in use is unknown",
+  "required_upgrade": "Merge this together with the move to AcmePay API version 2026-10-01",
+  "sites": [
+    {
+      "site": {
+        "start_byte": 172,
+        "end_byte": 187,
+        "id": "site_8b5799f35d43c261",
+        "change_id": "chg_01c7d867b07a962a",
+        "language": "python",
+        "path": "ledger/refunds.py",
+        "line": 8,
+        "end_line": 8,
+        "target": "GET https://api.acmepay.example/v1/refunds/{}",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 58,
+          "end_byte": 197
+        },
+        "import_spans": []
+      },
+      "change_title": "state is probably now status on refunds",
+      "group": "fixed",
+      "author": "codemod",
+      "abstention": null,
+      "code_before": "    return refund[\"state\"] == \"done\"",
+      "code_after": "    return refund[\"status\"] == \"done\""
+    }
+  ],
+  "patch": "--- a/ledger/refunds.py\n+++ b/ledger/refunds.py\n@@ -5,4 +5,4 @@\n \n def is_refunded(refund_id):\n     refund = requests.get(f\"{API}/refunds/{refund_id}\", timeout=10).json()\n-    return refund[\"state\"] == \"done\"\n+    return refund[\"status\"] == \"done\"\n",
+  "verification": {
+    "snapshot_id": "snap_7499c9c7b6043ad3",
+    "patch_id": "f903e730710ce6ceac09cc9c34a85dfa148f8740e6fe1b64555e3549b0ebf2a3",
+    "languages": [
+      "python"
+    ],
+    "has_model_edits": false,
+    "checks": [
+      {
+        "name": "edits_apply",
+        "status": "passed",
+        "detail": "All file hashes match and no edits overlap",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "allowed_paths",
+        "status": "passed",
+        "detail": "1 file changed, and it was scanned",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "edit_windows",
+        "status": "passed",
+        "detail": "Every edit is inside its site's function or statement",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "forbidden_content",
+        "status": "passed",
+        "detail": "No new process, network, eval or encoded content",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "secrets",
+        "status": "passed",
+        "detail": "No credential pattern in the patch",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "parses",
+        "status": "passed",
+        "detail": "1 of 1 edited files parse",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "idempotent",
+        "status": "passed",
+        "detail": "A rescan offers no further automatic edit",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "old_usage_gone",
+        "status": "passed",
+        "detail": "No old usage at the edited sites",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "new_contract",
+        "status": "passed",
+        "detail": "Every edited site matches the new API description",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "types_delta",
+        "status": "not_run",
+        "detail": "Python type checking is not part of version 1",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "tests_baseline",
+        "status": "not_run",
+        "detail": "Test execution is off for this repository",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "tests_after",
+        "status": "not_run",
+        "detail": "Test execution is off for this repository",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "changed_lines_executed",
+        "status": "not_run",
+        "detail": "Test execution is off for this repository",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "sites_resolved",
+        "status": "passed",
+        "detail": "No affected site was left unfixed",
+        "command": null,
+        "duration_ms": null
+      }
+    ],
+    "sites": [
+      {
+        "site_id": "site_8b5799f35d43c261",
+        "contract": "passed",
+        "executed": null
+      }
+    ],
+    "tests": null,
+    "label": "not_verified"
+  },
+  "review": null,
+  "delivery": null,
+  "model_usage": null,
+  "error": null
+}

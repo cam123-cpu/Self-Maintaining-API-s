@@ -1,0 +1,175 @@
+openapi: 3.0.3
+info:
+  title: AcmePay API
+  description: A fictional payment provider, written for this repository.
+  version: "2026-01-15"
+servers:
+  - url: https://api.acmepay.example/v1
+security:
+  - bearer: []
+paths:
+  /payments:
+    get:
+      operationId: listPayments
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of payments.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, has_more]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Payment" }
+                  has_more: { type: boolean }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      operationId: createPayment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount: { type: integer, minimum: 1, description: Amount in cents. }
+                note: { type: string, maxLength: 200 }
+                source:
+                  type: string
+                  deprecated: true
+                  description: Card token. Use `payment_method`.
+                payment_method:
+                  type: string
+                  description: Token of the card or bank account to charge.
+      responses:
+        "201":
+          description: The new payment.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        default: { $ref: "#/components/responses/Error" }
+  /payments/{id}:
+    get:
+      operationId: getPayment
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: One payment.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        default: { $ref: "#/components/responses/Error" }
+  /payment-links:
+    post:
+      operationId: createPaymentLink
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount: { type: integer, minimum: 1 }
+                expires_in: { type: integer, description: Seconds until the link stops working. }
+      responses:
+        "201":
+          description: The new link.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, url]
+                properties:
+                  id: { type: string }
+                  url: { type: string, format: uri }
+        default: { $ref: "#/components/responses/Error" }
+  /refunds/{id}:
+    get:
+      operationId: getRefund
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: One refund.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, state]
+                properties:
+                  id: { type: string }
+                  state:
+                    type: string
+                    enum: [pending, done, failed]
+                    description: Progress of the refund.
+        default: { $ref: "#/components/responses/Error" }
+  /payouts:
+    post:
+      operationId: createPayout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount: { type: integer, minimum: 1 }
+                statement_descriptor: { type: string, maxLength: 22 }
+      responses:
+        "201":
+          description: The new payout.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: { type: string }
+        default: { $ref: "#/components/responses/Error" }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+  responses:
+    Error:
+      description: What went wrong.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [message]
+            properties:
+              message: { type: string }
+  schemas:
+    Payment:
+      type: object
+      required: [id, amount, fee, charges]
+      properties:
+        id: { type: string }
+        amount: { type: integer }
+        note: { type: string, nullable: true }
+        fee: { type: integer, description: Our fee in cents. }
+        risk_score: { type: number, description: From 0 to 100. }
+        charges:
+          type: object
+          required: [fee]
+          properties:
+            fee: { type: integer, description: Our fee in cents. }
+        parent: { $ref: "#/components/schemas/Payment" }

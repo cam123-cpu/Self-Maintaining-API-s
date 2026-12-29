@@ -1,0 +1,174 @@
+{
+  "provider": "acmepay",
+  "package": "acmepay-api",
+  "surface": "openapi",
+  "from_version": "2026-01-15",
+  "to_version": "2026-10-01",
+  "effective_at": "2026-10-01T00:00:00Z",
+  "source_url": "https://docs.acmepay.example/changelog/2026-10-01",
+  "changes": [
+    {
+      "kind": "request.field_renamed",
+      "location": {
+        "method": "POST",
+        "path": "/payments",
+        "pointer": "/source",
+        "direction": "request"
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "payment_method",
+        "basis": "provider_quote",
+        "quote": "Send `payment_method` instead of `source`.",
+        "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+      },
+      "transform": {
+        "type": "rename_request_field",
+        "old_name": "source",
+        "new_name": "payment_method"
+      },
+      "works_on": "both",
+      "after": "payment_method: string"
+    },
+    {
+      "kind": "response.field_renamed_or_moved",
+      "location": {
+        "method": "GET",
+        "path": "/payments/{id}",
+        "pointer": "/fee",
+        "direction": "response"
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "charges.fee",
+        "basis": "provider_quote",
+        "quote": "`fee` is now `charges.fee`. Both are returned until October.",
+        "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+      },
+      "transform": {
+        "type": "move_response_field",
+        "container": [],
+        "from_path": [
+          "fee"
+        ],
+        "to_path": [
+          "charges",
+          "fee"
+        ]
+      },
+      "works_on": "both",
+      "after": "charges: { fee: integer }"
+    },
+    {
+      "kind": "response.field_renamed_or_moved",
+      "location": {
+        "method": "POST",
+        "path": "/payments",
+        "pointer": "/fee",
+        "direction": "response"
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "charges.fee",
+        "basis": "provider_quote",
+        "quote": "`fee` is now `charges.fee`. Both are returned until October.",
+        "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+      },
+      "transform": {
+        "type": "move_response_field",
+        "container": [],
+        "from_path": [
+          "fee"
+        ],
+        "to_path": [
+          "charges",
+          "fee"
+        ]
+      },
+      "works_on": "both",
+      "after": "charges: { fee: integer }"
+    },
+    {
+      "kind": "response.field_renamed_or_moved",
+      "location": {
+        "method": "GET",
+        "path": "/payments",
+        "pointer": "/data/*/fee",
+        "direction": "response"
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "charges.fee",
+        "basis": "provider_quote",
+        "quote": "`fee` is now `charges.fee`. Both are returned until October.",
+        "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+      },
+      "transform": {
+        "type": "move_response_field",
+        "container": [
+          "data",
+          "*"
+        ],
+        "from_path": [
+          "fee"
+        ],
+        "to_path": [
+          "charges",
+          "fee"
+        ]
+      },
+      "works_on": "both",
+      "after": "charges: { fee: integer }"
+    },
+    {
+      "kind": "request.field_removed",
+      "location": {
+        "method": "POST",
+        "path": "/payment-links",
+        "pointer": "/expires_in",
+        "direction": "request"
+      },
+      "contract_effect": "conditional",
+      "replacement": {
+        "target": "expires_at, an ISO 8601 time",
+        "basis": "provider_quote",
+        "quote": "Replace `expires_in` with `expires_at`, an ISO 8601 timestamp.",
+        "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+      },
+      "works_on": "new_only",
+      "after": "expires_at: string (date-time)",
+      "note": "No transform: seconds must be turned into a point in time"
+    },
+    {
+      "kind": "server.changed",
+      "location": {},
+      "contract_effect": "conditional",
+      "replacement": {
+        "target": "2026-10-01",
+        "basis": "provider_quote",
+        "quote": "Send the header `AcmePay-Version: 2026-10-01` to use this version.",
+        "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+      },
+      "transform": {
+        "type": "set_version_pin",
+        "pin": "http_header",
+        "name": "AcmePay-Version",
+        "from_values": [
+          "2026-01-15"
+        ],
+        "to_value": "2026-10-01"
+      },
+      "works_on": "new_only",
+      "before": "AcmePay-Version: 2026-01-15",
+      "after": "AcmePay-Version: 2026-10-01"
+    },
+    {
+      "kind": "behavior.changed",
+      "location": {},
+      "contract_effect": "behavioral",
+      "works_on": "both",
+      "before": "Lists had no stated order",
+      "after": "Lists are now sorted by creation time, newest first."
+    }
+  ]
+}

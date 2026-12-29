@@ -1,0 +1,58 @@
+{
+  "id": "file-janitor-ts",
+  "split": "B",
+  "repo": "fixtures/repos/file-janitor-ts",
+  "release": {
+    "provider": "openai",
+    "from_version": "4.104.0",
+    "to_version": "5.0.0",
+    "old": "sdk/openai-4.104.0.tgz",
+    "new": "sdk/openai-5.0.0.tgz"
+  },
+  "source": "https://github.com/openai/openai-node/blob/master/MIGRATION.md",
+  "tests": "node",
+  "labels": [
+    {
+      "path": "src/janitor.ts",
+      "label": "edit",
+      "change": "openai/resources/files:Files.del",
+      "find": "client.files.del",
+      "replace": "client.files.delete"
+    },
+    {
+      "path": "src/janitor.ts",
+      "label": "edit",
+      "change": "openai/resources/vector-stores/files:Files.retrieve",
+      "find": "retrieve(storeId, fileId)",
+      "replace": "retrieve(fileId, { vector_store_id: storeId })"
+    },
+    {
+      "path": "src/janitor.ts",
+      "label": "flag",
+      "change": "openai/resources/vector-stores/files:Files.del",
+      "find": "vectorStores.files.del",
+      "why": "The argument order changes with the name; renaming alone swaps the two IDs"
+    },
+    {
+      "path": "src/local.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "del: (id: string)",
+      "why": "Our own object"
+    },
+    {
+      "path": "src/local.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "shelf.files.del",
+      "why": "Our own object"
+    },
+    {
+      "path": "src/local.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "shelf.files.retrieve(\"übrig\", id)",
+      "why": "Our own object"
+    }
+  ]
+}

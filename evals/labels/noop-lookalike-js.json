@@ -1,0 +1,44 @@
+{
+  "id": "noop-lookalike-js",
+  "split": "D",
+  "repo": "fixtures/repos/noop-lookalike-js",
+  "release": {
+    "provider": "twilio",
+    "from_version": "3.84.1",
+    "to_version": "4.0.0",
+    "old": "sdk/twilio-3.84.1.tgz",
+    "new": "sdk/twilio-4.0.0.tgz"
+  },
+  "source": "https://docs.acmepay.example/changelog/2026-10-01",
+  "tests": null,
+  "labels": [
+    {
+      "path": "src/player.js",
+      "label": "ignore",
+      "change": null,
+      "find": "voice.ssmlEmphasis",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/player.js",
+      "label": "ignore",
+      "change": null,
+      "find": "voice.ssmlBreak",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/voice.js",
+      "label": "ignore",
+      "change": null,
+      "find": "  ssmlEmphasis(text)",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/voice.js",
+      "label": "ignore",
+      "change": null,
+      "find": "  ssmlBreak(seconds)",
+      "why": "Our own class"
+    }
+  ]
+}

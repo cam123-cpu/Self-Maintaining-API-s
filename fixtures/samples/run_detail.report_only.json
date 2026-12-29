@@ -1,0 +1,188 @@
+{
+  "run": {
+    "id": "run_d4reportonly",
+    "repo_id": "repo_reports-py",
+    "repo_name": "reports-py",
+    "release_id": "rel_e69584b03bb9f04c",
+    "provider": "acmepay",
+    "package": "acmepay-api",
+    "from_version": "2026-01-15",
+    "to_version": "2026-10-01",
+    "status": "finished",
+    "outcome": "report_only",
+    "label": null,
+    "created_at": "2026-12-28T15:00:00Z",
+    "finished_at": "2026-12-28T15:01:00Z",
+    "sites_total": 3,
+    "sites_fixed": 0,
+    "cost_micro_usd": 0
+  },
+  "stages": [
+    {
+      "name": "snapshot",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:00Z",
+      "finished_at": "2026-12-28T15:00:06Z",
+      "detail": null,
+      "artifact_sha256": "9063feb1e6b069501557b93a0c3ab14ad7331ed9fda7e443e5e2e144d9b4e102"
+    },
+    {
+      "name": "scan",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:06Z",
+      "finished_at": "2026-12-28T15:00:12Z",
+      "detail": null,
+      "artifact_sha256": "645c068e9bb53b77b1ceccdc5e6ae88a0b20b1ab46b260e2e60a57e762f8fed4"
+    },
+    {
+      "name": "plan",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:12Z",
+      "finished_at": "2026-12-28T15:00:18Z",
+      "detail": null,
+      "artifact_sha256": "1881b310bd8af80c7c090fe5f9ac4fd2a03d115ce4bc7fabbd1d799afe705da8"
+    },
+    {
+      "name": "fix",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:18Z",
+      "finished_at": "2026-12-28T15:00:24Z",
+      "detail": null,
+      "artifact_sha256": "2bdeae3b4a4019f8a31d472c1bbc881762430f08d7096f31b6143271219c5d5b"
+    },
+    {
+      "name": "verify",
+      "status": "skipped",
+      "started_at": null,
+      "finished_at": null,
+      "detail": "There is nothing to verify",
+      "artifact_sha256": null
+    },
+    {
+      "name": "review",
+      "status": "skipped",
+      "started_at": null,
+      "finished_at": null,
+      "detail": "No AI-written edits",
+      "artifact_sha256": null
+    },
+    {
+      "name": "deliver",
+      "status": "skipped",
+      "started_at": null,
+      "finished_at": null,
+      "detail": "This run does not produce a pull request",
+      "artifact_sha256": null
+    }
+  ],
+  "detected_version": null,
+  "scan_complete": false,
+  "skipped": [
+    {
+      "path": "reports/legacy.py",
+      "code": "parse_error",
+      "detail": "Python 2 print statement at line 3"
+    }
+  ],
+  "delivery_mode": "report_only",
+  "delivery_reason": "No affected site can be fixed automatically",
+  "required_upgrade": null,
+  "sites": [
+    {
+      "site": {
+        "start_byte": 169,
+        "end_byte": 190,
+        "id": "site_378456a4eb064c4a",
+        "change_id": "chg_b6413ac66ea16c81",
+        "language": "python",
+        "path": "reports/daily.py",
+        "line": 8,
+        "end_line": 8,
+        "target": "GET https://api.acmepay.example/v1/payments/{}",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 58,
+          "end_byte": 190
+        },
+        "import_spans": []
+      },
+      "change_title": "risk_score was removed from payments",
+      "group": "left_alone",
+      "author": null,
+      "abstention": {
+        "site_id": "site_378456a4eb064c4a",
+        "code": "no_replacement",
+        "detail": "The provider removed risk_score and names no replacement"
+      },
+      "code_before": "    return payment[\"risk_score\"]",
+      "code_after": null
+    },
+    {
+      "site": {
+        "start_byte": 225,
+        "end_byte": 293,
+        "id": "site_101d90681e6a2f69",
+        "change_id": "chg_1273750213ce45c9",
+        "language": "python",
+        "path": "reports/daily.py",
+        "line": 12,
+        "end_line": 12,
+        "target": "POST https://api.acmepay.example/v1/payouts",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 193,
+          "end_byte": 300
+        },
+        "import_spans": []
+      },
+      "change_title": "statement_descriptor is now required for payouts",
+      "group": "left_alone",
+      "author": null,
+      "abstention": {
+        "site_id": "site_101d90681e6a2f69",
+        "code": "business_choice",
+        "detail": "Someone must choose the statement text"
+      },
+      "code_before": "    return requests.post(f\"{API}/payouts\", json={\"amount\": amount}, timeout=10).json()",
+      "code_after": null
+    },
+    {
+      "site": {
+        "start_byte": 333,
+        "end_byte": 425,
+        "id": "site_db71576c64a0d6a3",
+        "change_id": "chg_f2262e7485f7a541",
+        "language": "python",
+        "path": "reports/daily.py",
+        "line": 16,
+        "end_line": 16,
+        "target": "POST https://api.acmepay.example/v1/payment-links",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 303,
+          "end_byte": 432
+        },
+        "import_spans": []
+      },
+      "change_title": "expires_in was removed from payment links",
+      "group": "needs_model",
+      "author": null,
+      "abstention": {
+        "site_id": "site_db71576c64a0d6a3",
+        "code": "model_not_allowed",
+        "detail": "This fix needs a model, which is off for this repository"
+      },
+      "code_before": "    return requests.post(f\"{API}/payment-links\", json={\"amount\": amount, \"expires_in\": 60}, timeout=10).json()",
+      "code_after": null
+    }
+  ],
+  "patch": null,
+  "verification": null,
+  "review": null,
+  "delivery": null,
+  "model_usage": null,
+  "error": null
+}

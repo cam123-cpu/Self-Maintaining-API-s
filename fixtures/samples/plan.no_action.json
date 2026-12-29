@@ -1,0 +1,9 @@
+{
+  "snapshot_id": "snap_0de2e7bae013e7d8",
+  "release_id": "rel_a1b298da1b096ecb",
+  "delivery_mode": "no_action",
+  "reason": "The scan is complete and found no affected site",
+  "routes": [],
+  "pin_moves": [],
+  "required_upgrade": null
+}

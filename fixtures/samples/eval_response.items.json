@@ -1,0 +1,92 @@
+{
+  "latest": {
+    "generated_at": "2026-12-28T15:00:00Z",
+    "code_version": "0.1.0-sample",
+    "model_id": null,
+    "results": [
+      {
+        "system": "rules_only",
+        "split": "A",
+        "solved": 8,
+        "wrong_patch": 0,
+        "abstained": 2,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "codemod_false_edits",
+            "numerator": 0,
+            "denominator": 60,
+            "low": 0.0,
+            "high": 0.05,
+            "gate": "0",
+            "gate_passed": true
+          },
+          {
+            "name": "site_precision",
+            "numerator": 29,
+            "denominator": 30,
+            "low": 0.83,
+            "high": 1.0,
+            "gate": ">= 0.95",
+            "gate_passed": true
+          },
+          {
+            "name": "site_recall",
+            "numerator": 26,
+            "denominator": 30,
+            "low": 0.69,
+            "high": 0.96,
+            "gate": ">= 0.90",
+            "gate_passed": false
+          },
+          {
+            "name": "strict_success",
+            "numerator": 8,
+            "denominator": 10,
+            "low": 0.44,
+            "high": 0.97,
+            "gate": null,
+            "gate_passed": null
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 5200
+      },
+      {
+        "system": "rules_only",
+        "split": "E",
+        "solved": 0,
+        "wrong_patch": 0,
+        "abstained": 5,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "abstention_recall",
+            "numerator": 5,
+            "denominator": 5,
+            "low": 0.48,
+            "high": 1.0,
+            "gate": "1.0",
+            "gate_passed": true
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 900
+      }
+    ],
+    "misses": [
+      {
+        "case_id": "github-api-2026-rate",
+        "split": "A",
+        "system": "rules_only",
+        "kind": "missed_site",
+        "path": "app/limits.py",
+        "line": 12,
+        "detail": "The URL comes from a configuration file"
+      }
+    ],
+    "notes": [
+      "Invented sample data for tests. These are not measurements."
+    ]
+  }
+}

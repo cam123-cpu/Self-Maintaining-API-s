@@ -1,0 +1,2 @@
+# Bytes matter here: hashes, CRLF and BOM must survive a checkout.
+* -text

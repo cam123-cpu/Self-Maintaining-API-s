@@ -1,0 +1,3097 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "version": "1.1.4",
+  "title": "GitHub v3 REST API",
+  "description": "GitHub's v3 REST API.",
+  "license": {
+   "name": "MIT",
+   "url": "https://spdx.org/licenses/MIT"
+  },
+  "termsOfService": "https://docs.github.com/articles/github-terms-of-service",
+  "contact": {
+   "name": "Support",
+   "url": "https://support.github.com/contact?tags=dotcom-rest-api"
+  },
+  "x-github-plan": "api.github.com"
+ },
+ "servers": [
+  {
+   "url": "https://api.github.com"
+  }
+ ],
+ "paths": {
+  "/rate_limit": {
+   "get": {
+    "summary": "Get rate limit status for the authenticated user",
+    "tags": [
+     "rate-limit"
+    ],
+    "operationId": "rate-limit/get",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/rate-limit-overview"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/repos/{owner}/{repo}/issues": {
+   "post": {
+    "summary": "Create an issue",
+    "tags": [
+     "issues"
+    ],
+    "operationId": "issues/create",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/owner"
+     },
+     {
+      "$ref": "#/components/parameters/repo"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "oneOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "integer"
+           }
+          ],
+          "description": "The title of the issue."
+         },
+         "body": {
+          "type": "string",
+          "description": "The contents of the issue."
+         },
+         "status": {
+          "type": "string"
+         },
+         "assignee": {
+          "type": "string",
+          "nullable": true
+         },
+         "milestone": {
+          "oneOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "integer"
+           }
+          ],
+          "nullable": true
+         },
+         "labels": {
+          "type": "array",
+          "description": "Labels to associate with this issue. _NOTE: Only users with push access can set labels for new issues. Labels are silently dropped otherwise._",
+          "items": {
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer"
+              },
+              "name": {
+               "type": "string"
+              },
+              "description": {
+               "type": "string",
+               "nullable": true
+              },
+              "color": {
+               "type": "string",
+               "nullable": true
+              }
+             }
+            }
+           ]
+          }
+         },
+         "assignees": {
+          "type": "array",
+          "description": "Logins for Users to assign to this issue. _NOTE: Only users with push access can set assignees for new issues. Assignees are silently dropped otherwise._",
+          "items": {
+           "type": "string"
+          }
+         },
+         "issue_field_values": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "field_id": {
+             "type": "integer",
+             "description": "The ID of the issue field to set"
+            },
+            "value": {
+             "oneOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "number"
+              },
+              {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              }
+             ],
+             "description": "The value to set for the field. For multi-select fields, provide an array of option names."
+            }
+           },
+           "required": [
+            "field_id",
+            "value"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "type": "string",
+          "nullable": true
+         },
+         "parent_issue_id": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "title"
+        ]
+       }
+      }
+     },
+     "description": "Shortened."
+    },
+    "responses": {
+     "201": {
+      "description": "Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/issue"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/repos/{owner}/{repo}/issues/{issue_number}": {
+   "patch": {
+    "summary": "Update an issue",
+    "tags": [
+     "issues"
+    ],
+    "operationId": "issues/update",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/owner"
+     },
+     {
+      "$ref": "#/components/parameters/repo"
+     },
+     {
+      "$ref": "#/components/parameters/issue-number"
+     }
+    ],
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "oneOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "integer"
+           }
+          ],
+          "description": "The title of the issue.",
+          "nullable": true
+         },
+         "body": {
+          "type": "string",
+          "description": "The contents of the issue.",
+          "nullable": true
+         },
+         "assignee": {
+          "type": "string",
+          "nullable": true,
+          "description": "Username to assign to this issue. **This field is closing down.**"
+         },
+         "state": {
+          "type": "string",
+          "description": "The open or closed state of the issue.",
+          "enum": [
+           "open",
+           "closed"
+          ]
+         },
+         "status": {
+          "type": "string"
+         },
+         "state_reason": {
+          "type": "string",
+          "enum": [
+           "completed",
+           "not_planned",
+           "duplicate",
+           "reopened"
+          ],
+          "nullable": true,
+          "description": "The reason for the state change. Ignored unless `state` is changed."
+         },
+         "duplicate_issue_id": {
+          "type": "integer"
+         },
+         "milestone": {
+          "oneOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "integer"
+           }
+          ],
+          "nullable": true
+         },
+         "labels": {
+          "type": "array",
+          "items": {
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer"
+              },
+              "name": {
+               "type": "string"
+              },
+              "description": {
+               "type": "string",
+               "nullable": true
+              },
+              "color": {
+               "type": "string",
+               "nullable": true
+              },
+              "rationale": {
+               "type": "string",
+               "description": "Optional reasoning for selecting this label."
+              },
+              "suggest": {
+               "type": "boolean",
+               "description": "If `true`, the change is stored as a pending suggestion for human review rather than applied directly."
+              },
+              "confidence": {
+               "type": "string",
+               "description": "The confidence level for this label choice.",
+               "enum": [
+                "low",
+                "medium",
+                "high"
+               ]
+              }
+             }
+            }
+           ]
+          }
+         },
+         "assignees": {
+          "type": "array",
+          "items": {
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "object",
+             "properties": {
+              "login": {
+               "type": "string"
+              },
+              "rationale": {
+               "type": "string",
+               "description": "Optional reasoning for selecting this assignee."
+              },
+              "suggest": {
+               "type": "boolean",
+               "description": "If `true`, the change is stored as a pending suggestion for human review rather than applied directly."
+              },
+              "confidence": {
+               "type": "string",
+               "description": "The confidence level for this assignee choice.",
+               "enum": [
+                "low",
+                "medium",
+                "high"
+               ]
+              }
+             }
+            }
+           ]
+          }
+         },
+         "issue_field_values": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "field_id": {
+             "type": "integer",
+             "description": "The ID of the issue field to set"
+            },
+            "value": {
+             "oneOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "number"
+              },
+              {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              }
+             ],
+             "description": "The value to set for the field. For multi-select fields, provide an array of option names."
+            },
+            "rationale": {
+             "type": "string",
+             "description": "Optional reasoning for setting this field value."
+            },
+            "suggest": {
+             "type": "boolean",
+             "description": "If `true`, the change is stored as a pending suggestion for human review rather than applied directly."
+            },
+            "confidence": {
+             "type": "string",
+             "description": "The confidence level for this field value choice.",
+             "enum": [
+              "low",
+              "medium",
+              "high"
+             ]
+            }
+           },
+           "required": [
+            "field_id",
+            "value"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "type": {
+          "nullable": true,
+          "oneOf": [
+           {
+            "type": "string",
+            "description": "The name of the issue type."
+           },
+           {
+            "type": "object",
+            "description": "The issue type with optional metadata.",
+            "properties": {
+             "value": {
+              "type": "string",
+              "description": "The name of the issue type to associate with this issue, or `null` to remove the current issue type.",
+              "nullable": true
+             },
+             "rationale": {
+              "type": "string",
+              "description": "Optional reasoning for selecting this type."
+             },
+             "suggest": {
+              "type": "boolean",
+              "description": "If `true`, the change is stored as a pending suggestion for human review rather than applied directly."
+             },
+             "confidence": {
+              "type": "string",
+              "description": "The confidence level for this type choice.",
+              "enum": [
+               "low",
+               "medium",
+               "high"
+              ]
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     "description": "Shortened."
+    },
+    "responses": {
+     "200": {
+      "description": "Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/issue"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "suggestions": {
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "value": {
+                  "type": "string"
+                 },
+                 "rationale": {
+                  "type": "string"
+                 },
+                 "suggest": {
+                  "type": "boolean"
+                 },
+                 "confidence": {
+                  "type": "string",
+                  "enum": [
+                   "low",
+                   "medium",
+                   "high"
+                  ]
+                 },
+                 "ignored": {
+                  "type": "boolean"
+                 },
+                 "ignored_reason": {
+                  "type": "string",
+                  "enum": [
+                   "already_applied",
+                   "issue_already_closed"
+                  ]
+                 }
+                }
+               }
+              },
+              "issue_field_values": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "field_id": {
+                  "type": "integer"
+                 },
+                 "value": {
+                  "oneOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "number"
+                   },
+                   {
+                    "type": "array",
+                    "items": {
+                     "type": "string"
+                    }
+                   }
+                  ]
+                 },
+                 "rationale": {
+                  "type": "string"
+                 },
+                 "suggest": {
+                  "type": "boolean"
+                 },
+                 "confidence": {
+                  "type": "string",
+                  "enum": [
+                   "low",
+                   "medium",
+                   "high"
+                  ]
+                 },
+                 "ignored": {
+                  "type": "boolean"
+                 },
+                 "ignored_reason": {
+                  "type": "string",
+                  "enum": [
+                   "already_applied",
+                   "issue_already_closed"
+                  ]
+                 }
+                }
+               }
+              },
+              "labels": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "name": {
+                  "type": "string"
+                 },
+                 "rationale": {
+                  "type": "string"
+                 },
+                 "suggest": {
+                  "type": "boolean"
+                 },
+                 "confidence": {
+                  "type": "string",
+                  "enum": [
+                   "low",
+                   "medium",
+                   "high"
+                  ]
+                 },
+                 "ignored": {
+                  "type": "boolean"
+                 },
+                 "ignored_reason": {
+                  "type": "string",
+                  "enum": [
+                   "already_applied",
+                   "issue_already_closed"
+                  ]
+                 }
+                }
+               }
+              },
+              "assignees": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "login": {
+                  "type": "string"
+                 },
+                 "rationale": {
+                  "type": "string"
+                 },
+                 "suggest": {
+                  "type": "boolean"
+                 },
+                 "confidence": {
+                  "type": "string",
+                  "enum": [
+                   "low",
+                   "medium",
+                   "high"
+                  ]
+                 },
+                 "ignored": {
+                  "type": "boolean"
+                 },
+                 "ignored_reason": {
+                  "type": "string",
+                  "enum": [
+                   "already_applied",
+                   "issue_already_closed"
+                  ]
+                 }
+                }
+               }
+              },
+              "state": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "value": {
+                  "type": "string"
+                 },
+                 "state_reason": {
+                  "type": "string"
+                 },
+                 "duplicate_issue_id": {
+                  "type": "integer"
+                 },
+                 "rationale": {
+                  "type": "string"
+                 },
+                 "suggest": {
+                  "type": "boolean"
+                 },
+                 "confidence": {
+                  "type": "string",
+                  "enum": [
+                   "low",
+                   "medium",
+                   "high"
+                  ]
+                 },
+                 "ignored": {
+                  "type": "boolean"
+                 },
+                 "ignored_reason": {
+                  "type": "string",
+                  "enum": [
+                   "already_applied",
+                   "issue_already_closed"
+                  ]
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "Get an issue",
+    "tags": [
+     "issues"
+    ],
+    "operationId": "issues/get",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/owner"
+     },
+     {
+      "$ref": "#/components/parameters/repo"
+     },
+     {
+      "$ref": "#/components/parameters/issue-number"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/issue"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/repos/{owner}/{repo}/pulls/{pull_number}": {
+   "get": {
+    "summary": "Get a pull request",
+    "tags": [
+     "pulls"
+    ],
+    "operationId": "pulls/get",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/owner"
+     },
+     {
+      "$ref": "#/components/parameters/repo"
+     },
+     {
+      "$ref": "#/components/parameters/pull-number"
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/pull-request"
+        }
+       }
+      },
+      "description": "Shortened."
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "parameters": {
+   "issue-number": {
+    "name": "issue_number",
+    "description": "The number that identifies the issue.",
+    "in": "path",
+    "required": true,
+    "schema": {
+     "type": "integer"
+    }
+   },
+   "owner": {
+    "name": "owner",
+    "description": "The account owner of the repository. The name is not case sensitive.",
+    "in": "path",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   },
+   "pull-number": {
+    "name": "pull_number",
+    "description": "The number that identifies the pull request.",
+    "in": "path",
+    "required": true,
+    "schema": {
+     "type": "integer"
+    }
+   },
+   "repo": {
+    "name": "repo",
+    "description": "The name of the repository without the `.git` extension. The name is not case sensitive.",
+    "in": "path",
+    "required": true,
+    "schema": {
+     "type": "string"
+    }
+   }
+  },
+  "schemas": {
+   "author-association": {
+    "title": "author_association",
+    "type": "string",
+    "description": "How the author is associated with the repository.",
+    "enum": [
+     "COLLABORATOR",
+     "CONTRIBUTOR",
+     "FIRST_TIMER",
+     "FIRST_TIME_CONTRIBUTOR",
+     "MANNEQUIN",
+     "MEMBER",
+     "NONE",
+     "OWNER"
+    ]
+   },
+   "auto-merge": {
+    "title": "Auto merge",
+    "description": "The status of auto merging a pull request.",
+    "type": "object",
+    "properties": {
+     "enabled_by": {
+      "$ref": "#/components/schemas/simple-user"
+     },
+     "merge_method": {
+      "type": "string",
+      "description": "The merge method to use.",
+      "enum": [
+       "merge",
+       "squash",
+       "rebase"
+      ]
+     },
+     "commit_title": {
+      "type": "string",
+      "description": "Title for the merge commit message."
+     },
+     "commit_message": {
+      "type": "string",
+      "description": "Commit message for the merge commit."
+     }
+    },
+    "required": [
+     "enabled_by",
+     "merge_method",
+     "commit_title",
+     "commit_message"
+    ],
+    "nullable": true
+   },
+   "enterprise": {
+    "title": "Enterprise",
+    "description": "An enterprise on GitHub.",
+    "type": "object",
+    "properties": {
+     "description": {
+      "description": "A short description of the enterprise.",
+      "type": "string",
+      "nullable": true
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "website_url": {
+      "description": "The enterprise's website URL.",
+      "type": "string",
+      "nullable": true,
+      "format": "uri"
+     },
+     "id": {
+      "description": "Unique identifier of the enterprise",
+      "type": "integer"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "name": {
+      "description": "The name of the enterprise.",
+      "type": "string"
+     },
+     "slug": {
+      "description": "The slug url identifier for the enterprise.",
+      "type": "string"
+     },
+     "created_at": {
+      "type": "string",
+      "nullable": true,
+      "format": "date-time"
+     },
+     "updated_at": {
+      "type": "string",
+      "nullable": true,
+      "format": "date-time"
+     },
+     "avatar_url": {
+      "type": "string",
+      "format": "uri"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "name",
+     "slug",
+     "html_url",
+     "created_at",
+     "updated_at",
+     "avatar_url"
+    ]
+   },
+   "issue": {
+    "title": "Issue",
+    "description": "Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "url": {
+      "description": "URL for the issue",
+      "type": "string",
+      "format": "uri"
+     },
+     "repository_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "labels_url": {
+      "type": "string"
+     },
+     "comments_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "events_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "number": {
+      "description": "Number uniquely identifying the issue within its repository",
+      "type": "integer"
+     },
+     "state": {
+      "description": "State of the issue; either 'open' or 'closed'",
+      "type": "string"
+     },
+     "status": {
+      "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+      "type": "object",
+      "nullable": true,
+      "properties": {
+       "id": {
+        "description": "The stable identifier of the planning status.",
+        "type": "integer",
+        "format": "int64"
+       },
+       "name": {
+        "description": "The display name of the planning status, which may change in the future.",
+        "type": "string"
+       },
+       "category": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "category"
+      ]
+     },
+     "state_reason": {
+      "description": "The reason for the current state",
+      "type": "string",
+      "nullable": true,
+      "enum": [
+       "completed",
+       "reopened",
+       "not_planned",
+       "duplicate"
+      ]
+     },
+     "title": {
+      "description": "Title of the issue",
+      "type": "string"
+     },
+     "body": {
+      "description": "Contents of the issue",
+      "type": "string",
+      "nullable": true
+     },
+     "user": {
+      "$ref": "#/components/schemas/nullable-simple-user"
+     },
+     "labels": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "integer",
+           "format": "int64"
+          },
+          "node_id": {
+           "type": "string"
+          },
+          "url": {
+           "type": "string",
+           "format": "uri"
+          },
+          "name": {
+           "type": "string"
+          },
+          "description": {
+           "type": "string",
+           "nullable": true
+          },
+          "color": {
+           "type": "string",
+           "nullable": true
+          },
+          "default": {
+           "type": "boolean"
+          },
+          "archived_by": {
+           "description": "The user who archived the label, or `null` if it has not been archived.",
+           "nullable": true,
+           "allOf": [
+            {
+             "$ref": "#/components/schemas/simple-user"
+            }
+           ]
+          }
+         }
+        }
+       ]
+      }
+     },
+     "assignee": {
+      "$ref": "#/components/schemas/nullable-simple-user"
+     },
+     "assignees": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/simple-user"
+      }
+     },
+     "milestone": {
+      "$ref": "#/components/schemas/nullable-milestone"
+     },
+     "locked": {
+      "type": "boolean"
+     },
+     "active_lock_reason": {
+      "type": "string",
+      "nullable": true
+     },
+     "comments": {
+      "type": "integer"
+     },
+     "pull_request": {
+      "type": "object",
+      "properties": {
+       "merged_at": {
+        "type": "string",
+        "format": "date-time",
+        "nullable": true
+       },
+       "diff_url": {
+        "type": "string",
+        "format": "uri",
+        "nullable": true
+       },
+       "html_url": {
+        "type": "string",
+        "format": "uri",
+        "nullable": true
+       },
+       "patch_url": {
+        "type": "string",
+        "format": "uri",
+        "nullable": true
+       },
+       "url": {
+        "type": "string",
+        "format": "uri",
+        "nullable": true
+       }
+      },
+      "required": [
+       "diff_url",
+       "html_url",
+       "patch_url",
+       "url"
+      ]
+     },
+     "closed_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "draft": {
+      "type": "boolean"
+     },
+     "closed_by": {
+      "$ref": "#/components/schemas/nullable-simple-user"
+     },
+     "body_html": {
+      "type": "string"
+     },
+     "body_text": {
+      "type": "string"
+     },
+     "timeline_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "type": {
+      "$ref": "#/components/schemas/issue-type"
+     },
+     "repository": {
+      "$ref": "#/components/schemas/repository"
+     },
+     "performed_via_github_app": {
+      "$ref": "#/components/schemas/nullable-integration"
+     },
+     "author_association": {
+      "$ref": "#/components/schemas/author-association"
+     },
+     "reactions": {
+      "$ref": "#/components/schemas/reaction-rollup"
+     },
+     "sub_issues_summary": {
+      "$ref": "#/components/schemas/sub-issues-summary"
+     },
+     "parent_issue_url": {
+      "description": "URL to get the parent issue of this issue, if it is a sub-issue",
+      "type": "string",
+      "format": "uri",
+      "nullable": true
+     },
+     "pinned_comment": {
+      "$ref": "#/components/schemas/nullable-issue-comment"
+     },
+     "issue_dependencies_summary": {
+      "$ref": "#/components/schemas/issue-dependencies-summary"
+     },
+     "issue_field_values": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/issue-field-value"
+      }
+     }
+    },
+    "required": [
+     "assignee",
+     "closed_at",
+     "comments",
+     "comments_url",
+     "events_url",
+     "html_url",
+     "id",
+     "node_id",
+     "labels",
+     "labels_url",
+     "milestone",
+     "number",
+     "repository_url",
+     "state",
+     "locked",
+     "title",
+     "url",
+     "user",
+     "created_at",
+     "updated_at"
+    ]
+   },
+   "issue-dependencies-summary": {
+    "title": "Issue Dependencies Summary",
+    "type": "object",
+    "properties": {
+     "blocked_by": {
+      "type": "integer"
+     },
+     "blocking": {
+      "type": "integer"
+     },
+     "total_blocked_by": {
+      "type": "integer"
+     },
+     "total_blocking": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "blocked_by",
+     "blocking",
+     "total_blocked_by",
+     "total_blocking"
+    ]
+   },
+   "issue-field-value": {
+    "title": "Issue Field Value",
+    "description": "A value assigned to an issue field",
+    "type": "object",
+    "properties": {
+     "issue_field_id": {
+      "description": "Unique identifier for the issue field.",
+      "type": "integer",
+      "format": "int64"
+     },
+     "issue_field_name": {
+      "description": "The human-readable name of the issue field.",
+      "type": "string"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "data_type": {
+      "description": "The data type of the issue field",
+      "type": "string",
+      "enum": [
+       "text",
+       "single_select",
+       "multi_select",
+       "number",
+       "date"
+      ]
+     },
+     "value": {
+      "description": "The value of the issue field",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "nullable": true
+     },
+     "single_select_option": {
+      "description": "Details about the selected option (only present for single_select fields)",
+      "type": "object",
+      "properties": {
+       "id": {
+        "description": "Unique identifier for the option.",
+        "type": "integer",
+        "format": "int64"
+       },
+       "name": {
+        "description": "The name of the option",
+        "type": "string"
+       },
+       "color": {
+        "description": "The color of the option",
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "color"
+      ],
+      "nullable": true
+     },
+     "multi_select_options": {
+      "description": "Details about the selected options",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "description": "Unique identifier for the option.",
+         "type": "integer",
+         "format": "int64"
+        },
+        "name": {
+         "description": "The name of the option",
+         "type": "string"
+        },
+        "color": {
+         "description": "The color of the option",
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "name",
+        "color"
+       ]
+      },
+      "nullable": true
+     }
+    },
+    "required": [
+     "issue_field_id",
+     "node_id",
+     "data_type",
+     "value"
+    ]
+   },
+   "issue-type": {
+    "title": "Issue Type",
+    "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
+    "type": "object",
+    "nullable": true,
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The unique identifier of the issue type."
+     },
+     "node_id": {
+      "type": "string",
+      "description": "The node identifier of the issue type."
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the issue type."
+     },
+     "description": {
+      "type": "string",
+      "description": "The description of the issue type.",
+      "nullable": true
+     },
+     "color": {
+      "type": "string",
+      "description": "The color of the issue type.",
+      "enum": [
+       "gray",
+       "blue",
+       "green",
+       "yellow",
+       "orange",
+       "red",
+       "pink",
+       "purple"
+      ],
+      "nullable": true
+     },
+     "created_at": {
+      "type": "string",
+      "description": "The time the issue type created.",
+      "format": "date-time"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "The time the issue type last updated.",
+      "format": "date-time"
+     },
+     "is_enabled": {
+      "type": "boolean",
+      "description": "The enabled state of the issue type."
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "name",
+     "description"
+    ]
+   },
+   "link": {
+    "title": "Link",
+    "description": "Hypermedia Link",
+    "type": "object",
+    "properties": {
+     "href": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "href"
+    ]
+   },
+   "nullable-integration": {
+    "title": "GitHub app",
+    "type": "object",
+    "nullable": true,
+    "properties": {
+     "id": {
+      "description": "Unique identifier of the GitHub app",
+      "type": "integer"
+     },
+     "slug": {
+      "description": "The slug name of the GitHub app",
+      "type": "string"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "client_id": {
+      "type": "string"
+     },
+     "owner": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/simple-user"
+       },
+       {
+        "$ref": "#/components/schemas/enterprise"
+       }
+      ]
+     },
+     "name": {
+      "description": "The name of the GitHub app",
+      "type": "string"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true
+     },
+     "external_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "permissions": {
+      "description": "The set of permissions for the GitHub app",
+      "type": "object",
+      "properties": {
+       "issues": {
+        "type": "string"
+       },
+       "checks": {
+        "type": "string"
+       },
+       "metadata": {
+        "type": "string"
+       },
+       "contents": {
+        "type": "string"
+       },
+       "deployments": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "installations_count": {
+      "description": "The number of installations associated with the GitHub app. Only returned when the integration is requesting details about itself.",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "owner",
+     "name",
+     "description",
+     "external_url",
+     "html_url",
+     "created_at",
+     "updated_at",
+     "permissions",
+     "events"
+    ]
+   },
+   "nullable-issue-comment": {
+    "title": "Issue Comment",
+    "description": "Comments provide a way for people to collaborate on an issue.",
+    "type": "object",
+    "properties": {
+     "id": {
+      "description": "Unique identifier of the issue comment",
+      "type": "integer",
+      "format": "int64"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "url": {
+      "description": "URL for the issue comment",
+      "type": "string",
+      "format": "uri"
+     },
+     "body": {
+      "description": "Contents of the issue comment",
+      "type": "string"
+     },
+     "body_text": {
+      "type": "string"
+     },
+     "body_html": {
+      "type": "string"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "user": {
+      "$ref": "#/components/schemas/nullable-simple-user"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "issue_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "author_association": {
+      "$ref": "#/components/schemas/author-association"
+     },
+     "performed_via_github_app": {
+      "$ref": "#/components/schemas/nullable-integration"
+     },
+     "reactions": {
+      "$ref": "#/components/schemas/reaction-rollup"
+     },
+     "pin": {
+      "$ref": "#/components/schemas/nullable-pinned-issue-comment"
+     },
+     "minimized": {
+      "$ref": "#/components/schemas/nullable-issue-comment-minimized"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "html_url",
+     "issue_url",
+     "user",
+     "url",
+     "created_at",
+     "updated_at"
+    ],
+    "nullable": true
+   },
+   "nullable-issue-comment-minimized": {
+    "title": "Minimized Issue Comment",
+    "description": "Details about why an issue comment was minimized.",
+    "type": "object",
+    "properties": {
+     "reason": {
+      "description": "The reason the comment was minimized.",
+      "type": "string",
+      "nullable": true
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "nullable": true
+   },
+   "nullable-license-simple": {
+    "title": "License Simple",
+    "description": "License Simple",
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string",
+      "nullable": true,
+      "format": "uri"
+     },
+     "spdx_id": {
+      "type": "string",
+      "nullable": true
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     }
+    },
+    "required": [
+     "key",
+     "name",
+     "url",
+     "spdx_id",
+     "node_id"
+    ],
+    "nullable": true
+   },
+   "nullable-milestone": {
+    "title": "Milestone",
+    "description": "A collection of related issues and pull requests.",
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "labels_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "id": {
+      "type": "integer"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "number": {
+      "description": "The number of the milestone.",
+      "type": "integer"
+     },
+     "state": {
+      "description": "The state of the milestone.",
+      "type": "string",
+      "enum": [
+       "open",
+       "closed"
+      ],
+      "default": "open"
+     },
+     "title": {
+      "description": "The title of the milestone.",
+      "type": "string"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true
+     },
+     "creator": {
+      "$ref": "#/components/schemas/nullable-simple-user"
+     },
+     "open_issues": {
+      "type": "integer"
+     },
+     "closed_issues": {
+      "type": "integer"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "closed_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true
+     },
+     "due_on": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true
+     }
+    },
+    "required": [
+     "closed_issues",
+     "creator",
+     "description",
+     "due_on",
+     "closed_at",
+     "id",
+     "node_id",
+     "labels_url",
+     "html_url",
+     "number",
+     "open_issues",
+     "state",
+     "title",
+     "url",
+     "created_at",
+     "updated_at"
+    ],
+    "nullable": true
+   },
+   "nullable-pinned-issue-comment": {
+    "title": "Pinned Issue Comment",
+    "description": "Context around who pinned an issue comment and when it was pinned.",
+    "type": "object",
+    "properties": {
+     "pinned_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "pinned_by": {
+      "$ref": "#/components/schemas/nullable-simple-user"
+     }
+    },
+    "required": [
+     "pinned_at",
+     "pinned_by"
+    ],
+    "nullable": true
+   },
+   "nullable-simple-user": {
+    "title": "Simple User",
+    "description": "A GitHub user.",
+    "type": "object",
+    "properties": {
+     "name": {
+      "nullable": true,
+      "type": "string"
+     },
+     "email": {
+      "nullable": true,
+      "type": "string"
+     },
+     "login": {
+      "type": "string"
+     },
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "avatar_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "nullable": true
+     },
+     "url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "followers_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "following_url": {
+      "type": "string"
+     },
+     "gists_url": {
+      "type": "string"
+     },
+     "starred_url": {
+      "type": "string"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "organizations_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "repos_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "events_url": {
+      "type": "string"
+     },
+     "received_events_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "type": {
+      "type": "string"
+     },
+     "site_admin": {
+      "type": "boolean"
+     },
+     "starred_at": {
+      "type": "string"
+     },
+     "user_view_type": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "avatar_url",
+     "events_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "gravatar_id",
+     "html_url",
+     "id",
+     "node_id",
+     "login",
+     "organizations_url",
+     "received_events_url",
+     "repos_url",
+     "site_admin",
+     "starred_url",
+     "subscriptions_url",
+     "type",
+     "url"
+    ],
+    "nullable": true
+   },
+   "pull-request": {
+    "type": "object",
+    "title": "Pull Request",
+    "properties": {
+     "url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "diff_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "patch_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "issue_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "commits_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "review_comments_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "review_comment_url": {
+      "type": "string"
+     },
+     "comments_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "statuses_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "number": {
+      "description": "Number uniquely identifying the pull request within its repository.",
+      "type": "integer"
+     },
+     "state": {
+      "description": "State of this Pull Request. Either `open` or `closed`.",
+      "enum": [
+       "open",
+       "closed"
+      ],
+      "type": "string"
+     },
+     "locked": {
+      "type": "boolean"
+     },
+     "title": {
+      "description": "The title of the pull request.",
+      "type": "string"
+     },
+     "user": {
+      "$ref": "#/components/schemas/simple-user"
+     },
+     "body": {
+      "type": "string",
+      "nullable": true
+     },
+     "labels": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "integer",
+         "format": "int64"
+        },
+        "node_id": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string",
+         "nullable": true
+        },
+        "color": {
+         "type": "string"
+        },
+        "default": {
+         "type": "boolean"
+        },
+        "archived_by": {
+         "description": "The user who archived the label, or `null` if it has not been archived.",
+         "nullable": true,
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/simple-user"
+          }
+         ]
+        }
+       },
+       "required": [
+        "id",
+        "node_id",
+        "url",
+        "name",
+        "description",
+        "color",
+        "default",
+        "archived_at",
+        "archived_by"
+       ]
+      }
+     },
+     "milestone": {
+      "$ref": "#/components/schemas/nullable-milestone"
+     },
+     "active_lock_reason": {
+      "type": "string",
+      "nullable": true
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "closed_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true
+     },
+     "merged_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true
+     },
+     "merge_commit_sha": {
+      "type": "string",
+      "nullable": true
+     },
+     "assignee": {
+      "$ref": "#/components/schemas/nullable-simple-user"
+     },
+     "assignees": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/simple-user"
+      }
+     },
+     "requested_reviewers": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/simple-user"
+      }
+     },
+     "requested_teams": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/team-simple"
+      }
+     },
+     "head": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string"
+       },
+       "repo": {
+        "$ref": "#/components/schemas/repository"
+       },
+       "sha": {
+        "type": "string"
+       },
+       "user": {
+        "$ref": "#/components/schemas/simple-user"
+       }
+      },
+      "required": [
+       "label",
+       "ref",
+       "repo",
+       "sha",
+       "user"
+      ]
+     },
+     "base": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string"
+       },
+       "repo": {
+        "$ref": "#/components/schemas/repository"
+       },
+       "sha": {
+        "type": "string"
+       },
+       "user": {
+        "$ref": "#/components/schemas/simple-user"
+       }
+      },
+      "required": [
+       "label",
+       "ref",
+       "repo",
+       "sha",
+       "user"
+      ]
+     },
+     "_links": {
+      "type": "object",
+      "properties": {
+       "comments": {
+        "$ref": "#/components/schemas/link"
+       },
+       "commits": {
+        "$ref": "#/components/schemas/link"
+       },
+       "statuses": {
+        "$ref": "#/components/schemas/link"
+       },
+       "html": {
+        "$ref": "#/components/schemas/link"
+       },
+       "issue": {
+        "$ref": "#/components/schemas/link"
+       },
+       "review_comments": {
+        "$ref": "#/components/schemas/link"
+       },
+       "review_comment": {
+        "$ref": "#/components/schemas/link"
+       },
+       "self": {
+        "$ref": "#/components/schemas/link"
+       }
+      },
+      "required": [
+       "comments",
+       "commits",
+       "statuses",
+       "html",
+       "issue",
+       "review_comments",
+       "review_comment",
+       "self"
+      ]
+     },
+     "author_association": {
+      "$ref": "#/components/schemas/author-association"
+     },
+     "auto_merge": {
+      "$ref": "#/components/schemas/auto-merge"
+     },
+     "stack": {
+      "$ref": "#/components/schemas/pull-request-stack"
+     },
+     "draft": {
+      "description": "Indicates whether or not the pull request is a draft.",
+      "type": "boolean"
+     },
+     "merged": {
+      "type": "boolean"
+     },
+     "mergeable": {
+      "type": "boolean",
+      "nullable": true
+     },
+     "rebaseable": {
+      "type": "boolean",
+      "nullable": true
+     },
+     "mergeable_state": {
+      "type": "string"
+     },
+     "merged_by": {
+      "$ref": "#/components/schemas/nullable-simple-user"
+     },
+     "comments": {
+      "type": "integer"
+     },
+     "review_comments": {
+      "type": "integer"
+     },
+     "maintainer_can_modify": {
+      "description": "Indicates whether maintainers can modify the pull request.",
+      "type": "boolean"
+     },
+     "commits": {
+      "type": "integer"
+     },
+     "additions": {
+      "type": "integer"
+     },
+     "deletions": {
+      "type": "integer"
+     },
+     "changed_files": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "_links",
+     "assignee",
+     "labels",
+     "base",
+     "body",
+     "closed_at",
+     "comments_url",
+     "commits_url",
+     "created_at",
+     "diff_url",
+     "head",
+     "html_url",
+     "id",
+     "node_id",
+     "issue_url",
+     "merge_commit_sha",
+     "merged_at",
+     "milestone",
+     "number",
+     "patch_url",
+     "review_comment_url",
+     "review_comments_url",
+     "statuses_url",
+     "state",
+     "locked",
+     "title",
+     "updated_at",
+     "url",
+     "user",
+     "author_association",
+     "auto_merge",
+     "additions",
+     "changed_files",
+     "comments",
+     "commits",
+     "deletions",
+     "mergeable",
+     "mergeable_state",
+     "merged",
+     "maintainer_can_modify",
+     "merged_by",
+     "review_comments"
+    ]
+   },
+   "pull-request-stack": {
+    "title": "Pull Request Stack",
+    "description": "The stack information associated with a pull request.",
+    "type": "object",
+    "properties": {
+     "base": {
+      "type": "object",
+      "properties": {
+       "ref": {
+        "type": "string",
+        "description": "The base ref of the stack this pull request belongs to."
+       },
+       "sha": {
+        "type": "string",
+        "description": "The base SHA of the stack this pull request belongs to."
+       }
+      },
+      "required": [
+       "ref",
+       "sha"
+      ]
+     },
+     "size": {
+      "type": "integer",
+      "description": "The total number of pull requests in the stack."
+     },
+     "position": {
+      "type": "integer",
+      "description": "The one-based position of this pull request within the stack, where 1 is the bottom of the stack."
+     },
+     "id": {
+      "type": "integer",
+      "description": "The ID of the stack that this pull request belongs to."
+     },
+     "number": {
+      "type": "integer",
+      "description": "The number of the stack that this pull request belongs to."
+     }
+    },
+    "required": [
+     "base"
+    ],
+    "nullable": true
+   },
+   "rate-limit": {
+    "title": "Rate Limit",
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer"
+     },
+     "remaining": {
+      "type": "integer"
+     },
+     "reset": {
+      "type": "integer"
+     },
+     "used": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "limit",
+     "remaining",
+     "reset",
+     "used"
+    ]
+   },
+   "rate-limit-overview": {
+    "title": "Rate Limit Overview",
+    "type": "object",
+    "properties": {
+     "resources": {
+      "type": "object",
+      "properties": {
+       "core": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "graphql": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "search": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "code_search": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "source_import": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "integration_manifest": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "actions_runner_registration": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "scim": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "dependency_snapshots": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "dependency_sbom": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "code_scanning_autofix": {
+        "$ref": "#/components/schemas/rate-limit"
+       },
+       "copilot_usage_records": {
+        "$ref": "#/components/schemas/rate-limit"
+       }
+      },
+      "required": [
+       "core",
+       "search"
+      ]
+     },
+     "rate": {
+      "$ref": "#/components/schemas/rate-limit"
+     }
+    },
+    "required": [
+     "rate",
+     "resources"
+    ]
+   },
+   "reaction-rollup": {
+    "title": "Reaction Rollup",
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "total_count": {
+      "type": "integer"
+     },
+     "+1": {
+      "type": "integer"
+     },
+     "-1": {
+      "type": "integer"
+     },
+     "laugh": {
+      "type": "integer"
+     },
+     "confused": {
+      "type": "integer"
+     },
+     "heart": {
+      "type": "integer"
+     },
+     "hooray": {
+      "type": "integer"
+     },
+     "eyes": {
+      "type": "integer"
+     },
+     "rocket": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "url",
+     "total_count",
+     "+1",
+     "-1",
+     "laugh",
+     "confused",
+     "heart",
+     "hooray",
+     "eyes",
+     "rocket"
+    ]
+   },
+   "repository": {
+    "title": "Repository",
+    "description": "A repository on GitHub.",
+    "type": "object",
+    "properties": {
+     "id": {
+      "description": "Unique identifier of the repository",
+      "type": "integer",
+      "format": "int64"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "name": {
+      "description": "The name of the repository.",
+      "type": "string"
+     },
+     "full_name": {
+      "type": "string"
+     },
+     "license": {
+      "$ref": "#/components/schemas/nullable-license-simple"
+     },
+     "forks": {
+      "type": "integer"
+     },
+     "permissions": {
+      "type": "object",
+      "properties": {
+       "admin": {
+        "type": "boolean"
+       },
+       "pull": {
+        "type": "boolean"
+       },
+       "triage": {
+        "type": "boolean"
+       },
+       "push": {
+        "type": "boolean"
+       },
+       "maintain": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "admin",
+       "pull",
+       "push"
+      ]
+     },
+     "owner": {
+      "$ref": "#/components/schemas/simple-user"
+     },
+     "private": {
+      "description": "Whether the repository is private or public.",
+      "default": false,
+      "type": "boolean"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true
+     },
+     "fork": {
+      "type": "boolean"
+     },
+     "url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "archive_url": {
+      "type": "string"
+     },
+     "assignees_url": {
+      "type": "string"
+     },
+     "blobs_url": {
+      "type": "string"
+     },
+     "branches_url": {
+      "type": "string"
+     },
+     "collaborators_url": {
+      "type": "string"
+     },
+     "comments_url": {
+      "type": "string"
+     },
+     "commits_url": {
+      "type": "string"
+     },
+     "compare_url": {
+      "type": "string"
+     },
+     "contents_url": {
+      "type": "string"
+     },
+     "contributors_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "deployments_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "downloads_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "events_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "forks_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "git_commits_url": {
+      "type": "string"
+     },
+     "git_refs_url": {
+      "type": "string"
+     },
+     "git_tags_url": {
+      "type": "string"
+     },
+     "git_url": {
+      "type": "string"
+     },
+     "issue_comment_url": {
+      "type": "string"
+     },
+     "issue_events_url": {
+      "type": "string"
+     },
+     "issues_url": {
+      "type": "string"
+     },
+     "keys_url": {
+      "type": "string"
+     },
+     "labels_url": {
+      "type": "string"
+     },
+     "languages_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "merges_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "milestones_url": {
+      "type": "string"
+     },
+     "notifications_url": {
+      "type": "string"
+     },
+     "pulls_url": {
+      "type": "string"
+     },
+     "releases_url": {
+      "type": "string"
+     },
+     "ssh_url": {
+      "type": "string"
+     },
+     "stargazers_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "statuses_url": {
+      "type": "string"
+     },
+     "subscribers_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "subscription_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "tags_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "teams_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "trees_url": {
+      "type": "string"
+     },
+     "clone_url": {
+      "type": "string"
+     },
+     "mirror_url": {
+      "type": "string",
+      "format": "uri",
+      "nullable": true
+     },
+     "hooks_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "svn_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "homepage": {
+      "type": "string",
+      "format": "uri",
+      "nullable": true
+     },
+     "language": {
+      "type": "string",
+      "nullable": true
+     },
+     "forks_count": {
+      "type": "integer"
+     },
+     "stargazers_count": {
+      "type": "integer"
+     },
+     "watchers_count": {
+      "type": "integer"
+     },
+     "size": {
+      "description": "The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the size is 0.",
+      "type": "integer"
+     },
+     "default_branch": {
+      "description": "The default branch of the repository.",
+      "type": "string"
+     },
+     "open_issues_count": {
+      "type": "integer"
+     },
+     "is_template": {
+      "description": "Whether this repository acts as a template that can be used to generate new repositories.",
+      "default": false,
+      "type": "boolean"
+     },
+     "topics": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "has_issues": {
+      "description": "Whether issues are enabled.",
+      "default": true,
+      "type": "boolean"
+     },
+     "has_projects": {
+      "description": "Whether projects are enabled.",
+      "default": true,
+      "type": "boolean"
+     },
+     "has_wiki": {
+      "description": "Whether the wiki is enabled.",
+      "default": true,
+      "type": "boolean"
+     },
+     "has_pages": {
+      "type": "boolean"
+     },
+     "has_downloads": {
+      "description": "Whether downloads are enabled.",
+      "default": true,
+      "type": "boolean",
+      "deprecated": true
+     },
+     "has_discussions": {
+      "description": "Whether discussions are enabled.",
+      "default": false,
+      "type": "boolean"
+     },
+     "has_pull_requests": {
+      "description": "Whether pull requests are enabled.",
+      "default": true,
+      "type": "boolean"
+     },
+     "pull_request_creation_policy": {
+      "description": "The policy controlling who can create pull requests: all or collaborators_only.",
+      "type": "string",
+      "enum": [
+       "all",
+       "collaborators_only"
+      ]
+     },
+     "archived": {
+      "description": "Whether the repository is archived.",
+      "default": false,
+      "type": "boolean"
+     },
+     "disabled": {
+      "type": "boolean",
+      "description": "Returns whether or not this repository disabled."
+     },
+     "visibility": {
+      "description": "The repository visibility: public, private, or internal.",
+      "default": "public",
+      "type": "string"
+     },
+     "pushed_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true
+     },
+     "allow_rebase_merge": {
+      "description": "Whether to allow rebase merges for pull requests.",
+      "default": true,
+      "type": "boolean"
+     },
+     "temp_clone_token": {
+      "type": "string"
+     },
+     "allow_squash_merge": {
+      "description": "Whether to allow squash merges for pull requests.",
+      "default": true,
+      "type": "boolean"
+     },
+     "allow_auto_merge": {
+      "description": "Whether to allow Auto-merge to be used on pull requests.",
+      "default": false,
+      "type": "boolean"
+     },
+     "delete_branch_on_merge": {
+      "description": "Whether to delete head branches when pull requests are merged",
+      "default": false,
+      "type": "boolean"
+     },
+     "allow_update_branch": {
+      "description": "Whether or not a pull request head branch that is behind its base branch can always be updated even if it is not required to be up to date before merging.",
+      "default": false,
+      "type": "boolean"
+     },
+     "use_squash_pr_title_as_default": {
+      "type": "boolean",
+      "description": "Whether a squash merge commit can use the pull request title as default. **This property is closing down. Please use `squash_merge_commit_title` instead.",
+      "default": false,
+      "deprecated": true
+     },
+     "squash_merge_commit_title": {
+      "type": "string",
+      "enum": [
+       "PR_TITLE",
+       "COMMIT_OR_PR_TITLE"
+      ]
+     },
+     "squash_merge_commit_message": {
+      "type": "string",
+      "enum": [
+       "PR_BODY",
+       "COMMIT_MESSAGES",
+       "BLANK"
+      ]
+     },
+     "merge_commit_title": {
+      "type": "string",
+      "enum": [
+       "PR_TITLE",
+       "MERGE_MESSAGE"
+      ]
+     },
+     "merge_commit_message": {
+      "type": "string",
+      "enum": [
+       "PR_BODY",
+       "PR_TITLE",
+       "BLANK"
+      ]
+     },
+     "allow_merge_commit": {
+      "description": "Whether to allow merge commits for pull requests.",
+      "default": true,
+      "type": "boolean"
+     },
+     "allow_forking": {
+      "description": "Whether to allow forking this repo",
+      "type": "boolean"
+     },
+     "web_commit_signoff_required": {
+      "description": "Whether to require contributors to sign off on web-based commits",
+      "default": false,
+      "type": "boolean"
+     },
+     "open_issues": {
+      "type": "integer"
+     },
+     "watchers": {
+      "type": "integer"
+     },
+     "master_branch": {
+      "type": "string"
+     },
+     "starred_at": {
+      "type": "string"
+     },
+     "anonymous_access_enabled": {
+      "type": "boolean",
+      "description": "Whether anonymous git access is enabled for this repository"
+     },
+     "code_search_index_status": {
+      "type": "object",
+      "description": "The status of the code search index for this repository",
+      "properties": {
+       "lexical_search_ok": {
+        "type": "boolean"
+       },
+       "lexical_commit_sha": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "required": [
+     "archive_url",
+     "assignees_url",
+     "blobs_url",
+     "branches_url",
+     "collaborators_url",
+     "comments_url",
+     "commits_url",
+     "compare_url",
+     "contents_url",
+     "contributors_url",
+     "deployments_url",
+     "description",
+     "downloads_url",
+     "events_url",
+     "fork",
+     "forks_url",
+     "full_name",
+     "git_commits_url",
+     "git_refs_url",
+     "git_tags_url",
+     "hooks_url",
+     "html_url",
+     "id",
+     "node_id",
+     "issue_comment_url",
+     "issue_events_url",
+     "issues_url",
+     "keys_url",
+     "labels_url",
+     "languages_url",
+     "merges_url",
+     "milestones_url",
+     "name",
+     "notifications_url",
+     "owner",
+     "private",
+     "pulls_url",
+     "releases_url",
+     "stargazers_url",
+     "statuses_url",
+     "subscribers_url",
+     "subscription_url",
+     "tags_url",
+     "teams_url",
+     "trees_url",
+     "url",
+     "clone_url",
+     "default_branch",
+     "forks",
+     "forks_count",
+     "git_url",
+     "has_downloads",
+     "has_issues",
+     "has_projects",
+     "has_wiki",
+     "has_pages",
+     "homepage",
+     "language",
+     "archived",
+     "disabled",
+     "mirror_url",
+     "open_issues",
+     "open_issues_count",
+     "license",
+     "pushed_at",
+     "size",
+     "ssh_url",
+     "stargazers_count",
+     "svn_url",
+     "watchers",
+     "watchers_count",
+     "created_at",
+     "updated_at"
+    ]
+   },
+   "simple-user": {
+    "title": "Simple User",
+    "description": "A GitHub user.",
+    "type": "object",
+    "properties": {
+     "name": {
+      "nullable": true,
+      "type": "string"
+     },
+     "email": {
+      "nullable": true,
+      "type": "string"
+     },
+     "login": {
+      "type": "string"
+     },
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "avatar_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "nullable": true
+     },
+     "url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "followers_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "following_url": {
+      "type": "string"
+     },
+     "gists_url": {
+      "type": "string"
+     },
+     "starred_url": {
+      "type": "string"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "organizations_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "repos_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "events_url": {
+      "type": "string"
+     },
+     "received_events_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "type": {
+      "type": "string"
+     },
+     "site_admin": {
+      "type": "boolean"
+     },
+     "starred_at": {
+      "type": "string"
+     },
+     "user_view_type": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "avatar_url",
+     "events_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "gravatar_id",
+     "html_url",
+     "id",
+     "node_id",
+     "login",
+     "organizations_url",
+     "received_events_url",
+     "repos_url",
+     "site_admin",
+     "starred_url",
+     "subscriptions_url",
+     "type",
+     "url"
+    ]
+   },
+   "sub-issues-summary": {
+    "title": "Sub-issues Summary",
+    "type": "object",
+    "properties": {
+     "total": {
+      "type": "integer"
+     },
+     "completed": {
+      "type": "integer"
+     },
+     "percent_completed": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "total",
+     "completed",
+     "percent_completed"
+    ]
+   },
+   "team-simple": {
+    "title": "Team Simple",
+    "description": "Groups of organization members that gives permissions on specified repositories.",
+    "type": "object",
+    "properties": {
+     "id": {
+      "description": "Unique identifier of the team",
+      "type": "integer"
+     },
+     "node_id": {
+      "type": "string"
+     },
+     "url": {
+      "description": "URL for the team",
+      "type": "string",
+      "format": "uri"
+     },
+     "members_url": {
+      "type": "string"
+     },
+     "name": {
+      "description": "Name of the team",
+      "type": "string"
+     },
+     "description": {
+      "description": "Description of the team",
+      "type": "string",
+      "nullable": true
+     },
+     "permission": {
+      "description": "Permission that the team will have for its repositories",
+      "type": "string"
+     },
+     "privacy": {
+      "description": "The level of privacy this team should have",
+      "type": "string"
+     },
+     "notification_setting": {
+      "description": "The notification setting the team has set",
+      "type": "string"
+     },
+     "html_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "repositories_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "slug": {
+      "type": "string"
+     },
+     "ldap_dn": {
+      "description": "Distinguished Name (DN) that team maps to within LDAP environment",
+      "type": "string"
+     },
+     "type": {
+      "description": "The ownership type of the team",
+      "type": "string",
+      "enum": [
+       "enterprise",
+       "organization"
+      ]
+     },
+     "organization_id": {
+      "type": "integer",
+      "description": "Unique identifier of the organization to which this team belongs"
+     },
+     "enterprise_id": {
+      "type": "integer",
+      "description": "Unique identifier of the enterprise to which this team belongs"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "url",
+     "members_url",
+     "name",
+     "description",
+     "permission",
+     "html_url",
+     "repositories_url",
+     "slug",
+     "type"
+    ]
+   }
+  }
+ }
+}

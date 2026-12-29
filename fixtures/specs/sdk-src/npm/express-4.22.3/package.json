@@ -1,0 +1,7 @@
+{
+  "name": "express",
+  "version": "4.22.3",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+{
+  "change_key": "7e5a5e81545413e2fe71c5419499401acc367277056906241e098404da0324c3",
+  "repo_id": "repo_snack-shop-py",
+  "branch": "sma/7e5a5e81545413e2",
+  "base_branch": "main",
+  "base_sha": null,
+  "title": "Update AcmePay API usage for 2026-10-01",
+  "body": "AcmePay API 2026-01-15 to 2026-10-01. Source: https://docs.acmepay.example/changelog/2026-10-01\n\n| Place | Change | Written by |\n|---|---|---|\n| `app/payments.py:4` | API version 2026-10-01 | codemod |\n| `app/payments.py:9` | source is now payment_method when creating a payment | codemod |\n| `app/payments.py:15` | fee moved to charges.fee | codemod |\n\n## Checked\n\n- edits_apply: All file hashes match and no edits overlap\n- allowed_paths: 1 file changed, and it was scanned\n- edit_windows: Every edit is inside its site's function or statement\n- forbidden_content: No new process, network, eval or encoded content\n- secrets: No credential pattern in the patch\n- parses: 1 of 1 edited files parse\n- idempotent: A rescan offers no further automatic edit\n- old_usage_gone: No old usage at the edited sites\n- new_contract: Every edited site matches the new API description\n- tests_baseline: 2 of 2 tests passed before the change\n- tests_after: 2 of 2 tests passed after the change\n- changed_lines_executed: Every edited site was executed by a test\n- sites_resolved: No affected site was left unfixed\n\n## Not checked\n\n- types_delta (not_run): Python type checking is not part of version 1\n- Mocked tests may never reach the real API\n\n## Left unchanged\n\nNone.\n\n## Undo\n\nRevert this pull request.\n\n<!-- sma:change_key=7e5a5e81545413e2fe71c5419499401acc367277056906241e098404da0324c3 -->\n",
+  "is_draft": false,
+  "patch": "--- a/app/payments.py\n+++ b/app/payments.py\n@@ -1,15 +1,15 @@\n import requests\n \n API = \"https://api.acmepay.example/v1\"\n-HEADERS = {\"AcmePay-Version\": \"2026-01-15\"}\n+HEADERS = {\"AcmePay-Version\": \"2026-10-01\"}\n \n \n def charge(token, amount):\n-    body = {\"amount\": amount, \"source\": token}\n+    body = {\"amount\": amount, \"payment_method\": token}\n     response = requests.post(f\"{API}/payments\", headers=HEADERS, json=body, timeout=10)\n     return response.json()[\"id\"]\n \n \n def fee_for(payment_id):\n     payment = requests.get(f\"{API}/payments/{payment_id}\", headers=HEADERS, timeout=10).json()\n-    return payment[\"fee\"]\n+    return payment[\"charges\"][\"fee\"]\n",
+  "files": [
+    {
+      "path": "app/payments.py",
+      "mode": "100644",
+      "before_sha256": "cd67783a1aa13623e6cbb6cf5c23c84e7eaca9e0c6ee2cf57b80eddffad5e02b",
+      "after_sha256": "d4763ea79a1a0cb72c352af353cf725db93d3f354339fa04969ef5b7d8e458bb"
+    }
+  ]
+}

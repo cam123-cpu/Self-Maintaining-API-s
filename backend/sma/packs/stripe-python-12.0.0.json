@@ -1,0 +1,31 @@
+{
+  "provider": "stripe",
+  "package": "stripe",
+  "surface": "python_sdk",
+  "from_version": "11.6.1",
+  "to_version": "12.0.0",
+  "source_url": "https://docs.stripe.com/changelog/basil/2025-03-31/invoice-preview-api-deprecations",
+  "changes": [
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "stripe._invoice",
+          "name": "Invoice.upcoming",
+          "kind": "method",
+          "access": [
+            "stripe:Invoice.upcoming"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "Invoice.create_preview, only when subscription or invoice item details are passed",
+        "basis": "reviewed_pack",
+        "source_url": "https://docs.stripe.com/changelog/basil/2025-03-31/invoice-preview-api-deprecations"
+      },
+      "works_on": "both",
+      "note": "No transform: a call with only a customer has no equivalent"
+    }
+  ]
+}

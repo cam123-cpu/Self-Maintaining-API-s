@@ -1,0 +1,11 @@
+{
+  "status": "objections",
+  "objections": [
+    {
+      "site_id": "site_3b31484d534abd2a",
+      "code": "wrong_value",
+      "detail": "The value is still in seconds"
+    }
+  ],
+  "not_run_reason": null
+}

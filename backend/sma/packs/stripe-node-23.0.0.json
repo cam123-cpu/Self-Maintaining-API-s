@@ -1,0 +1,39 @@
+{
+  "provider": "stripe",
+  "package": "stripe",
+  "surface": "ts_sdk",
+  "from_version": "22.0.0",
+  "to_version": "23.0.0",
+  "effective_at": "2026-09-30T00:00:00Z",
+  "source_url": "https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v23",
+  "changes": [
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "stripe",
+          "name": "Stripe.ErrorType",
+          "kind": "namespace",
+          "access": [
+            "stripe:default.ErrorType",
+            "stripe:Stripe.ErrorType"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "Stripe.errors",
+        "basis": "provider_quote",
+        "quote": "To migrate, find and replace `Stripe.ErrorType` with `Stripe.errors` in your type annotations:",
+        "source_url": "https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v23"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "errors"
+      },
+      "works_on": "new_only",
+      "before": "Stripe.ErrorType.StripeCardError",
+      "after": "Stripe.errors.StripeCardError"
+    }
+  ]
+}

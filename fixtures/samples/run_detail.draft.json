@@ -1,0 +1,415 @@
+{
+  "run": {
+    "id": "run_b2draftai",
+    "repo_id": "repo_snack-shop-ts",
+    "repo_name": "snack-shop-ts",
+    "release_id": "rel_e69584b03bb9f04c",
+    "provider": "acmepay",
+    "package": "acmepay-api",
+    "from_version": "2026-01-15",
+    "to_version": "2026-10-01",
+    "status": "finished",
+    "outcome": "draft_pull_request",
+    "label": "partly_verified",
+    "created_at": "2026-12-28T15:00:00Z",
+    "finished_at": "2026-12-28T15:01:00Z",
+    "sites_total": 4,
+    "sites_fixed": 2,
+    "cost_micro_usd": 38800
+  },
+  "stages": [
+    {
+      "name": "snapshot",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:00Z",
+      "finished_at": "2026-12-28T15:00:06Z",
+      "detail": null,
+      "artifact_sha256": "9063feb1e6b069501557b93a0c3ab14ad7331ed9fda7e443e5e2e144d9b4e102"
+    },
+    {
+      "name": "scan",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:06Z",
+      "finished_at": "2026-12-28T15:00:12Z",
+      "detail": null,
+      "artifact_sha256": "645c068e9bb53b77b1ceccdc5e6ae88a0b20b1ab46b260e2e60a57e762f8fed4"
+    },
+    {
+      "name": "plan",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:12Z",
+      "finished_at": "2026-12-28T15:00:18Z",
+      "detail": null,
+      "artifact_sha256": "1881b310bd8af80c7c090fe5f9ac4fd2a03d115ce4bc7fabbd1d799afe705da8"
+    },
+    {
+      "name": "fix",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:18Z",
+      "finished_at": "2026-12-28T15:00:24Z",
+      "detail": null,
+      "artifact_sha256": "2bdeae3b4a4019f8a31d472c1bbc881762430f08d7096f31b6143271219c5d5b"
+    },
+    {
+      "name": "verify",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:24Z",
+      "finished_at": "2026-12-28T15:00:30Z",
+      "detail": null,
+      "artifact_sha256": "fb2b25ba093750ab86ffb0382a1558d1821fd5c45f34a37174f2f54f9f7b373e"
+    },
+    {
+      "name": "review",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:30Z",
+      "finished_at": "2026-12-28T15:00:36Z",
+      "detail": null,
+      "artifact_sha256": "e1f1cc8c6ef216401ec95af65bc51a8bb8f49e31cd25bf55965f4836edfab8d0"
+    },
+    {
+      "name": "deliver",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:36Z",
+      "finished_at": "2026-12-28T15:00:42Z",
+      "detail": null,
+      "artifact_sha256": "ef1391b88a94ef6ca3bbd09fcb08f416097541d0c93d2418a0daec6ac30932df"
+    }
+  ],
+  "detected_version": {
+    "value": "2026-01-15",
+    "source": "http_header",
+    "path": "src/checkout.ts"
+  },
+  "scan_complete": true,
+  "skipped": [],
+  "delivery_mode": "pull_request",
+  "delivery_reason": "Both edits also work on the current version",
+  "required_upgrade": null,
+  "sites": [
+    {
+      "site": {
+        "start_byte": 83,
+        "end_byte": 95,
+        "id": "site_a16afdf21ce8269b",
+        "change_id": "chg_d724e4157d41bf40",
+        "language": "typescript",
+        "path": "src/checkout.ts",
+        "line": 2,
+        "end_line": 2,
+        "target": "Header AcmePay-Version",
+        "confidence": "exact",
+        "reason": "Header literal reaches requests to the AcmePay API",
+        "window": {
+          "start_byte": 46,
+          "end_byte": 98
+        },
+        "import_spans": []
+      },
+      "change_title": "API version 2026-10-01",
+      "group": "left_alone",
+      "author": null,
+      "abstention": {
+        "site_id": "site_a16afdf21ce8269b",
+        "code": "pin_blocked",
+        "detail": "The version cannot move while risk_score is still used"
+      },
+      "code_before": "const HEADERS = { \"AcmePay-Version\": \"2026-01-15\" };",
+      "code_after": null
+    },
+    {
+      "site": {
+        "start_byte": 187,
+        "end_byte": 313,
+        "id": "site_d010c29e8a484b53",
+        "change_id": "chg_1bb73852dac4f98d",
+        "language": "typescript",
+        "path": "src/checkout.ts",
+        "line": 5,
+        "end_line": 9,
+        "target": "POST https://api.acmepay.example/v1/payments",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 100,
+          "end_byte": 353
+        },
+        "import_spans": []
+      },
+      "change_title": "source is now payment_method when creating a payment",
+      "group": "fixed",
+      "author": "codemod",
+      "abstention": null,
+      "code_before": "  const response = await fetch(`${API}/payments`, {\n    method: \"POST\",\n    headers: HEADERS,\n    body: JSON.stringify({ amount, source: token }),\n  });",
+      "code_after": "  const response = await fetch(`${API}/payments`, {\n    method: \"POST\",\n    headers: HEADERS,\n    body: JSON.stringify({ amount, payment_method: token }),\n  });"
+    },
+    {
+      "site": {
+        "start_byte": 448,
+        "end_byte": 585,
+        "id": "site_3b31484d534abd2a",
+        "change_id": "chg_f2262e7485f7a541",
+        "language": "typescript",
+        "path": "src/checkout.ts",
+        "line": 14,
+        "end_line": 18,
+        "target": "POST https://api.acmepay.example/v1/payment-links",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 355,
+          "end_byte": 626
+        },
+        "import_spans": []
+      },
+      "change_title": "expires_in was removed from payment links",
+      "group": "fixed",
+      "author": "model",
+      "abstention": null,
+      "code_before": "  const response = await fetch(`${API}/payment-links`, {\n    method: \"POST\",\n    headers: HEADERS,\n    body: JSON.stringify({ amount, expires_in: seconds }),\n  });",
+      "code_after": "  const response = await fetch(`${API}/payment-links`, {\n    method: \"POST\",\n    headers: HEADERS,\n    body: JSON.stringify({ amount, expires_at: new Date(Date.now() + seconds * 1000).toISOString() }),\n  });"
+    },
+    {
+      "site": {
+        "start_byte": 785,
+        "end_byte": 803,
+        "id": "site_80daac8325636f4b",
+        "change_id": "chg_b6413ac66ea16c81",
+        "language": "typescript",
+        "path": "src/checkout.ts",
+        "line": 24,
+        "end_line": 24,
+        "target": "GET https://api.acmepay.example/v1/payments/{}",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 628,
+          "end_byte": 806
+        },
+        "import_spans": []
+      },
+      "change_title": "risk_score was removed from payments",
+      "group": "left_alone",
+      "author": null,
+      "abstention": {
+        "site_id": "site_80daac8325636f4b",
+        "code": "no_replacement",
+        "detail": "The provider removed risk_score and names no replacement"
+      },
+      "code_before": "  return payment.risk_score;",
+      "code_after": null
+    }
+  ],
+  "patch": "--- a/src/checkout.ts\n+++ b/src/checkout.ts\n@@ -5,7 +5,7 @@\n   const response = await fetch(`${API}/payments`, {\n     method: \"POST\",\n     headers: HEADERS,\n-    body: JSON.stringify({ amount, source: token }),\n+    body: JSON.stringify({ amount, payment_method: token }),\n   });\n   return (await response.json()).id;\n }\n@@ -14,7 +14,7 @@\n   const response = await fetch(`${API}/payment-links`, {\n     method: \"POST\",\n     headers: HEADERS,\n-    body: JSON.stringify({ amount, expires_in: seconds }),\n+    body: JSON.stringify({ amount, expires_at: new Date(Date.now() + seconds * 1000).toISOString() }),\n   });\n   return (await response.json()).url;\n }\n",
+  "verification": {
+    "snapshot_id": "snap_f74217411fdae8f5",
+    "patch_id": "7e98669767ffb9792506a3317dd4a81dda0e3b169f8c1ea695f0f8a72da96db2",
+    "languages": [
+      "typescript"
+    ],
+    "has_model_edits": true,
+    "checks": [
+      {
+        "name": "edits_apply",
+        "status": "passed",
+        "detail": "All file hashes match and no edits overlap",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "allowed_paths",
+        "status": "passed",
+        "detail": "1 file changed, and it was scanned",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "edit_windows",
+        "status": "passed",
+        "detail": "Every edit is inside its site's function or statement",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "forbidden_content",
+        "status": "passed",
+        "detail": "No new process, network, eval or encoded content",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "secrets",
+        "status": "passed",
+        "detail": "No credential pattern in the patch",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "parses",
+        "status": "passed",
+        "detail": "1 of 1 edited files parse",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "idempotent",
+        "status": "passed",
+        "detail": "A rescan offers no further automatic edit",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "old_usage_gone",
+        "status": "passed",
+        "detail": "No old usage at the edited sites",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "new_contract",
+        "status": "passed",
+        "detail": "Every edited site matches the new API description",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "types_delta",
+        "status": "passed",
+        "detail": "No new compiler errors in 1 edited file",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "tests_baseline",
+        "status": "passed",
+        "detail": "2 of 2 tests passed before the change",
+        "command": "node --test (with V8 coverage)",
+        "duration_ms": 1840
+      },
+      {
+        "name": "tests_after",
+        "status": "passed",
+        "detail": "2 of 2 tests passed after the change",
+        "command": "node --test (with V8 coverage)",
+        "duration_ms": 1840
+      },
+      {
+        "name": "changed_lines_executed",
+        "status": "passed",
+        "detail": "Every edited site was executed by a test",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "sites_resolved",
+        "status": "failed",
+        "detail": "2 of 4 affected sites were left unfixed",
+        "command": null,
+        "duration_ms": null
+      }
+    ],
+    "sites": [
+      {
+        "site_id": "site_d010c29e8a484b53",
+        "contract": "passed",
+        "executed": true
+      },
+      {
+        "site_id": "site_3b31484d534abd2a",
+        "contract": "passed",
+        "executed": true
+      }
+    ],
+    "tests": {
+      "before": {
+        "command": "node --test (with V8 coverage)",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 1840,
+        "cases": [
+          {
+            "name": "creates a payment",
+            "status": "passed"
+          },
+          {
+            "name": "creates a payment link",
+            "status": "passed"
+          }
+        ],
+        "executed": [
+          {
+            "path": "src/checkout.ts",
+            "lines": [
+              1,
+              2,
+              5,
+              6,
+              7,
+              8,
+              10,
+              14,
+              15,
+              16,
+              17,
+              19
+            ]
+          }
+        ]
+      },
+      "after": {
+        "command": "node --test (with V8 coverage)",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 1840,
+        "cases": [
+          {
+            "name": "creates a payment",
+            "status": "passed"
+          },
+          {
+            "name": "creates a payment link",
+            "status": "passed"
+          }
+        ],
+        "executed": [
+          {
+            "path": "src/checkout.ts",
+            "lines": [
+              1,
+              2,
+              5,
+              6,
+              7,
+              8,
+              10,
+              14,
+              15,
+              16,
+              17,
+              19
+            ]
+          }
+        ]
+      }
+    },
+    "label": "partly_verified"
+  },
+  "review": {
+    "status": "no_objection",
+    "objections": [],
+    "not_run_reason": null
+  },
+  "delivery": {
+    "change_key": "d819b7afe7339df8dea8eef2f9ad0975e7849b8f4e4841aab54385c3e1966603",
+    "mode": "dry_run",
+    "state": "planned",
+    "url": null,
+    "detail": null
+  },
+  "model_usage": {
+    "calls": 2,
+    "input_tokens": 6200,
+    "output_tokens": 700,
+    "cost_micro_usd": 38800
+  },
+  "error": null
+}

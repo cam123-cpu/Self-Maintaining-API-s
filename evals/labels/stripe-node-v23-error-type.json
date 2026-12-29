@@ -1,0 +1,86 @@
+{
+  "id": "stripe-node-v23-error-type",
+  "split": "A",
+  "repo": "evals/cases/stripe-node-v23-error-type",
+  "release": {
+    "provider": "stripe",
+    "from_version": "22.0.0",
+    "to_version": "23.0.0",
+    "old": "sdk/stripe-22.0.0.tgz",
+    "new": "sdk/stripe-23.0.0.tgz"
+  },
+  "source": "https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v23",
+  "tests": null,
+  "labels": [
+    {
+      "path": "src/errors.ts",
+      "label": "edit",
+      "change": "stripe:Stripe.ErrorType",
+      "find": "error: Stripe.ErrorType.StripeCardError",
+      "replace": "error: Stripe.errors.StripeCardError"
+    },
+    {
+      "path": "src/errors.ts",
+      "label": "edit",
+      "change": "stripe:Stripe.ErrorType",
+      "find": "= Stripe.ErrorType.StripeError",
+      "replace": "= Stripe.errors.StripeError"
+    },
+    {
+      "path": "src/errors.ts",
+      "label": "edit",
+      "change": "stripe:Stripe.ErrorType",
+      "find": "Array<Stripe.ErrorType.StripeError>",
+      "replace": "Array<Stripe.errors.StripeError>"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "enum ErrorType",
+      "why": "Our own enum"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "namespace ErrorType",
+      "why": "Our own namespace"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "Shop.ErrorType.StripeCardError",
+      "why": "Our own namespace"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "ErrorType.Card : ErrorType.Network",
+      "why": "Our own enum"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "\"Stripe.ErrorType.StripeCardError\"",
+      "why": "Text in a string"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "Stripe.Customer",
+      "why": "Another type"
+    },
+    {
+      "path": "src/migrated.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "Stripe.errors.StripeCardError",
+      "why": "Already migrated"
+    }
+  ]
+}

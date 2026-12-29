@@ -1,0 +1,59 @@
+{
+  "change": {
+    "release_id": "rel_e69584b03bb9f04c",
+    "surface": "openapi",
+    "kind": "request.field_renamed",
+    "location": {
+      "method": "POST",
+      "path": "/payments",
+      "pointer": "/source",
+      "symbol": null,
+      "direction": "request"
+    },
+    "contract_effect": "breaking",
+    "before": "source: string",
+    "after": "payment_method: string",
+    "basis": "diff",
+    "replacement": {
+      "target": "payment_method",
+      "basis": "provider_quote",
+      "quote": "Send `payment_method` instead of `source`.",
+      "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+    },
+    "transform": {
+      "type": "rename_request_field",
+      "container": [],
+      "old_name": "source",
+      "new_name": "payment_method",
+      "wrap": "none"
+    },
+    "works_on": "both",
+    "evidence": [
+      {
+        "source": "old_spec",
+        "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+        "pointer": "/source",
+        "excerpt": "source: string",
+        "url": null
+      },
+      {
+        "source": "new_spec",
+        "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+        "pointer": "/source",
+        "excerpt": "payment_method: string",
+        "url": null
+      }
+    ],
+    "id": "chg_1bb73852dac4f98d",
+    "fingerprint": "080e4b898e9f8940862ccbf34d21491074de048e0ce6342d7269215c5da5ca02"
+  },
+  "title": "source is now payment_method when creating a payment",
+  "fixability": "codemod",
+  "approval": {
+    "change_id": "chg_1bb73852dac4f98d",
+    "fingerprint": "080e4b898e9f8940862ccbf34d21491074de048e0ce6342d7269215c5da5ca02",
+    "decision": "approve",
+    "replacement_confirmed": false,
+    "decided_at": "2026-12-28T14:30:00Z"
+  }
+}

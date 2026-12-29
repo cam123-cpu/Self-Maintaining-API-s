@@ -1,0 +1,125 @@
+{
+  "provider": "acmepay",
+  "package": "acmepay",
+  "surface": "python_sdk",
+  "from_version": "4.2.0",
+  "to_version": "5.0.0",
+  "effective_at": "2026-10-01T00:00:00Z",
+  "source_url": "https://docs.acmepay.example/changelog/2026-10-01",
+  "changes": [
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "acmepay.models",
+          "name": "Source",
+          "kind": "class",
+          "access": [
+            "acmepay:Source",
+            "acmepay.models:Source"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "PaymentSource",
+        "basis": "provider_quote",
+        "quote": "`Source` is now called `PaymentSource`.",
+        "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "PaymentSource"
+      },
+      "works_on": "new_only"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "acmepay.refunds",
+          "name": "Refunds.remove",
+          "kind": "method",
+          "access": [
+            "acmepay:AcmePay().refunds.remove",
+            "acmepay.client:AcmePay().refunds.remove"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "refunds.cancel(id)",
+        "basis": "reviewed_pack",
+        "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "cancel"
+      },
+      "works_on": "new_only"
+    },
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "acmepay.refunds",
+          "name": "Refunds.retrieve",
+          "kind": "method",
+          "access": [
+            "acmepay:AcmePay().refunds.retrieve",
+            "acmepay.client:AcmePay().refunds.retrieve"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "refunds.retrieve(refund_id, payment_id=...)",
+        "basis": "reviewed_pack",
+        "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "payment",
+            "position": 0,
+            "keyword": "payment_id"
+          },
+          {
+            "ref": "refund",
+            "position": 1,
+            "keyword": "refund_id"
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "refund"
+          },
+          {
+            "type": "pass",
+            "ref": "payment",
+            "keyword": "payment_id"
+          }
+        ]
+      },
+      "works_on": "new_only"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "acmepay.payments",
+          "name": "Payments.risk_score",
+          "kind": "method",
+          "access": [
+            "acmepay:AcmePay().payments.risk_score",
+            "acmepay.client:AcmePay().payments.risk_score"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "works_on": "new_only"
+    }
+  ]
+}

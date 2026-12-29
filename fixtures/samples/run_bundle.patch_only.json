@@ -1,0 +1,622 @@
+{
+  "run_id": "run_c3patchonly",
+  "repo": {
+    "id": "repo_ledger-py",
+    "numeric_id": -3,
+    "name": "ledger-py",
+    "source": "local",
+    "root": "C:/work/ledger-py",
+    "full_name": null,
+    "base_branch": "main",
+    "allow_model": false,
+    "allow_unverified_draft": false,
+    "allow_publish": false
+  },
+  "release": {
+    "id": "rel_e69584b03bb9f04c",
+    "provider": "acmepay",
+    "package": "acmepay-api",
+    "surface": "openapi",
+    "from_version": "2026-01-15",
+    "to_version": "2026-10-01",
+    "from_sha": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+    "to_sha": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+    "base_urls": [
+      "https://api.acmepay.example/v1"
+    ],
+    "effective_at": "2026-10-01T00:00:00Z",
+    "crosscheck_notes": [
+      "oasdiff not available"
+    ],
+    "changes": [
+      {
+        "release_id": "rel_e69584b03bb9f04c",
+        "surface": "openapi",
+        "kind": "request.field_renamed",
+        "location": {
+          "method": "POST",
+          "path": "/payments",
+          "pointer": "/source",
+          "symbol": null,
+          "direction": "request"
+        },
+        "contract_effect": "breaking",
+        "before": "source: string",
+        "after": "payment_method: string",
+        "basis": "diff",
+        "replacement": {
+          "target": "payment_method",
+          "basis": "provider_quote",
+          "quote": "Send `payment_method` instead of `source`.",
+          "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+        },
+        "transform": {
+          "type": "rename_request_field",
+          "container": [],
+          "old_name": "source",
+          "new_name": "payment_method",
+          "wrap": "none"
+        },
+        "works_on": "both",
+        "evidence": [
+          {
+            "source": "old_spec",
+            "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+            "pointer": "/source",
+            "excerpt": "source: string",
+            "url": null
+          },
+          {
+            "source": "new_spec",
+            "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+            "pointer": "/source",
+            "excerpt": "payment_method: string",
+            "url": null
+          }
+        ],
+        "id": "chg_1bb73852dac4f98d",
+        "fingerprint": "080e4b898e9f8940862ccbf34d21491074de048e0ce6342d7269215c5da5ca02"
+      },
+      {
+        "release_id": "rel_e69584b03bb9f04c",
+        "surface": "openapi",
+        "kind": "response.field_renamed_or_moved",
+        "location": {
+          "method": "GET",
+          "path": "/payments/{id}",
+          "pointer": "/fee",
+          "symbol": null,
+          "direction": "response"
+        },
+        "contract_effect": "breaking",
+        "before": "fee: integer",
+        "after": "charges: { fee: integer }",
+        "basis": "diff",
+        "replacement": {
+          "target": "charges.fee",
+          "basis": "provider_quote",
+          "quote": "`fee` is now `charges.fee`. Both are returned until October.",
+          "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+        },
+        "transform": {
+          "type": "move_response_field",
+          "container": [],
+          "from_path": [
+            "fee"
+          ],
+          "to_path": [
+            "charges",
+            "fee"
+          ]
+        },
+        "works_on": "both",
+        "evidence": [
+          {
+            "source": "old_spec",
+            "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+            "pointer": "/fee",
+            "excerpt": "fee: integer",
+            "url": null
+          },
+          {
+            "source": "new_spec",
+            "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+            "pointer": "/fee",
+            "excerpt": "charges: { fee: integer }",
+            "url": null
+          }
+        ],
+        "id": "chg_231aef9cba5d56b3",
+        "fingerprint": "30a935282a1dd0a6bf94a4ed50218a857ae0b37e8bff44ac1f5d9963b0621e7d"
+      },
+      {
+        "release_id": "rel_e69584b03bb9f04c",
+        "surface": "openapi",
+        "kind": "server.changed",
+        "location": {
+          "method": null,
+          "path": null,
+          "pointer": null,
+          "symbol": null,
+          "direction": null
+        },
+        "contract_effect": "conditional",
+        "before": "AcmePay-Version: 2026-01-15",
+        "after": "AcmePay-Version: 2026-10-01",
+        "basis": "reviewed_pack",
+        "replacement": {
+          "target": "2026-10-01",
+          "basis": "reviewed_pack",
+          "quote": null,
+          "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+        },
+        "transform": {
+          "type": "set_version_pin",
+          "pin": "http_header",
+          "name": "AcmePay-Version",
+          "from_values": [
+            "2026-01-15"
+          ],
+          "to_value": "2026-10-01"
+        },
+        "works_on": "new_only",
+        "evidence": [
+          {
+            "source": "old_spec",
+            "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+            "pointer": null,
+            "excerpt": "AcmePay-Version: 2026-01-15",
+            "url": null
+          },
+          {
+            "source": "new_spec",
+            "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+            "pointer": null,
+            "excerpt": "AcmePay-Version: 2026-10-01",
+            "url": null
+          }
+        ],
+        "id": "chg_d724e4157d41bf40",
+        "fingerprint": "38cd16d0814f4c96063af6a705853e8198f9f2492dbb4982a9fd6a19386c75db"
+      },
+      {
+        "release_id": "rel_e69584b03bb9f04c",
+        "surface": "openapi",
+        "kind": "request.field_removed",
+        "location": {
+          "method": "POST",
+          "path": "/payment-links",
+          "pointer": "/expires_in",
+          "symbol": null,
+          "direction": "request"
+        },
+        "contract_effect": "conditional",
+        "before": "expires_in: integer (seconds)",
+        "after": "expires_at: string (date-time)",
+        "basis": "diff",
+        "replacement": {
+          "target": "expires_at, an ISO 8601 time",
+          "basis": "provider_quote",
+          "quote": "Replace `expires_in` with `expires_at`, an ISO 8601 timestamp.",
+          "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+        },
+        "transform": null,
+        "works_on": "both",
+        "evidence": [
+          {
+            "source": "old_spec",
+            "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+            "pointer": "/expires_in",
+            "excerpt": "expires_in: integer (seconds)",
+            "url": null
+          },
+          {
+            "source": "new_spec",
+            "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+            "pointer": "/expires_in",
+            "excerpt": "expires_at: string (date-time)",
+            "url": null
+          }
+        ],
+        "id": "chg_f2262e7485f7a541",
+        "fingerprint": "c7552430a2ff7eefc6c69c184a3261b1ab48617ef18ce8a8ed346f03a0d8ee53"
+      },
+      {
+        "release_id": "rel_e69584b03bb9f04c",
+        "surface": "openapi",
+        "kind": "response.field_renamed_or_moved",
+        "location": {
+          "method": "GET",
+          "path": "/refunds/{id}",
+          "pointer": "/state",
+          "symbol": null,
+          "direction": "response"
+        },
+        "contract_effect": "breaking",
+        "before": "state: string",
+        "after": "status: string",
+        "basis": "diff",
+        "replacement": {
+          "target": "status",
+          "basis": "inferred",
+          "quote": null,
+          "source_url": null
+        },
+        "transform": {
+          "type": "move_response_field",
+          "container": [],
+          "from_path": [
+            "state"
+          ],
+          "to_path": [
+            "status"
+          ]
+        },
+        "works_on": "new_only",
+        "evidence": [
+          {
+            "source": "old_spec",
+            "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+            "pointer": "/state",
+            "excerpt": "state: string",
+            "url": null
+          },
+          {
+            "source": "new_spec",
+            "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+            "pointer": "/state",
+            "excerpt": "status: string",
+            "url": null
+          }
+        ],
+        "id": "chg_01c7d867b07a962a",
+        "fingerprint": "62773ff7a793fbb443d2bdf6b5922b7ce07e936dbb76412b4a0f35921e658311"
+      },
+      {
+        "release_id": "rel_e69584b03bb9f04c",
+        "surface": "openapi",
+        "kind": "response.field_removed",
+        "location": {
+          "method": "GET",
+          "path": "/payments/{id}",
+          "pointer": "/risk_score",
+          "symbol": null,
+          "direction": "response"
+        },
+        "contract_effect": "conditional",
+        "before": "risk_score: number",
+        "after": null,
+        "basis": "diff",
+        "replacement": null,
+        "transform": null,
+        "works_on": "new_only",
+        "evidence": [
+          {
+            "source": "old_spec",
+            "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+            "pointer": "/risk_score",
+            "excerpt": "risk_score: number",
+            "url": null
+          },
+          {
+            "source": "new_spec",
+            "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+            "pointer": "/risk_score",
+            "excerpt": null,
+            "url": null
+          }
+        ],
+        "id": "chg_b6413ac66ea16c81",
+        "fingerprint": "a176a4ecea22afca9ddf96d83b8011679fc1130febaa0f19cefc0ad8e0a67095"
+      },
+      {
+        "release_id": "rel_e69584b03bb9f04c",
+        "surface": "openapi",
+        "kind": "request.field_required",
+        "location": {
+          "method": "POST",
+          "path": "/payouts",
+          "pointer": "/statement_descriptor",
+          "symbol": null,
+          "direction": "request"
+        },
+        "contract_effect": "breaking",
+        "before": "statement_descriptor?: string",
+        "after": "statement_descriptor: string",
+        "basis": "diff",
+        "replacement": null,
+        "transform": null,
+        "works_on": "both",
+        "evidence": [
+          {
+            "source": "old_spec",
+            "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+            "pointer": "/statement_descriptor",
+            "excerpt": "statement_descriptor?: string",
+            "url": null
+          },
+          {
+            "source": "new_spec",
+            "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+            "pointer": "/statement_descriptor",
+            "excerpt": "statement_descriptor: string",
+            "url": null
+          }
+        ],
+        "id": "chg_1273750213ce45c9",
+        "fingerprint": "511e71a0b6fee34a09a719c74b392106b0f8cba1234a16b4e790a052fa8fdd3f"
+      },
+      {
+        "release_id": "rel_e69584b03bb9f04c",
+        "surface": "openapi",
+        "kind": "behavior.changed",
+        "location": {
+          "method": null,
+          "path": null,
+          "pointer": null,
+          "symbol": null,
+          "direction": null
+        },
+        "contract_effect": "behavioral",
+        "before": null,
+        "after": null,
+        "basis": "prose",
+        "replacement": null,
+        "transform": null,
+        "works_on": "both",
+        "evidence": [
+          {
+            "source": "page",
+            "sha256": "1108415cd3588bb5dcd3eb398ac458e08a78ebb672ef489aea2b67a5ffe5e421",
+            "pointer": null,
+            "excerpt": "Limits are now per key.",
+            "url": "https://docs.acmepay.example/changelog/2026-10-01"
+          }
+        ],
+        "id": "chg_77370a2938a3bc9e",
+        "fingerprint": "69bb30a8adac73a72d16f6234ad2bb6e6952e363d6faf221b2bc4a40796e2131"
+      }
+    ]
+  },
+  "approvals": [
+    {
+      "change_id": "chg_1bb73852dac4f98d",
+      "fingerprint": "080e4b898e9f8940862ccbf34d21491074de048e0ce6342d7269215c5da5ca02",
+      "decision": "approve",
+      "replacement_confirmed": false,
+      "decided_at": "2026-12-28T14:30:00Z"
+    },
+    {
+      "change_id": "chg_231aef9cba5d56b3",
+      "fingerprint": "30a935282a1dd0a6bf94a4ed50218a857ae0b37e8bff44ac1f5d9963b0621e7d",
+      "decision": "approve",
+      "replacement_confirmed": false,
+      "decided_at": "2026-12-28T14:30:00Z"
+    },
+    {
+      "change_id": "chg_d724e4157d41bf40",
+      "fingerprint": "38cd16d0814f4c96063af6a705853e8198f9f2492dbb4982a9fd6a19386c75db",
+      "decision": "approve",
+      "replacement_confirmed": false,
+      "decided_at": "2026-12-28T14:30:00Z"
+    },
+    {
+      "change_id": "chg_f2262e7485f7a541",
+      "fingerprint": "c7552430a2ff7eefc6c69c184a3261b1ab48617ef18ce8a8ed346f03a0d8ee53",
+      "decision": "approve",
+      "replacement_confirmed": false,
+      "decided_at": "2026-12-28T14:30:00Z"
+    },
+    {
+      "change_id": "chg_01c7d867b07a962a",
+      "fingerprint": "62773ff7a793fbb443d2bdf6b5922b7ce07e936dbb76412b4a0f35921e658311",
+      "decision": "approve",
+      "replacement_confirmed": true,
+      "decided_at": "2026-12-28T14:30:00Z"
+    }
+  ],
+  "snapshot": {
+    "id": "snap_7499c9c7b6043ad3",
+    "repo_id": "repo_ledger-py",
+    "base_ref": "main",
+    "base_sha": null,
+    "files": [
+      {
+        "path": "ledger/refunds.py",
+        "size": 198,
+        "mode": "100644",
+        "sha256": "fa96fce286422ef0ce8f54e24e7713853395f41efc0531fd7da5a7e70416cdc9"
+      }
+    ],
+    "skipped": []
+  },
+  "after": {
+    "id": "snap_05bfe750408eba27",
+    "repo_id": "repo_ledger-py",
+    "base_ref": "main",
+    "base_sha": null,
+    "files": [
+      {
+        "path": "ledger/refunds.py",
+        "size": 199,
+        "mode": "100644",
+        "sha256": "d08505979c6829b2ac066c8eb5454be91ab9d7e1ecc3f7a388f73f3a6f881be3"
+      }
+    ],
+    "skipped": []
+  },
+  "scan": {
+    "snapshot_id": "snap_7499c9c7b6043ad3",
+    "release_id": "rel_e69584b03bb9f04c",
+    "detected_version": null,
+    "sites": [
+      {
+        "start_byte": 172,
+        "end_byte": 187,
+        "id": "site_8b5799f35d43c261",
+        "change_id": "chg_01c7d867b07a962a",
+        "language": "python",
+        "path": "ledger/refunds.py",
+        "line": 8,
+        "end_line": 8,
+        "target": "GET https://api.acmepay.example/v1/refunds/{}",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 58,
+          "end_byte": 197
+        },
+        "import_spans": []
+      }
+    ],
+    "skipped": [],
+    "complete": true
+  },
+  "plan": {
+    "snapshot_id": "snap_7499c9c7b6043ad3",
+    "release_id": "rel_e69584b03bb9f04c",
+    "delivery_mode": "patch_only",
+    "reason": "The new code fails on the old version, and the version in use is unknown",
+    "routes": [
+      {
+        "site_id": "site_8b5799f35d43c261",
+        "route": "codemod",
+        "reason": "codemod_ready",
+        "detail": "The change is approved and its conditions hold"
+      }
+    ],
+    "pin_moves": [],
+    "required_upgrade": "Merge this together with the move to AcmePay API version 2026-10-01"
+  },
+  "edits": [
+    {
+      "start_byte": 179,
+      "end_byte": 186,
+      "path": "ledger/refunds.py",
+      "file_sha256": "fa96fce286422ef0ce8f54e24e7713853395f41efc0531fd7da5a7e70416cdc9",
+      "replacement_b64": "InN0YXR1cyI=",
+      "site_id": "site_8b5799f35d43c261",
+      "author": "codemod"
+    }
+  ],
+  "abstentions": [],
+  "patch": "--- a/ledger/refunds.py\n+++ b/ledger/refunds.py\n@@ -5,4 +5,4 @@\n \n def is_refunded(refund_id):\n     refund = requests.get(f\"{API}/refunds/{refund_id}\", timeout=10).json()\n-    return refund[\"state\"] == \"done\"\n+    return refund[\"status\"] == \"done\"\n",
+  "verification": {
+    "snapshot_id": "snap_7499c9c7b6043ad3",
+    "patch_id": "f903e730710ce6ceac09cc9c34a85dfa148f8740e6fe1b64555e3549b0ebf2a3",
+    "languages": [
+      "python"
+    ],
+    "has_model_edits": false,
+    "checks": [
+      {
+        "name": "edits_apply",
+        "status": "passed",
+        "detail": "All file hashes match and no edits overlap",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "allowed_paths",
+        "status": "passed",
+        "detail": "1 file changed, and it was scanned",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "edit_windows",
+        "status": "passed",
+        "detail": "Every edit is inside its site's function or statement",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "forbidden_content",
+        "status": "passed",
+        "detail": "No new process, network, eval or encoded content",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "secrets",
+        "status": "passed",
+        "detail": "No credential pattern in the patch",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "parses",
+        "status": "passed",
+        "detail": "1 of 1 edited files parse",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "idempotent",
+        "status": "passed",
+        "detail": "A rescan offers no further automatic edit",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "old_usage_gone",
+        "status": "passed",
+        "detail": "No old usage at the edited sites",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "new_contract",
+        "status": "passed",
+        "detail": "Every edited site matches the new API description",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "types_delta",
+        "status": "not_run",
+        "detail": "Python type checking is not part of version 1",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "tests_baseline",
+        "status": "not_run",
+        "detail": "Test execution is off for this repository",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "tests_after",
+        "status": "not_run",
+        "detail": "Test execution is off for this repository",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "changed_lines_executed",
+        "status": "not_run",
+        "detail": "Test execution is off for this repository",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "sites_resolved",
+        "status": "passed",
+        "detail": "No affected site was left unfixed",
+        "command": null,
+        "duration_ms": null
+      }
+    ],
+    "sites": [
+      {
+        "site_id": "site_8b5799f35d43c261",
+        "contract": "passed",
+        "executed": null
+      }
+    ],
+    "tests": null,
+    "label": "not_verified"
+  },
+  "review": null
+}

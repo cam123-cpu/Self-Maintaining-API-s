@@ -1,0 +1,15 @@
+{
+  "id": "snap_0de2e7bae013e7d8",
+  "repo_id": "repo_snack-shop-py",
+  "base_ref": "main",
+  "base_sha": null,
+  "files": [
+    {
+      "path": "app/payments.py",
+      "size": 445,
+      "mode": "100644",
+      "sha256": "cd67783a1aa13623e6cbb6cf5c23c84e7eaca9e0c6ee2cf57b80eddffad5e02b"
+    }
+  ],
+  "skipped": []
+}

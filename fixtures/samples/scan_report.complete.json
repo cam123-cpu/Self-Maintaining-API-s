@@ -1,0 +1,67 @@
+{
+  "snapshot_id": "snap_0de2e7bae013e7d8",
+  "release_id": "rel_e69584b03bb9f04c",
+  "detected_version": {
+    "value": "2026-01-15",
+    "source": "http_header",
+    "path": "app/payments.py"
+  },
+  "sites": [
+    {
+      "start_byte": 86,
+      "end_byte": 98,
+      "id": "site_8a5713c94a7702f7",
+      "change_id": "chg_d724e4157d41bf40",
+      "language": "python",
+      "path": "app/payments.py",
+      "line": 4,
+      "end_line": 4,
+      "target": "Header AcmePay-Version",
+      "confidence": "exact",
+      "reason": "Header literal reaches requests to the AcmePay API",
+      "window": {
+        "start_byte": 56,
+        "end_byte": 99
+      },
+      "import_spans": []
+    },
+    {
+      "start_byte": 191,
+      "end_byte": 263,
+      "id": "site_cf0ba61a54fb33d0",
+      "change_id": "chg_1bb73852dac4f98d",
+      "language": "python",
+      "path": "app/payments.py",
+      "line": 9,
+      "end_line": 9,
+      "target": "POST https://api.acmepay.example/v1/payments",
+      "confidence": "exact",
+      "reason": "Method and URL resolve to one operation",
+      "window": {
+        "start_byte": 102,
+        "end_byte": 296
+      },
+      "import_spans": []
+    },
+    {
+      "start_byte": 430,
+      "end_byte": 444,
+      "id": "site_5a099d4c24ff9fdd",
+      "change_id": "chg_231aef9cba5d56b3",
+      "language": "python",
+      "path": "app/payments.py",
+      "line": 15,
+      "end_line": 15,
+      "target": "GET https://api.acmepay.example/v1/payments/{}",
+      "confidence": "exact",
+      "reason": "Method and URL resolve to one operation",
+      "window": {
+        "start_byte": 299,
+        "end_byte": 444
+      },
+      "import_spans": []
+    }
+  ],
+  "skipped": [],
+  "complete": true
+}

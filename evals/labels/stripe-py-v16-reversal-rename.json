@@ -1,0 +1,100 @@
+{
+  "id": "stripe-py-v16-reversal-rename",
+  "split": "A",
+  "repo": "evals/cases/stripe-py-v16-reversal-rename",
+  "release": {
+    "provider": "stripe",
+    "from_version": "15.6.2",
+    "to_version": "16.0.0",
+    "old": "sdk/stripe-15.6.2-py3-none-any.whl",
+    "new": "sdk/stripe-16.0.0-py3-none-any.whl"
+  },
+  "source": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16",
+  "tests": null,
+  "labels": [
+    {
+      "path": "shop/refunds.py",
+      "label": "edit",
+      "change": "stripe._reversal:Reversal",
+      "find": "isinstance(item, stripe.Reversal)",
+      "replace": "isinstance(item, stripe.TransferReversal)"
+    },
+    {
+      "path": "shop/refunds.py",
+      "label": "edit",
+      "change": "stripe._reversal:Reversal",
+      "find": "reversal: stripe.Reversal",
+      "replace": "reversal: stripe.TransferReversal"
+    },
+    {
+      "path": "shop/refunds.py",
+      "label": "edit",
+      "change": "stripe._reversal:Reversal",
+      "find": "list[stripe.Reversal]",
+      "replace": "list[stripe.TransferReversal]"
+    },
+    {
+      "path": "shop/names.py",
+      "label": "edit",
+      "change": "stripe._reversal:Reversal",
+      "find": "import Reversal as",
+      "replace": "import TransferReversal as"
+    },
+    {
+      "path": "shop/dynamic.py",
+      "label": "flag",
+      "change": "stripe._reversal:Reversal",
+      "find": "getattr(stripe, \"Reversal\")",
+      "why": "A name in a string"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "from shop.models import Reversal",
+      "why": "Our own class"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "    Reversal = Reversal",
+      "why": "Our own class"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "return Reversal(), ledger.Reversal",
+      "why": "Our own class"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "stripe.Transfer.retrieve_reversal",
+      "why": "The method did not change"
+    },
+    {
+      "path": "shop/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"stripe.Reversal is a class\"",
+      "why": "Text in a string"
+    },
+    {
+      "path": "shop/models.py",
+      "label": "ignore",
+      "change": null,
+      "find": "class Reversal",
+      "why": "Our own class"
+    },
+    {
+      "path": "shop/migrated.py",
+      "label": "ignore",
+      "change": null,
+      "find": "stripe.TransferReversal",
+      "why": "Already migrated"
+    }
+  ]
+}

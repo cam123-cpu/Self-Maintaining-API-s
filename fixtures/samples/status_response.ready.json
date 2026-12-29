@@ -1,0 +1,30 @@
+{
+  "app_version": "0.1.0",
+  "model": {
+    "available": true,
+    "model_id": "claude-opus-5-6",
+    "detail": "Used only where a repository allows it"
+  },
+  "publish": {
+    "mode": "dry_run",
+    "detail": "Dry run. Nothing is sent to GitHub"
+  },
+  "test_execution": "fixtures",
+  "network": {
+    "offline": false,
+    "files_fetched_at": null
+  },
+  "kill_switch": {
+    "engaged": true,
+    "changed_at": "2026-12-28T15:00:00Z"
+  },
+  "tools": [
+    {
+      "name": "node",
+      "available": true,
+      "version": "24.4.0",
+      "detail": null
+    }
+  ],
+  "active_run_id": "run_g7running"
+}

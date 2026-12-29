@@ -1,0 +1,131 @@
+.changes-effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.changes-quiet {
+  color: var(--muted);
+}
+
+.changes-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.changes-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.changes-decision {
+  position: sticky;
+  top: var(--space-5);
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.changes-state {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.changes-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.changes-next {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.changes-next p {
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.changes-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.changes-compare > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.changes-compare h3 {
+  color: var(--muted);
+  font-size: var(--size-small);
+  font-weight: 500;
+}
+
+.changes-quote {
+  margin: 0;
+}
+
+.changes-quote figcaption {
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.changes-quote blockquote {
+  margin: var(--space-1) 0 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--line-strong);
+}
+
+.changes-sources {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.changes-sources li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+
+.changes-hash {
+  max-width: none;
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.changes-confirm {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  cursor: pointer;
+}
+
+.changes-confirm input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 60rem) {
+  .changes-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .changes-decision {
+    position: static;
+  }
+}

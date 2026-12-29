@@ -1,0 +1,51 @@
+{
+  "release_id": "rel_e69584b03bb9f04c",
+  "surface": "openapi",
+  "kind": "response.field_renamed_or_moved",
+  "location": {
+    "method": "GET",
+    "path": "/refunds/{id}",
+    "pointer": "/state",
+    "symbol": null,
+    "direction": "response"
+  },
+  "contract_effect": "breaking",
+  "before": "state: string",
+  "after": "status: string",
+  "basis": "diff",
+  "replacement": {
+    "target": "status",
+    "basis": "inferred",
+    "quote": null,
+    "source_url": null
+  },
+  "transform": {
+    "type": "move_response_field",
+    "container": [],
+    "from_path": [
+      "state"
+    ],
+    "to_path": [
+      "status"
+    ]
+  },
+  "works_on": "new_only",
+  "evidence": [
+    {
+      "source": "old_spec",
+      "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+      "pointer": "/state",
+      "excerpt": "state: string",
+      "url": null
+    },
+    {
+      "source": "new_spec",
+      "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+      "pointer": "/state",
+      "excerpt": "status: string",
+      "url": null
+    }
+  ],
+  "id": "chg_01c7d867b07a962a",
+  "fingerprint": "62773ff7a793fbb443d2bdf6b5922b7ce07e936dbb76412b4a0f35921e658311"
+}

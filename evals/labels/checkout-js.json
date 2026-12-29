@@ -1,0 +1,44 @@
+{
+  "id": "checkout-js",
+  "split": "B",
+  "repo": "fixtures/repos/checkout-js",
+  "release": {
+    "provider": "stripe",
+    "from_version": "21.0.1",
+    "to_version": "22.0.0",
+    "old": "sdk/stripe-21.0.1.tgz",
+    "new": "sdk/stripe-22.0.0.tgz"
+  },
+  "source": "https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v22",
+  "tests": "node",
+  "labels": [
+    {
+      "path": "src/accounts.js",
+      "label": "edit",
+      "change": "stripe:Stripe.CustomersResource.retrieve",
+      "find": "retrieve(id, { stripeAccount: account })",
+      "replace": "retrieve(id, undefined, { stripeAccount: account })"
+    },
+    {
+      "path": "src/accounts.js",
+      "label": "edit",
+      "change": "stripe:Stripe.InvoicesResource.retrieve",
+      "find": "retrieve(id, {\n    stripeAccount: account,\n    timeout: 5000,\n  })",
+      "replace": "retrieve(id, undefined, {\n    stripeAccount: account,\n    timeout: 5000,\n  })"
+    },
+    {
+      "path": "src/accounts.js",
+      "label": "ignore",
+      "change": null,
+      "find": "retrieve(id, { expand: [\"subscriptions\"] })",
+      "why": "Parameters, not options"
+    },
+    {
+      "path": "src/directory.js",
+      "label": "ignore",
+      "change": null,
+      "find": "directory.customers.retrieve(id, { stripeAccount: \"local\" })",
+      "why": "Our own object"
+    }
+  ]
+}

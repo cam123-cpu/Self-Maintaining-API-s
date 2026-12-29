@@ -1,0 +1,12 @@
+{
+  "run_id": "run_d4reportonly",
+  "kind": "none",
+  "dry_run": true,
+  "reason": "No affected site can be fixed automatically",
+  "title": null,
+  "branch": null,
+  "base_branch": "main",
+  "body": "- The provider removed risk_score and names no replacement\n- Someone must choose the statement text\n- This fix needs a model, which is off for this repository",
+  "patch": null,
+  "delivery": null
+}

@@ -1,0 +1,231 @@
+{
+  "provider": "stripe",
+  "package": "stripe",
+  "surface": "python_sdk",
+  "from_version": "15.6.2",
+  "to_version": "16.0.0",
+  "effective_at": "2026-09-30T00:00:00Z",
+  "source_url": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16",
+  "changes": [
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "stripe._reversal",
+          "name": "Reversal",
+          "kind": "class",
+          "access": [
+            "stripe:Reversal"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "TransferReversal",
+        "basis": "provider_quote",
+        "quote": "The class representing a transfer reversal has been renamed from `stripe.Reversal` to `stripe.TransferReversal`.",
+        "source_url": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "TransferReversal"
+      },
+      "works_on": "new_only"
+    },
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "stripe._customer_service",
+          "name": "CustomerService.retrieve",
+          "kind": "method",
+          "access": [
+            "stripe:StripeClient().v1.customers.retrieve"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "customers.retrieve(customer), with the ID as the first positional argument",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "path_id",
+            "keyword": "customer"
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "path_id"
+          }
+        ],
+        "keep_keywords": [
+          "params",
+          "options"
+        ]
+      },
+      "works_on": "both"
+    },
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "stripe._customer_service",
+          "name": "CustomerService.update",
+          "kind": "method",
+          "access": [
+            "stripe:StripeClient().v1.customers.update"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "customers.update(customer), with the ID as the first positional argument",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "path_id",
+            "keyword": "customer"
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "path_id"
+          }
+        ],
+        "keep_keywords": [
+          "params",
+          "options"
+        ]
+      },
+      "works_on": "both"
+    },
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "stripe._customer_service",
+          "name": "CustomerService.delete",
+          "kind": "method",
+          "access": [
+            "stripe:StripeClient().v1.customers.delete"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "customers.delete(customer), with the ID as the first positional argument",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "path_id",
+            "keyword": "customer"
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "path_id"
+          }
+        ],
+        "keep_keywords": [
+          "params",
+          "options"
+        ]
+      },
+      "works_on": "both"
+    },
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "stripe._payment_intent_service",
+          "name": "PaymentIntentService.retrieve",
+          "kind": "method",
+          "access": [
+            "stripe:StripeClient().v1.payment_intents.retrieve"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "payment_intents.retrieve(intent), with the ID as the first positional argument",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "path_id",
+            "keyword": "intent"
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "path_id"
+          }
+        ],
+        "keep_keywords": [
+          "params",
+          "options"
+        ]
+      },
+      "works_on": "both"
+    },
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "stripe._payment_intent_service",
+          "name": "PaymentIntentService.cancel",
+          "kind": "method",
+          "access": [
+            "stripe:StripeClient().v1.payment_intents.cancel"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "payment_intents.cancel(intent), with the ID as the first positional argument",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "path_id",
+            "keyword": "intent"
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "path_id"
+          }
+        ],
+        "keep_keywords": [
+          "params",
+          "options"
+        ]
+      },
+      "works_on": "both"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "snapshot_id": "snap_7499c9c7b6043ad3",
+  "release_id": "rel_e69584b03bb9f04c",
+  "delivery_mode": "patch_only",
+  "reason": "The new code fails on the old version, and the version in use is unknown",
+  "routes": [
+    {
+      "site_id": "site_8b5799f35d43c261",
+      "route": "codemod",
+      "reason": "codemod_ready",
+      "detail": "The change is approved and its conditions hold"
+    }
+  ],
+  "pin_moves": [],
+  "required_upgrade": "Merge this together with the move to AcmePay API version 2026-10-01"
+}

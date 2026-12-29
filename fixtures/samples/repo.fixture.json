@@ -1,0 +1,12 @@
+{
+  "id": "repo_snack-shop-py",
+  "numeric_id": -1,
+  "name": "snack-shop-py",
+  "source": "fixture",
+  "root": "fixtures/repos/snack-shop-py",
+  "full_name": null,
+  "base_branch": "main",
+  "allow_model": false,
+  "allow_unverified_draft": false,
+  "allow_publish": false
+}

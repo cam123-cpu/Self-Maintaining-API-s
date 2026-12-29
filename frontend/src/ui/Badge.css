@@ -1,0 +1,50 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge svg {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.glyph-fill {
+  fill: currentColor;
+}
+
+.glyph-line,
+.glyph-mark {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glyph-mark {
+  stroke: var(--surface);
+}
+
+.badge-good {
+  color: var(--good);
+}
+
+.badge-warn {
+  color: var(--warn);
+}
+
+.badge-bad {
+  color: var(--bad);
+}
+
+.badge-neutral {
+  color: var(--muted);
+}
+
+.badge-accent {
+  color: var(--accent);
+}

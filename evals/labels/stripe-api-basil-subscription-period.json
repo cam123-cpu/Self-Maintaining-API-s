@@ -1,0 +1,51 @@
+{
+  "id": "stripe-api-basil-subscription-period",
+  "split": "E",
+  "repo": "evals/cases/stripe-api-basil-subscription-period",
+  "release": {
+    "provider": "stripe",
+    "from_version": "2025-02-24.acacia",
+    "to_version": "2025-03-31.basil",
+    "old": "stripe/2025-02-24.acacia.yaml",
+    "new": "stripe/2025-03-31.basil.yaml"
+  },
+  "source": "https://docs.stripe.com/changelog/basil/2025-03-31/deprecate-subscription-current-period-start-and-end",
+  "tests": null,
+  "labels": [
+    {
+      "path": "billing/renewals.py",
+      "label": "flag",
+      "change": "GET /subscriptions/{id} /current_period_end",
+      "find": "found[\"current_period_end\"]",
+      "why": "With several items the application must choose one"
+    },
+    {
+      "path": "billing/renewals.py",
+      "label": "ignore",
+      "change": null,
+      "find": "item[\"current_period_end\"]",
+      "why": "The new place of the field"
+    },
+    {
+      "path": "billing/renewals.py",
+      "label": "ignore",
+      "change": null,
+      "find": "row[\"current_period_start\"]",
+      "why": "A local row"
+    },
+    {
+      "path": "web/renewals.ts",
+      "label": "flag",
+      "change": "GET /subscriptions/{id} /current_period_start",
+      "find": "subscription.current_period_start",
+      "why": "With several items the application must choose one"
+    },
+    {
+      "path": "web/renewals.ts",
+      "label": "flag",
+      "change": "GET /subscriptions/{id} /current_period_end",
+      "find": "subscription[\"current_period_end\"]",
+      "why": "With several items the application must choose one"
+    }
+  ]
+}

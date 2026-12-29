@@ -1,0 +1,80 @@
+{
+  "release_id": "rel_a1b298da1b096ecb",
+  "surface": "ts_sdk",
+  "kind": "sdk.signature_changed",
+  "location": {
+    "method": null,
+    "path": null,
+    "pointer": null,
+    "symbol": {
+      "module": "acmepay",
+      "name": "Refunds.retrieve",
+      "kind": "method",
+      "access": [
+        "acmepay:default().refunds.retrieve",
+        "acmepay:AcmePay().refunds.retrieve"
+      ]
+    },
+    "direction": null
+  },
+  "contract_effect": "breaking",
+  "before": "refunds.retrieve(paymentId, refundId)",
+  "after": "refunds.retrieve(refundId, { payment_id })",
+  "basis": "reviewed_pack",
+  "replacement": {
+    "target": "refunds.retrieve(refundId, { payment_id })",
+    "basis": "reviewed_pack",
+    "quote": null,
+    "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+  },
+  "transform": {
+    "type": "rewrite_args",
+    "old_args": [
+      {
+        "ref": "payment",
+        "position": 0,
+        "keyword": null,
+        "required": true,
+        "value": "string",
+        "object_keys": []
+      },
+      {
+        "ref": "refund",
+        "position": 1,
+        "keyword": null,
+        "required": true,
+        "value": "string",
+        "object_keys": []
+      }
+    ],
+    "new_args": [
+      {
+        "type": "pass",
+        "ref": "refund",
+        "keyword": null
+      },
+      {
+        "type": "object",
+        "entries": [
+          {
+            "key": "payment_id",
+            "ref": "payment"
+          }
+        ]
+      }
+    ],
+    "keep_keywords": []
+  },
+  "works_on": "new_only",
+  "evidence": [
+    {
+      "source": "pack",
+      "sha256": "e7c5599a05281807f19ef87338e6f6a790d81d70ce198ba05aafbcf5e130cfc1",
+      "pointer": null,
+      "excerpt": null,
+      "url": "https://docs.acmepay.example/changelog/2026-10-01"
+    }
+  ],
+  "id": "chg_0a93ff46f415d7fe",
+  "fingerprint": "e69be93af71899ad808585a324fae8e7a9a1a32610897e96cc0030740c03a1f1"
+}

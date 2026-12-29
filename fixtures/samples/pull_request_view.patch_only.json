@@ -1,0 +1,12 @@
+{
+  "run_id": "run_c3patchonly",
+  "kind": "none",
+  "dry_run": true,
+  "reason": "Merge this together with the move to AcmePay API version 2026-10-01",
+  "title": null,
+  "branch": null,
+  "base_branch": "main",
+  "body": null,
+  "patch": "--- a/ledger/refunds.py\n+++ b/ledger/refunds.py\n@@ -5,4 +5,4 @@\n \n def is_refunded(refund_id):\n     refund = requests.get(f\"{API}/refunds/{refund_id}\", timeout=10).json()\n-    return refund[\"state\"] == \"done\"\n+    return refund[\"status\"] == \"done\"\n",
+  "delivery": null
+}

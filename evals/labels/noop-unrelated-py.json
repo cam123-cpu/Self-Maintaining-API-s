@@ -1,0 +1,23 @@
+{
+  "id": "noop-unrelated-py",
+  "split": "D",
+  "repo": "fixtures/repos/noop-unrelated-py",
+  "release": {
+    "provider": "acmepay",
+    "from_version": "2026-01-15",
+    "to_version": "2026-10-01",
+    "old": "acmepay/openapi-2026-01-15.yaml",
+    "new": "acmepay/openapi-2026-10-01.yaml"
+  },
+  "source": "https://docs.acmepay.example/changelog/2026-10-01",
+  "tests": null,
+  "labels": [
+    {
+      "path": "words/count.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"source\": text, \"fee\": 0",
+      "why": "A local dict"
+    }
+  ]
+}

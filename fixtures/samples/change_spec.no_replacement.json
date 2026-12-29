@@ -1,0 +1,37 @@
+{
+  "release_id": "rel_e69584b03bb9f04c",
+  "surface": "openapi",
+  "kind": "response.field_removed",
+  "location": {
+    "method": "GET",
+    "path": "/payments/{id}",
+    "pointer": "/risk_score",
+    "symbol": null,
+    "direction": "response"
+  },
+  "contract_effect": "conditional",
+  "before": "risk_score: number",
+  "after": null,
+  "basis": "diff",
+  "replacement": null,
+  "transform": null,
+  "works_on": "new_only",
+  "evidence": [
+    {
+      "source": "old_spec",
+      "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
+      "pointer": "/risk_score",
+      "excerpt": "risk_score: number",
+      "url": null
+    },
+    {
+      "source": "new_spec",
+      "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+      "pointer": "/risk_score",
+      "excerpt": null,
+      "url": null
+    }
+  ],
+  "id": "chg_b6413ac66ea16c81",
+  "fingerprint": "a176a4ecea22afca9ddf96d83b8011679fc1130febaa0f19cefc0ad8e0a67095"
+}

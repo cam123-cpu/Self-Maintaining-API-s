@@ -1,0 +1,46 @@
+{
+  "release_id": "rel_a1b298da1b096ecb",
+  "surface": "ts_sdk",
+  "kind": "sdk.symbol_removed_or_renamed",
+  "location": {
+    "method": null,
+    "path": null,
+    "pointer": null,
+    "symbol": {
+      "module": "acmepay",
+      "name": "Refunds.del",
+      "kind": "method",
+      "access": [
+        "acmepay:default().refunds.del",
+        "acmepay:AcmePay().refunds.del"
+      ]
+    },
+    "direction": null
+  },
+  "contract_effect": "breaking",
+  "before": "refunds.del(id)",
+  "after": "refunds.cancel(id)",
+  "basis": "reviewed_pack",
+  "replacement": {
+    "target": "refunds.cancel(id)",
+    "basis": "reviewed_pack",
+    "quote": null,
+    "source_url": "https://docs.acmepay.example/changelog/2026-10-01"
+  },
+  "transform": {
+    "type": "rename_symbol",
+    "new_name": "cancel"
+  },
+  "works_on": "new_only",
+  "evidence": [
+    {
+      "source": "pack",
+      "sha256": "e7c5599a05281807f19ef87338e6f6a790d81d70ce198ba05aafbcf5e130cfc1",
+      "pointer": null,
+      "excerpt": null,
+      "url": "https://docs.acmepay.example/changelog/2026-10-01"
+    }
+  ],
+  "id": "chg_f91f39c0c22f80bc",
+  "fingerprint": "f8550a9ac3be6fee0100a5a85fd510d3954053650b8a73b05795aa6b70dfc3b6"
+}

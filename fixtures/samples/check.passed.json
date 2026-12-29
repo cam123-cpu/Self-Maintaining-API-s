@@ -1,0 +1,7 @@
+{
+  "name": "edits_apply",
+  "status": "passed",
+  "detail": "All file hashes match and no edits overlap",
+  "command": null,
+  "duration_ms": null
+}

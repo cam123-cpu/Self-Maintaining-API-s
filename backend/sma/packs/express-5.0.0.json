@@ -1,0 +1,27 @@
+{
+  "provider": "express",
+  "package": "express",
+  "surface": "ts_sdk",
+  "from_version": "4.22.3",
+  "to_version": "5.0.0",
+  "source_url": "https://expressjs.com/en/guide/migrating-5.html",
+  "changes": [
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "express",
+          "name": "express.Request.param",
+          "kind": "method",
+          "access": [
+            "express:Request().param"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "works_on": "both",
+      "before": "req.param(name)",
+      "note": "The value came from params, body or query; choosing the wrong one can be a security bug"
+    }
+  ]
+}

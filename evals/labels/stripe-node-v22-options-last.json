@@ -1,0 +1,100 @@
+{
+  "id": "stripe-node-v22-options-last",
+  "split": "A",
+  "repo": "evals/cases/stripe-node-v22-options-last",
+  "release": {
+    "provider": "stripe",
+    "from_version": "21.0.1",
+    "to_version": "22.0.0",
+    "old": "sdk/stripe-21.0.1.tgz",
+    "new": "sdk/stripe-22.0.0.tgz"
+  },
+  "source": "https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v22",
+  "tests": null,
+  "labels": [
+    {
+      "path": "src/accounts.ts",
+      "label": "edit",
+      "change": "stripe:Stripe.CustomersResource.retrieve",
+      "find": "retrieve(id, { stripeAccount: account })",
+      "replace": "retrieve(id, undefined, { stripeAccount: account })"
+    },
+    {
+      "path": "src/accounts.ts",
+      "label": "edit",
+      "change": "stripe:Stripe.CustomersResource.retrieve",
+      "find": "retrieve(id, { timeout: 20000, maxNetworkRetries: 2 })",
+      "replace": "retrieve(id, undefined, { timeout: 20000, maxNetworkRetries: 2 })"
+    },
+    {
+      "path": "src/accounts.ts",
+      "label": "edit",
+      "change": "stripe:Stripe.InvoicesResource.retrieve",
+      "find": "retrieve(id, { idempotencyKey: key })",
+      "replace": "retrieve(id, undefined, { idempotencyKey: key })"
+    },
+    {
+      "path": "src/accounts.ts",
+      "label": "flag",
+      "change": "stripe:Stripe.CustomersResource.retrieve",
+      "find": "customers.retrieve(id, options)",
+      "why": "The keys of the object are not visible at the call"
+    },
+    {
+      "path": "src/accounts.ts",
+      "label": "flag",
+      "change": "stripe:Stripe.InvoicesResource.retrieve",
+      "find": "retrieve(id, { ...options })",
+      "why": "The keys of the object are not visible at the call"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "stripe.customers.retrieve(id, { expand: [\"subscriptions\"] })",
+      "why": "Parameters, not options"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "stripe.customers.retrieve(id);",
+      "why": "No options"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "directory.customers.retrieve(\"cus_1\", { stripeAccount: \"acct_1\" })",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "\"stripe.customers.retrieve(id, { stripeAccount: account })\"",
+      "why": "Text in a string"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "settings = { stripeAccount: \"acct_1\" }",
+      "why": "Not a call"
+    },
+    {
+      "path": "src/migrated.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "retrieve(id, undefined, { stripeAccount: account })",
+      "why": "Already migrated"
+    },
+    {
+      "path": "src/migrated.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "retrieve(id, { expand: [\"subscriptions\"] }, { stripeAccount: account })",
+      "why": "Already in the new form"
+    }
+  ]
+}

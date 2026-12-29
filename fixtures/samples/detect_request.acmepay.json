@@ -1,0 +1,5 @@
+{
+  "provider": "acmepay",
+  "from_version": "2026-01-15",
+  "to_version": "2026-10-01"
+}

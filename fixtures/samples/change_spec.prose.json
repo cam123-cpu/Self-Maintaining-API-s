@@ -1,0 +1,30 @@
+{
+  "release_id": "rel_e69584b03bb9f04c",
+  "surface": "openapi",
+  "kind": "behavior.changed",
+  "location": {
+    "method": null,
+    "path": null,
+    "pointer": null,
+    "symbol": null,
+    "direction": null
+  },
+  "contract_effect": "behavioral",
+  "before": null,
+  "after": null,
+  "basis": "prose",
+  "replacement": null,
+  "transform": null,
+  "works_on": "both",
+  "evidence": [
+    {
+      "source": "page",
+      "sha256": "1108415cd3588bb5dcd3eb398ac458e08a78ebb672ef489aea2b67a5ffe5e421",
+      "pointer": null,
+      "excerpt": "Limits are now per key.",
+      "url": "https://docs.acmepay.example/changelog/2026-10-01"
+    }
+  ],
+  "id": "chg_77370a2938a3bc9e",
+  "fingerprint": "69bb30a8adac73a72d16f6234ad2bb6e6952e363d6faf221b2bc4a40796e2131"
+}

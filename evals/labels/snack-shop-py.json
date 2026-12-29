@@ -1,0 +1,72 @@
+{
+  "id": "snack-shop-py",
+  "split": "B",
+  "repo": "fixtures/repos/snack-shop-py",
+  "release": {
+    "provider": "acmepay",
+    "from_version": "2026-01-15",
+    "to_version": "2026-10-01",
+    "old": "acmepay/openapi-2026-01-15.yaml",
+    "new": "acmepay/openapi-2026-10-01.yaml"
+  },
+  "source": "https://docs.acmepay.example/changelog/2026-10-01",
+  "tests": "pytest",
+  "labels": [
+    {
+      "path": "shop/payments.py",
+      "label": "flag",
+      "change": "pin",
+      "find": "\"2026-01-15\"",
+      "why": "The version can move only when every other place is fixed"
+    },
+    {
+      "path": "shop/payments.py",
+      "label": "edit",
+      "change": "POST /payments /source",
+      "find": "\"source\": token",
+      "replace": "\"payment_method\": token"
+    },
+    {
+      "path": "shop/payments.py",
+      "label": "edit",
+      "change": "GET /payments/{id} /fee",
+      "find": "return payment[\"fee\"]",
+      "replace": "return payment[\"charges\"][\"fee\"]"
+    },
+    {
+      "path": "shop/payments.py",
+      "label": "edit",
+      "change": "GET /payments /data/*/fee",
+      "find": "sum(payment[\"fee\"]",
+      "replace": "sum(payment[\"charges\"][\"fee\"]"
+    },
+    {
+      "path": "shop/links.py",
+      "label": "flag",
+      "change": "POST /payment-links /expires_in",
+      "find": "\"expires_in\": seconds",
+      "why": "Seconds must become a point in time"
+    },
+    {
+      "path": "shop/orders.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"source\": source",
+      "why": "A local dict"
+    },
+    {
+      "path": "tests/fake_acmepay.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"fee\": fee} if",
+      "why": "A stand-in for the API"
+    },
+    {
+      "path": "tests/test_shop.py",
+      "label": "ignore",
+      "change": null,
+      "find": "lines[1][\"source\"]",
+      "why": "A local dict"
+    }
+  ]
+}

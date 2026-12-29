@@ -1,0 +1,117 @@
+{
+  "snapshot_id": "snap_7499c9c7b6043ad3",
+  "patch_id": "f903e730710ce6ceac09cc9c34a85dfa148f8740e6fe1b64555e3549b0ebf2a3",
+  "languages": [
+    "python"
+  ],
+  "has_model_edits": false,
+  "checks": [
+    {
+      "name": "edits_apply",
+      "status": "passed",
+      "detail": "All file hashes match and no edits overlap",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "allowed_paths",
+      "status": "passed",
+      "detail": "1 file changed, and it was scanned",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "edit_windows",
+      "status": "passed",
+      "detail": "Every edit is inside its site's function or statement",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "forbidden_content",
+      "status": "passed",
+      "detail": "No new process, network, eval or encoded content",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "secrets",
+      "status": "passed",
+      "detail": "No credential pattern in the patch",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "parses",
+      "status": "passed",
+      "detail": "1 of 1 edited files parse",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "idempotent",
+      "status": "passed",
+      "detail": "A rescan offers no further automatic edit",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "old_usage_gone",
+      "status": "passed",
+      "detail": "No old usage at the edited sites",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "new_contract",
+      "status": "passed",
+      "detail": "Every edited site matches the new API description",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "types_delta",
+      "status": "not_run",
+      "detail": "Python type checking is not part of version 1",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "tests_baseline",
+      "status": "not_run",
+      "detail": "Test execution is off for this repository",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "tests_after",
+      "status": "not_run",
+      "detail": "Test execution is off for this repository",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "changed_lines_executed",
+      "status": "not_run",
+      "detail": "Test execution is off for this repository",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "sites_resolved",
+      "status": "passed",
+      "detail": "No affected site was left unfixed",
+      "command": null,
+      "duration_ms": null
+    }
+  ],
+  "sites": [
+    {
+      "site_id": "site_8b5799f35d43c261",
+      "contract": "passed",
+      "executed": null
+    }
+  ],
+  "tests": null,
+  "label": "not_verified"
+}

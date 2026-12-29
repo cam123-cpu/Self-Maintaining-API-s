@@ -1,0 +1,7 @@
+{
+  "name": "acmepay",
+  "version": "4.2.0",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "license": "MIT"
+}

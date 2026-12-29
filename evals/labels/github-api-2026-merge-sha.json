@@ -1,0 +1,37 @@
+{
+  "id": "github-api-2026-merge-sha",
+  "split": "E",
+  "repo": "evals/cases/github-api-2026-merge-sha",
+  "release": {
+    "provider": "github",
+    "from_version": "2022-11-28",
+    "to_version": "2026-03-10",
+    "old": "github/2022-11-28.excerpt.json",
+    "new": "github/2026-03-10.excerpt.json"
+  },
+  "source": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes",
+  "tests": null,
+  "labels": [
+    {
+      "path": "release/pulls.py",
+      "label": "flag",
+      "change": "GET /repos/{owner}/{repo}/pulls/{pull_number} /merge_commit_sha",
+      "find": "pr[\"merge_commit_sha\"]",
+      "why": "The field is gone and the provider names no replacement"
+    },
+    {
+      "path": "release/pulls.py",
+      "label": "flag",
+      "change": "pin",
+      "find": "\"2022-11-28\"",
+      "why": "The version cannot move while the field is still read"
+    },
+    {
+      "path": "release/pulls.py",
+      "label": "ignore",
+      "change": null,
+      "find": "pr[\"title\"]",
+      "why": "This field did not change"
+    }
+  ]
+}

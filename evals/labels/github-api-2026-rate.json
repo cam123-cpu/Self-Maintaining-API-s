@@ -1,0 +1,101 @@
+{
+  "id": "github-api-2026-rate",
+  "split": "A",
+  "repo": "evals/cases/github-api-2026-rate",
+  "release": {
+    "provider": "github",
+    "from_version": "2022-11-28",
+    "to_version": "2026-03-10",
+    "old": "github/2022-11-28.excerpt.json",
+    "new": "github/2026-03-10.excerpt.json"
+  },
+  "source": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes",
+  "tests": null,
+  "labels": [
+    {
+      "path": "app/limits.py",
+      "label": "flag",
+      "change": "pin",
+      "find": "\"2022-11-28\"",
+      "why": "The version can move only when every other place is fixed"
+    },
+    {
+      "path": "app/limits.py",
+      "label": "edit",
+      "change": "GET /rate_limit /rate",
+      "find": ".json()[\"rate\"][\"remaining\"]",
+      "replace": ".json()[\"resources\"][\"core\"][\"remaining\"]"
+    },
+    {
+      "path": "app/limits.py",
+      "label": "edit",
+      "change": "GET /rate_limit /rate",
+      "find": "data[\"rate\"][\"reset\"]",
+      "replace": "data[\"resources\"][\"core\"][\"reset\"]"
+    },
+    {
+      "path": "app/limits.py",
+      "label": "edit",
+      "change": "GET /rate_limit /rate",
+      "find": "limits[\"rate\"]",
+      "replace": "limits[\"resources\"][\"core\"]"
+    },
+    {
+      "path": "app/limits.py",
+      "label": "flag",
+      "change": "GET /rate_limit /rate",
+      "find": "answer.get(\"rate\")",
+      "why": "A chain of .get calls would change what a missing key does"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "row[\"rate\"]",
+      "why": "A local row"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": ".json()[\"rate\"]",
+      "why": "Another host with the same path"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "found[\"rate\"]",
+      "why": "Another operation"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "limits[\"resources\"][\"search\"]",
+      "why": "Another field of the same response"
+    },
+    {
+      "path": "app/other.py",
+      "label": "ignore",
+      "change": null,
+      "find": "data[\\\"rate\\\"]",
+      "why": "Text in a string"
+    },
+    {
+      "path": "app/migrated.py",
+      "label": "ignore",
+      "change": null,
+      "find": "data[\"resources\"][\"core\"]",
+      "why": "Already migrated"
+    },
+    {
+      "path": "app/migrated.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"2026-03-10\"",
+      "why": "Already migrated"
+    }
+  ],
+  "note": "app/limits.py by_name() reads a computed key. It is left unlabelled in the scores, because no exact place can be named"
+}

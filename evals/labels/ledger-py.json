@@ -1,0 +1,79 @@
+{
+  "id": "ledger-py",
+  "split": "B",
+  "repo": "fixtures/repos/ledger-py",
+  "release": {
+    "provider": "acmepay",
+    "from_version": "4.2.0",
+    "to_version": "5.0.0",
+    "old": "sdk/acmepay-4.2.0-py3-none-any.whl",
+    "new": "sdk/acmepay-5.0.0-py3-none-any.whl"
+  },
+  "source": "https://docs.acmepay.example/changelog/2026-10-01",
+  "tests": "pytest",
+  "labels": [
+    {
+      "path": "ledger/refunds.py",
+      "label": "edit",
+      "change": "acmepay.models:Source",
+      "find": "import AcmePay, Source",
+      "replace": "import AcmePay, PaymentSource"
+    },
+    {
+      "path": "ledger/refunds.py",
+      "label": "edit",
+      "change": "acmepay.models:Source",
+      "find": "-> Source:",
+      "replace": "-> PaymentSource:"
+    },
+    {
+      "path": "ledger/refunds.py",
+      "label": "edit",
+      "change": "acmepay.models:Source",
+      "find": "return Source(",
+      "replace": "return PaymentSource("
+    },
+    {
+      "path": "ledger/refunds.py",
+      "label": "edit",
+      "change": "acmepay.refunds:Refunds.remove",
+      "find": "refunds.remove(refund_id)",
+      "replace": "refunds.cancel(refund_id)"
+    },
+    {
+      "path": "ledger/refunds.py",
+      "label": "edit",
+      "change": "acmepay.refunds:Refunds.retrieve",
+      "find": "retrieve(payment_id, refund_id)",
+      "replace": "retrieve(refund_id, payment_id=payment_id)"
+    },
+    {
+      "path": "ledger/refunds.py",
+      "label": "edit",
+      "change": "acmepay.refunds:Refunds.retrieve",
+      "find": "retrieve(payment_id=payment_id, refund_id=refund_id)",
+      "replace": "retrieve(refund_id, payment_id=payment_id)"
+    },
+    {
+      "path": "ledger/refunds.py",
+      "label": "ignore",
+      "change": null,
+      "find": "def remove",
+      "why": "Our own method"
+    },
+    {
+      "path": "tests/fakes/acmepay.py",
+      "label": "ignore",
+      "change": null,
+      "find": "def remove",
+      "why": "A stand-in for the SDK"
+    },
+    {
+      "path": "tests/test_ledger.py",
+      "label": "ignore",
+      "change": null,
+      "find": "ledger.remove(\"re_1\")",
+      "why": "Our own method"
+    }
+  ]
+}

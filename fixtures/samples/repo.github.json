@@ -1,0 +1,12 @@
+{
+  "id": "repo_reports-py",
+  "numeric_id": 700100200,
+  "name": "reports-py",
+  "source": "github",
+  "root": null,
+  "full_name": "acme-snacks/reports",
+  "base_branch": "main",
+  "allow_model": false,
+  "allow_unverified_draft": false,
+  "allow_publish": true
+}

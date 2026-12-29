@@ -1,0 +1,38 @@
+# Stand-in for tests, not Stripe's file. It holds one operation, reduced to the fields that changed.
+openapi: 3.0.0
+info: { title: Stripe API excerpt, version: "2025-03-31.basil" }
+servers:
+  - url: https://api.stripe.com/v1
+paths:
+  /subscriptions/{id}:
+    get:
+      operationId: GetSubscriptionsId
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: One subscription.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/subscription" }
+components:
+  schemas:
+    subscription:
+      type: object
+      required: [id, items]
+      properties:
+        id: { type: string }
+        items:
+          type: object
+          required: [data]
+          properties:
+            data:
+              type: array
+              items: { $ref: "#/components/schemas/subscription_item" }
+    subscription_item:
+      type: object
+      required: [id, current_period_end, current_period_start]
+      properties:
+        id: { type: string }
+        current_period_end: { type: integer, format: unix-time }
+        current_period_start: { type: integer, format: unix-time }

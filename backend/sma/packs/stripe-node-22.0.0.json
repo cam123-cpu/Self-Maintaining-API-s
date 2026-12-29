@@ -1,0 +1,133 @@
+{
+  "provider": "stripe",
+  "package": "stripe",
+  "surface": "ts_sdk",
+  "from_version": "21.0.1",
+  "to_version": "22.0.0",
+  "effective_at": "2026-04-02T00:00:00Z",
+  "source_url": "https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v22",
+  "changes": [
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "stripe",
+          "name": "Stripe.CustomersResource.retrieve",
+          "kind": "method",
+          "access": [
+            "stripe:default().customers.retrieve",
+            "stripe:Stripe().customers.retrieve"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "customers.retrieve(id, undefined, options)",
+        "basis": "provider_quote",
+        "quote": "Now you must pass `undefined` explicitly if you're not passing params:",
+        "source_url": "https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v22"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "id",
+            "position": 0
+          },
+          {
+            "ref": "options",
+            "position": 1,
+            "value": "object",
+            "object_keys": [
+              "apiKey",
+              "idempotencyKey",
+              "stripeAccount",
+              "stripeContext",
+              "apiVersion",
+              "maxNetworkRetries",
+              "timeout",
+              "host"
+            ]
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "id"
+          },
+          {
+            "type": "undefined"
+          },
+          {
+            "type": "pass",
+            "ref": "options"
+          }
+        ]
+      },
+      "works_on": "new_only",
+      "before": "customers.retrieve(id, options)",
+      "after": "customers.retrieve(id, params, options)"
+    },
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "stripe",
+          "name": "Stripe.InvoicesResource.retrieve",
+          "kind": "method",
+          "access": [
+            "stripe:default().invoices.retrieve",
+            "stripe:Stripe().invoices.retrieve"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "invoices.retrieve(id, undefined, options)",
+        "basis": "provider_quote",
+        "quote": "Now you must pass `undefined` explicitly if you're not passing params:",
+        "source_url": "https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v22"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "id",
+            "position": 0
+          },
+          {
+            "ref": "options",
+            "position": 1,
+            "value": "object",
+            "object_keys": [
+              "apiKey",
+              "idempotencyKey",
+              "stripeAccount",
+              "stripeContext",
+              "apiVersion",
+              "maxNetworkRetries",
+              "timeout",
+              "host"
+            ]
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "id"
+          },
+          {
+            "type": "undefined"
+          },
+          {
+            "type": "pass",
+            "ref": "options"
+          }
+        ]
+      },
+      "works_on": "new_only",
+      "before": "invoices.retrieve(id, options)",
+      "after": "invoices.retrieve(id, params, options)"
+    }
+  ]
+}

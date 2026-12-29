@@ -1,0 +1,7 @@
+{
+  "name": "twilio",
+  "version": "3.84.1",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "start_byte": 557,
+  "end_byte": 576,
+  "path": "src/checkout.ts",
+  "file_sha256": "0f851d42b624ebb6892638139466d00c316ce656843451681bbc129cfcb74b15",
+  "replacement_b64": "ZXhwaXJlc19hdDogbmV3IERhdGUoRGF0ZS5ub3coKSArIHNlY29uZHMgKiAxMDAwKS50b0lTT1N0cmluZygp",
+  "site_id": "site_3b31484d534abd2a",
+  "author": "model"
+}

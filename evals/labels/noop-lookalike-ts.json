@@ -1,0 +1,37 @@
+{
+  "id": "noop-lookalike-ts",
+  "split": "D",
+  "repo": "fixtures/repos/noop-lookalike-ts",
+  "release": {
+    "provider": "acmepay",
+    "from_version": "4.2.0",
+    "to_version": "5.0.0",
+    "old": "sdk/acmepay-4.2.0.tgz",
+    "new": "sdk/acmepay-5.0.0.tgz"
+  },
+  "source": "https://docs.acmepay.example/changelog/2026-10-01",
+  "tests": null,
+  "labels": [
+    {
+      "path": "src/refunds.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "client.refunds.del",
+      "why": "Our own object"
+    },
+    {
+      "path": "src/refunds.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "client.refunds.retrieve",
+      "why": "Our own object"
+    },
+    {
+      "path": "src/local-client.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "del: (id: string)",
+      "why": "Our own object"
+    }
+  ]
+}

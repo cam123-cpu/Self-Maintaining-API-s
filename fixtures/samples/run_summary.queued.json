@@ -1,0 +1,18 @@
+{
+  "id": "run_h8queued00",
+  "repo_id": "repo_snack-shop-py",
+  "repo_name": "snack-shop-py",
+  "release_id": "rel_e69584b03bb9f04c",
+  "provider": "acmepay",
+  "package": "acmepay-api",
+  "from_version": "2026-01-15",
+  "to_version": "2026-10-01",
+  "status": "queued",
+  "outcome": null,
+  "label": null,
+  "created_at": "2026-12-28T15:00:00Z",
+  "finished_at": null,
+  "sites_total": 0,
+  "sites_fixed": 0,
+  "cost_micro_usd": 0
+}

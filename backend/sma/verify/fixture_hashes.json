@@ -1,0 +1,18 @@
+{
+  "billing-py": "61784c70203c8cad494ce384346fc2be65882f319f27c7fccca09a71bfbe074c",
+  "checkout-js": "141c676e61e1728cb92659d7f1a436fb003d37a2442cd6a85c5eea80f2597ce5",
+  "file-janitor-ts": "df5b4d62aeb06743eed06922be0507fbc639b8167c2733a19bef8fd9a7b76cab",
+  "ivr-js": "c6c1604dee002fee595cfa412940898287cdca841e9f012f30d03f21d22fe936",
+  "ledger-py": "291e0185e75af236f2439fd3b1b5959412ceb5e28ac5426ef675b1bfded9fcc3",
+  "noop-lookalike-js": "bd043ddd9d989db5c9644e3add36dd9946a62cd45aee14481da35c8208cfeff6",
+  "noop-lookalike-ts": "709178a4dc8fc8f469aa4e2666653abdaab91fb57c6edec2ff80cc9ef3f00259",
+  "noop-migrated-py": "82bbee24c59887705354a15d754623b08a133a739aeb64f99f8c79ae52cbe54c",
+  "noop-migrated-ts": "d9a20e6f447c085ae2de366fc96088e3f3e20fb4f21d533f1e04ccfd9c1f7434",
+  "noop-other-host-py": "c8c8a9b9773d28b557d56267e5ed573227305162d43b7f339bdda2abf3924de8",
+  "noop-unrelated-py": "4a37ebb0aff01a52493e1a419250ce0e85732f3299290576aa4dda60f19f475f",
+  "refund-desk-ts": "1ce40071f049fb71f25fb8e10ba07c35ff4f1da2184d2687a996ddd747194fdc",
+  "snack-shop-py": "05f096dde3f5185c73e04b661c204d6b752aee344b508bc8a2f998785f17ad4a",
+  "snack-shop-ts": "6d1c2477db876bf524ff040d786a35c8bc4867605c2e5d09cbc8c7eed8525785",
+  "triage-bot-py": "c5a616cba3c2c0cfd71d30e20dda06f6a1e4979093da99f8f1908fc5f2bacd01",
+  "voice-menu-py": "40f8c7373568b23d0dd61b9cc5c2930a842e8b50da891ea1ecd6d1074e5e8633"
+}

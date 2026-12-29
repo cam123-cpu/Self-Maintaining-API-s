@@ -1,0 +1,44 @@
+.repos-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.repos-list > section {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line-strong);
+}
+
+.repos-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: start;
+  gap: var(--space-5) var(--space-6);
+}
+
+.repos-settings {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.repos-settings p {
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.repos-settings .dialog p {
+  color: inherit;
+  font-size: inherit;
+}
+
+.repos-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 6rem;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@media (max-width: 60rem) {
+  .repos-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

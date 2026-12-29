@@ -1,0 +1,92 @@
+{
+  "repos": [
+    {
+      "repo": {
+        "id": "repo_snack-shop-py",
+        "numeric_id": -1,
+        "name": "snack-shop-py",
+        "source": "fixture",
+        "root": "fixtures/repos/snack-shop-py",
+        "full_name": null,
+        "base_branch": "main",
+        "allow_model": false,
+        "allow_unverified_draft": false,
+        "allow_publish": false
+      },
+      "detected_version": {
+        "value": "2026-01-15",
+        "source": "http_header",
+        "path": "app/payments.py"
+      },
+      "last_run_id": "run_g7running"
+    },
+    {
+      "repo": {
+        "id": "repo_snack-shop-ts",
+        "numeric_id": -2,
+        "name": "snack-shop-ts",
+        "source": "fixture",
+        "root": "fixtures/repos/snack-shop-ts",
+        "full_name": null,
+        "base_branch": "main",
+        "allow_model": true,
+        "allow_unverified_draft": false,
+        "allow_publish": false
+      },
+      "detected_version": {
+        "value": "2026-01-15",
+        "source": "http_header",
+        "path": "src/checkout.ts"
+      },
+      "last_run_id": "run_f6toolerror"
+    },
+    {
+      "repo": {
+        "id": "repo_ledger-py",
+        "numeric_id": -3,
+        "name": "ledger-py",
+        "source": "local",
+        "root": "C:/work/ledger-py",
+        "full_name": null,
+        "base_branch": "main",
+        "allow_model": false,
+        "allow_unverified_draft": false,
+        "allow_publish": false
+      },
+      "detected_version": null,
+      "last_run_id": "run_c3patchonly"
+    },
+    {
+      "repo": {
+        "id": "repo_reports-py",
+        "numeric_id": 700100200,
+        "name": "reports-py",
+        "source": "github",
+        "root": null,
+        "full_name": "acme-snacks/reports",
+        "base_branch": "main",
+        "allow_model": false,
+        "allow_unverified_draft": false,
+        "allow_publish": true
+      },
+      "detected_version": null,
+      "last_run_id": "run_d4reportonly"
+    },
+    {
+      "repo": {
+        "id": "repo_links-ts",
+        "numeric_id": -4,
+        "name": "links-ts",
+        "source": "fixture",
+        "root": "fixtures/repos/links-ts",
+        "full_name": null,
+        "base_branch": "main",
+        "allow_model": true,
+        "allow_unverified_draft": false,
+        "allow_publish": false
+      },
+      "detected_version": null,
+      "last_run_id": "run_e5rejected"
+    }
+  ]
+}

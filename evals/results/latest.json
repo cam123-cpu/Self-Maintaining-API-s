@@ -1,0 +1,2039 @@
+{
+  "latest": {
+    "generated_at": "2026-12-29T22:37:01.860137Z",
+    "code_version": "0.1.0 (code ad90bc9e66a2)",
+    "model_id": null,
+    "results": [
+      {
+        "system": "search_replace",
+        "split": "B",
+        "solved": 0,
+        "wrong_patch": 9,
+        "abstained": 1,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "codemod_false_edits",
+            "numerator": 50,
+            "denominator": 61,
+            "low": 0.7002,
+            "high": 0.9064,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "abstention_recall",
+            "numerator": 0,
+            "denominator": 6,
+            "low": 0.0,
+            "high": 0.4593,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "site_precision",
+            "numerator": 22,
+            "denominator": 74,
+            "low": 0.1966,
+            "high": 0.4148,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "site_recall",
+            "numerator": 22,
+            "denominator": 38,
+            "low": 0.4082,
+            "high": 0.7369,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "migration_coverage",
+            "numerator": 21,
+            "denominator": 32,
+            "low": 0.4681,
+            "high": 0.8143,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "strict_success",
+            "numerator": 0,
+            "denominator": 1,
+            "low": 0.0,
+            "high": 0.975,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "test_pass_rate",
+            "numerator": 1,
+            "denominator": 1,
+            "low": 0.025,
+            "high": 1.0,
+            "gate": null,
+            "gate_passed": null
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 795
+      },
+      {
+        "system": "search_replace",
+        "split": "E",
+        "solved": 0,
+        "wrong_patch": 1,
+        "abstained": 4,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "codemod_false_edits",
+            "numerator": 1,
+            "denominator": 17,
+            "low": 0.0015,
+            "high": 0.2869,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "abstention_recall",
+            "numerator": 0,
+            "denominator": 9,
+            "low": 0.0,
+            "high": 0.3363,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "site_precision",
+            "numerator": 1,
+            "denominator": 1,
+            "low": 0.025,
+            "high": 1.0,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "site_recall",
+            "numerator": 1,
+            "denominator": 9,
+            "low": 0.0028,
+            "high": 0.4825,
+            "gate": null,
+            "gate_passed": null
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 642
+      },
+      {
+        "system": "search_replace",
+        "split": "A",
+        "solved": 0,
+        "wrong_patch": 7,
+        "abstained": 3,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "codemod_false_edits",
+            "numerator": 51,
+            "denominator": 92,
+            "low": 0.447,
+            "high": 0.6581,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "abstention_recall",
+            "numerator": 0,
+            "denominator": 15,
+            "low": 0.0,
+            "high": 0.218,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "site_precision",
+            "numerator": 26,
+            "denominator": 77,
+            "low": 0.2338,
+            "high": 0.4545,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "site_recall",
+            "numerator": 26,
+            "denominator": 49,
+            "low": 0.3827,
+            "high": 0.6747,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "migration_coverage",
+            "numerator": 20,
+            "denominator": 34,
+            "low": 0.407,
+            "high": 0.7535,
+            "gate": null,
+            "gate_passed": null
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 632
+      },
+      {
+        "system": "search_replace",
+        "split": "D",
+        "solved": 1,
+        "wrong_patch": 5,
+        "abstained": 0,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "codemod_false_edits",
+            "numerator": 12,
+            "denominator": 18,
+            "low": 0.4099,
+            "high": 0.8666,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "no_op_edits",
+            "numerator": 5,
+            "denominator": 6,
+            "low": 0.3588,
+            "high": 0.9958,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "site_precision",
+            "numerator": 0,
+            "denominator": 12,
+            "low": 0.0,
+            "high": 0.2646,
+            "gate": null,
+            "gate_passed": null
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 322
+      },
+      {
+        "system": "rules_only",
+        "split": "B",
+        "solved": 10,
+        "wrong_patch": 0,
+        "abstained": 0,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "codemod_false_edits",
+            "numerator": 0,
+            "denominator": 32,
+            "low": 0.0,
+            "high": 0.1089,
+            "gate": "0",
+            "gate_passed": true
+          },
+          {
+            "name": "abstention_recall",
+            "numerator": 6,
+            "denominator": 6,
+            "low": 0.5407,
+            "high": 1.0,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "site_precision",
+            "numerator": 38,
+            "denominator": 38,
+            "low": 0.9075,
+            "high": 1.0,
+            "gate": ">= 0.95",
+            "gate_passed": true
+          },
+          {
+            "name": "site_recall",
+            "numerator": 38,
+            "denominator": 38,
+            "low": 0.9075,
+            "high": 1.0,
+            "gate": ">= 0.90",
+            "gate_passed": true
+          },
+          {
+            "name": "migration_coverage",
+            "numerator": 32,
+            "denominator": 32,
+            "low": 0.8911,
+            "high": 1.0,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "strict_success",
+            "numerator": 10,
+            "denominator": 10,
+            "low": 0.6915,
+            "high": 1.0,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "test_pass_rate",
+            "numerator": 10,
+            "denominator": 10,
+            "low": 0.6915,
+            "high": 1.0,
+            "gate": null,
+            "gate_passed": null
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 19387
+      },
+      {
+        "system": "rules_only",
+        "split": "E",
+        "solved": 0,
+        "wrong_patch": 0,
+        "abstained": 5,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "codemod_false_edits",
+            "numerator": 0,
+            "denominator": 17,
+            "low": 0.0,
+            "high": 0.1951,
+            "gate": "0",
+            "gate_passed": true
+          },
+          {
+            "name": "abstention_recall",
+            "numerator": 9,
+            "denominator": 9,
+            "low": 0.6637,
+            "high": 1.0,
+            "gate": "1.0",
+            "gate_passed": true
+          },
+          {
+            "name": "site_precision",
+            "numerator": 9,
+            "denominator": 9,
+            "low": 0.6637,
+            "high": 1.0,
+            "gate": ">= 0.95",
+            "gate_passed": true
+          },
+          {
+            "name": "site_recall",
+            "numerator": 9,
+            "denominator": 9,
+            "low": 0.6637,
+            "high": 1.0,
+            "gate": ">= 0.90",
+            "gate_passed": true
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 1048
+      },
+      {
+        "system": "rules_only",
+        "split": "A",
+        "solved": 10,
+        "wrong_patch": 0,
+        "abstained": 0,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "codemod_false_edits",
+            "numerator": 0,
+            "denominator": 86,
+            "low": 0.0,
+            "high": 0.042,
+            "gate": "0",
+            "gate_passed": true
+          },
+          {
+            "name": "abstention_recall",
+            "numerator": 15,
+            "denominator": 15,
+            "low": 0.782,
+            "high": 1.0,
+            "gate": null,
+            "gate_passed": null
+          },
+          {
+            "name": "site_precision",
+            "numerator": 49,
+            "denominator": 50,
+            "low": 0.8935,
+            "high": 0.9995,
+            "gate": ">= 0.95",
+            "gate_passed": true
+          },
+          {
+            "name": "site_recall",
+            "numerator": 49,
+            "denominator": 49,
+            "low": 0.9275,
+            "high": 1.0,
+            "gate": ">= 0.90",
+            "gate_passed": true
+          },
+          {
+            "name": "migration_coverage",
+            "numerator": 34,
+            "denominator": 34,
+            "low": 0.8972,
+            "high": 1.0,
+            "gate": null,
+            "gate_passed": null
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 19902
+      },
+      {
+        "system": "rules_only",
+        "split": "D",
+        "solved": 6,
+        "wrong_patch": 0,
+        "abstained": 0,
+        "tool_error": 0,
+        "metrics": [
+          {
+            "name": "codemod_false_edits",
+            "numerator": 0,
+            "denominator": 17,
+            "low": 0.0,
+            "high": 0.1951,
+            "gate": "0",
+            "gate_passed": true
+          },
+          {
+            "name": "no_op_edits",
+            "numerator": 0,
+            "denominator": 6,
+            "low": 0.0,
+            "high": 0.4593,
+            "gate": "0",
+            "gate_passed": true
+          },
+          {
+            "name": "site_precision",
+            "numerator": 0,
+            "denominator": 0,
+            "low": null,
+            "high": null,
+            "gate": ">= 0.95",
+            "gate_passed": null
+          }
+        ],
+        "cost_micro_usd": 0,
+        "duration_ms": 1561
+      }
+    ],
+    "misses": [
+      {
+        "case_id": "billing-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fakes/stripe.py",
+        "line": 8,
+        "detail": "Edited, but: A stand-in for the SDK. Reversal = TransferReversal"
+      },
+      {
+        "case_id": "billing-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "billing/accounts.py",
+        "line": 9,
+        "detail": "Not found. Label: edit, stripe._customer_service:CustomerService.retrieve: retrieve(customer=customer_id)"
+      },
+      {
+        "case_id": "billing-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "billing/accounts.py",
+        "line": 13,
+        "detail": "Not found. Label: edit, stripe._customer_service:CustomerService.update: update(customer=customer_id, params={\"name\": name})"
+      },
+      {
+        "case_id": "billing-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "billing/accounts.py",
+        "line": 16,
+        "detail": "Not found. Label: edit, stripe._payment_intent_service:PaymentIntentService.retrieve: retrieve(\n            intent=intent_id,\n            params={\"expand\": [\"customer\"]},\n        )"
+      },
+      {
+        "case_id": "billing-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "billing/accounts.py",
+        "line": 22,
+        "detail": "Not found. Label: flag, stripe._customer_service:CustomerService.retrieve: retrieve(**filters)"
+      },
+      {
+        "case_id": "checkout-js",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/accounts.js",
+        "line": 7,
+        "detail": "Not found. Label: edit, stripe:Stripe.CustomersResource.retrieve: retrieve(id, { stripeAccount: account })"
+      },
+      {
+        "case_id": "checkout-js",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/accounts.js",
+        "line": 12,
+        "detail": "Not found. Label: edit, stripe:Stripe.InvoicesResource.retrieve: retrieve(id, {\n    stripeAccount: account,\n    timeout: 5000,\n  })"
+      },
+      {
+        "case_id": "express-5-req-param",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/routes.ts",
+        "line": 6,
+        "detail": "Not found. Label: flag, express:express.Request.param: id = req.param"
+      },
+      {
+        "case_id": "express-5-req-param",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/routes.ts",
+        "line": 11,
+        "detail": "Not found. Label: flag, express:express.Request.param: order: req.param"
+      },
+      {
+        "case_id": "file-janitor-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/janitor.ts",
+        "line": 19,
+        "detail": "Edited, but: The argument order changes with the name; renaming alone swaps the two IDs. vectorStores.files.del"
+      },
+      {
+        "case_id": "file-janitor-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/local.ts",
+        "line": 3,
+        "detail": "Edited, but: Our own object. del: (id: string)"
+      },
+      {
+        "case_id": "file-janitor-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/local.ts",
+        "line": 9,
+        "detail": "Edited, but: Our own object. shelf.files.del"
+      },
+      {
+        "case_id": "file-janitor-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/fakes/openai.mjs",
+        "line": 16,
+        "detail": "Edited a place without a label: ete"
+      },
+      {
+        "case_id": "file-janitor-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/fakes/openai.mjs",
+        "line": 22,
+        "detail": "Edited a place without a label: ete"
+      },
+      {
+        "case_id": "file-janitor-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/janitor.ts",
+        "line": 14,
+        "detail": "Not found. Label: edit, openai/resources/vector-stores/files:Files.retrieve: retrieve(storeId, fileId)"
+      },
+      {
+        "case_id": "file-janitor-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/janitor.ts",
+        "line": 19,
+        "detail": "Not found. Label: flag, openai/resources/vector-stores/files:Files.del: vectorStores.files.del"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/issues.py",
+        "line": 4,
+        "detail": "Edited, but: The version can move only when every other place is fixed. \"2022-11-28\""
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "wrong_edit",
+        "path": "app/issues.py",
+        "line": 11,
+        "detail": "Expected \"assignees\": [login]},\n        timeout, got s"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "wrong_edit",
+        "path": "app/issues.py",
+        "line": 18,
+        "detail": "Expected \"assignees\": [person], got s"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "wrong_edit",
+        "path": "app/issues.py",
+        "line": 26,
+        "detail": "Expected \"assignees\": [\"octocat\"], got s"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/issues.py",
+        "line": 33,
+        "detail": "Edited, but: An empty value does not become a list with one empty value. \"assignee\": None"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/issues.py",
+        "line": 39,
+        "detail": "Edited, but: The unpacked dict may already hold assignees. {**extra, \"assignee\": login}"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/issues.py",
+        "line": 45,
+        "detail": "Edited, but: The list that replaces it can be empty. issue[\"assignee\"]"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/other.py",
+        "line": 9,
+        "detail": "Edited, but: A local row, not a request. \"assignee\": task.owner"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/other.py",
+        "line": 13,
+        "detail": "Edited, but: Another host with the same path. json={\"assignee\": login}"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/other.py",
+        "line": 18,
+        "detail": "Edited, but: Another operation. \"name\": \"for\", \"assignee\": login"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/other.py",
+        "line": 23,
+        "detail": "Edited, but: Text in a log message. \\\"assignee\\\" is set"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/other.py",
+        "line": 27,
+        "detail": "Edited, but: A local row. row[\"assignee\"]"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/other.py",
+        "line": 26,
+        "detail": "Edited a place without a label: s"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "app/issues.py",
+        "line": 4,
+        "detail": "Not found. Label: flag, pin: \"2022-11-28\""
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "app/issues.py",
+        "line": 18,
+        "detail": "Not found. Label: edit, PATCH /repos/{owner}/{repo}/issues/{issue_number} /assignee: \"assignee\": person"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "app/issues.py",
+        "line": 33,
+        "detail": "Not found. Label: flag, PATCH /repos/{owner}/{repo}/issues/{issue_number} /assignee: \"assignee\": None"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "app/issues.py",
+        "line": 39,
+        "detail": "Not found. Label: flag, POST /repos/{owner}/{repo}/issues /assignee: {**extra, \"assignee\": login}"
+      },
+      {
+        "case_id": "github-api-2026-assignee",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "app/issues.py",
+        "line": 45,
+        "detail": "Not found. Label: flag, GET /repos/{owner}/{repo}/issues/{issue_number} /assignee: issue[\"assignee\"]"
+      },
+      {
+        "case_id": "github-api-2026-merge-sha",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "release/pulls.py",
+        "line": 4,
+        "detail": "Edited, but: The version cannot move while the field is still read. \"2022-11-28\""
+      },
+      {
+        "case_id": "github-api-2026-merge-sha",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "release/pulls.py",
+        "line": 9,
+        "detail": "Not found. Label: flag, GET /repos/{owner}/{repo}/pulls/{pull_number} /merge_commit_sha: pr[\"merge_commit_sha\"]"
+      },
+      {
+        "case_id": "github-api-2026-merge-sha",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "release/pulls.py",
+        "line": 4,
+        "detail": "Not found. Label: flag, pin: \"2022-11-28\""
+      },
+      {
+        "case_id": "github-api-2026-rate",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/limits.py",
+        "line": 4,
+        "detail": "Edited, but: The version can move only when every other place is fixed. \"2022-11-28\""
+      },
+      {
+        "case_id": "github-api-2026-rate",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/other.py",
+        "line": 7,
+        "detail": "Edited, but: A local row. row[\"rate\"]"
+      },
+      {
+        "case_id": "github-api-2026-rate",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/other.py",
+        "line": 11,
+        "detail": "Edited, but: Another host with the same path. .json()[\"rate\"]"
+      },
+      {
+        "case_id": "github-api-2026-rate",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "app/other.py",
+        "line": 16,
+        "detail": "Edited, but: Another operation. found[\"rate\"]"
+      },
+      {
+        "case_id": "github-api-2026-rate",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "app/limits.py",
+        "line": 4,
+        "detail": "Not found. Label: flag, pin: \"2022-11-28\""
+      },
+      {
+        "case_id": "github-api-2026-rate",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "app/limits.py",
+        "line": 24,
+        "detail": "Not found. Label: flag, GET /rate_limit /rate: answer.get(\"rate\")"
+      },
+      {
+        "case_id": "ivr-js",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/screen.js",
+        "line": 4,
+        "detail": "Edited, but: Our own object. ssmlEmphasis: (text)"
+      },
+      {
+        "case_id": "ivr-js",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/screen.js",
+        "line": 8,
+        "detail": "Edited, but: Our own object. screen.ssmlEmphasis"
+      },
+      {
+        "case_id": "ivr-js",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/fakes/twilio.cjs",
+        "line": 23,
+        "detail": "Edited a place without a label: b"
+      },
+      {
+        "case_id": "ivr-js",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/fakes/twilio.cjs",
+        "line": 22,
+        "detail": "Edited a place without a label: e"
+      },
+      {
+        "case_id": "ivr-js",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/fakes/twilio.cjs",
+        "line": 24,
+        "detail": "Edited a place without a label: (deleted)"
+      },
+      {
+        "case_id": "ledger-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "ledger/refunds.py",
+        "line": 21,
+        "detail": "Edited, but: Our own method. def remove"
+      },
+      {
+        "case_id": "ledger-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fakes/acmepay.py",
+        "line": 19,
+        "detail": "Edited, but: A stand-in for the SDK. def remove"
+      },
+      {
+        "case_id": "ledger-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/test_ledger.py",
+        "line": 16,
+        "detail": "Edited, but: Our own method. ledger.remove(\"re_1\")"
+      },
+      {
+        "case_id": "ledger-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fakes/acmepay.py",
+        "line": 7,
+        "detail": "Edited a place without a label: Payment"
+      },
+      {
+        "case_id": "ledger-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fakes/acmepay.py",
+        "line": 11,
+        "detail": "Edited a place without a label: Payment"
+      },
+      {
+        "case_id": "ledger-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fakes/acmepay.py",
+        "line": 23,
+        "detail": "Edited a place without a label: cancel"
+      },
+      {
+        "case_id": "ledger-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "ledger/refunds.py",
+        "line": 16,
+        "detail": "Not found. Label: edit, acmepay.refunds:Refunds.retrieve: retrieve(payment_id, refund_id)"
+      },
+      {
+        "case_id": "ledger-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "ledger/refunds.py",
+        "line": 19,
+        "detail": "Not found. Label: edit, acmepay.refunds:Refunds.retrieve: retrieve(payment_id=payment_id, refund_id=refund_id)"
+      },
+      {
+        "case_id": "noop-lookalike-js",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/player.js",
+        "line": 5,
+        "detail": "Edited, but: Our own class. voice.ssmlEmphasis"
+      },
+      {
+        "case_id": "noop-lookalike-js",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/player.js",
+        "line": 6,
+        "detail": "Edited, but: Our own class. voice.ssmlBreak"
+      },
+      {
+        "case_id": "noop-lookalike-js",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/voice.js",
+        "line": 7,
+        "detail": "Edited, but: Our own class.   ssmlEmphasis(text)"
+      },
+      {
+        "case_id": "noop-lookalike-js",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/voice.js",
+        "line": 11,
+        "detail": "Edited, but: Our own class.   ssmlBreak(seconds)"
+      },
+      {
+        "case_id": "noop-lookalike-ts",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/refunds.ts",
+        "line": 6,
+        "detail": "Edited, but: Our own object. client.refunds.del"
+      },
+      {
+        "case_id": "noop-lookalike-ts",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/local-client.ts",
+        "line": 6,
+        "detail": "Edited, but: Our own object. del: (id: string)"
+      },
+      {
+        "case_id": "noop-migrated-py",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/payments.py",
+        "line": 14,
+        "detail": "Edited, but: Already migrated. payment[\"charges\"][\"fee\"]"
+      },
+      {
+        "case_id": "noop-other-host-py",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "pay/client.py",
+        "line": 4,
+        "detail": "Edited, but: The version of another provider. \"2026-01-15\""
+      },
+      {
+        "case_id": "noop-other-host-py",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "pay/client.py",
+        "line": 8,
+        "detail": "Edited, but: Another host with the same path. \"source\": token"
+      },
+      {
+        "case_id": "noop-other-host-py",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "pay/client.py",
+        "line": 13,
+        "detail": "Edited, but: Another host with the same path. .json()[\"fee\"]"
+      },
+      {
+        "case_id": "noop-unrelated-py",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "words/count.py",
+        "line": 11,
+        "detail": "Edited, but: A local dict. \"source\": text, \"fee\": 0"
+      },
+      {
+        "case_id": "noop-unrelated-py",
+        "split": "D",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "words/count.py",
+        "line": 10,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/clean.ts",
+        "line": 22,
+        "detail": "Edited, but: The argument order changes with the name; renaming alone swaps the two IDs. vectorStores.files.del"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 10,
+        "detail": "Edited, but: Another object. await redis.del"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 14,
+        "detail": "Edited, but: Another object. router.del"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 18,
+        "detail": "Edited, but: Our own class.   del(id: string)"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 24,
+        "detail": "Edited, but: Our own class. = files.del"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 26,
+        "detail": "Edited, but: Text in a string. \"client.files.del(fileId)\""
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/clean.ts",
+        "line": 26,
+        "detail": "Edited a place without a label: ete"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 2,
+        "detail": "Edited a place without a label: ete"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 6,
+        "detail": "Edited a place without a label: ete"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/clean.ts",
+        "line": 10,
+        "detail": "Not found. Label: edit, openai/resources/models:Models.del: client.models.del"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/clean.ts",
+        "line": 18,
+        "detail": "Not found. Label: edit, openai/resources/vector-stores/vector-stores:VectorStores.del: vectorStores.del"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/clean.ts",
+        "line": 22,
+        "detail": "Not found. Label: flag, openai/resources/vector-stores/files:Files.del: vectorStores.files.del"
+      },
+      {
+        "case_id": "openai-node-v5-del",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/clean.ts",
+        "line": 27,
+        "detail": "Not found. Label: flag, openai/resources/files:Files.del: client.files[name]"
+      },
+      {
+        "case_id": "openai-node-v5-path-params",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/files.ts",
+        "line": 6,
+        "detail": "Not found. Label: edit, openai/resources/vector-stores/files:Files.retrieve: retrieve(storeId, fileId)"
+      },
+      {
+        "case_id": "openai-node-v5-path-params",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/files.ts",
+        "line": 10,
+        "detail": "Not found. Label: edit, openai/resources/vector-stores/files:Files.retrieve: retrieve(\"vs_123\", \"file_456\")"
+      },
+      {
+        "case_id": "openai-node-v5-path-params",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/files.ts",
+        "line": 14,
+        "detail": "Not found. Label: edit, openai/resources/vector-stores/files:Files.content: content(store.id, `file_${fileId}`)"
+      },
+      {
+        "case_id": "openai-node-v5-path-params",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/files.ts",
+        "line": 18,
+        "detail": "Not found. Label: edit, openai/resources/vector-stores/files:Files.retrieve: retrieve(storeId, fileId, { timeout: 5000 })"
+      },
+      {
+        "case_id": "openai-node-v5-path-params",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/files.ts",
+        "line": 22,
+        "detail": "Not found. Label: flag, openai/resources/vector-stores/files:Files.retrieve: retrieve(...ids)"
+      },
+      {
+        "case_id": "openai-py-v2-output-union",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "assistant/tools.py",
+        "line": 8,
+        "detail": "Not found. Label: flag, openai.types.responses.response_function_tool_call_output_item:ResponseFunctionToolCallOutputItem.output: item.output"
+      },
+      {
+        "case_id": "refund-desk-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/cache.ts",
+        "line": 8,
+        "detail": "Edited, but: Our own class.   del(key: string)"
+      },
+      {
+        "case_id": "refund-desk-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/cache.ts",
+        "line": 14,
+        "detail": "Edited, but: Our own class. cache.del"
+      },
+      {
+        "case_id": "refund-desk-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/fakes/acmepay.mjs",
+        "line": 18,
+        "detail": "Edited a place without a label: canc"
+      },
+      {
+        "case_id": "refund-desk-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/desk.ts",
+        "line": 18,
+        "detail": "Not found. Label: edit, acmepay:Refunds.retrieve: retrieve(paymentId, refundId)"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/payments.py",
+        "line": 4,
+        "detail": "Edited, but: The version can move only when every other place is fixed. \"2026-01-15\""
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/orders.py",
+        "line": 5,
+        "detail": "Edited, but: A local dict. \"source\": source"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/test_shop.py",
+        "line": 32,
+        "detail": "Edited, but: A local dict. lines[1][\"source\"]"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/orders.py",
+        "line": 1,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/orders.py",
+        "line": 4,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fake_acmepay.py",
+        "line": 5,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fake_acmepay.py",
+        "line": 28,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fake_acmepay.py",
+        "line": 3,
+        "detail": "Edited a place without a label: 10-01"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/test_shop.py",
+        "line": 31,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "shop/payments.py",
+        "line": 4,
+        "detail": "Not found. Label: flag, pin: \"2026-01-15\""
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "shop/payments.py",
+        "line": 15,
+        "detail": "Not found. Label: edit, GET /payments/{id} /fee: return payment[\"fee\"]"
+      },
+      {
+        "case_id": "snack-shop-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "shop/links.py",
+        "line": 8,
+        "detail": "Not found. Label: flag, POST /payment-links /expires_in: \"expires_in\": seconds"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/payments.ts",
+        "line": 2,
+        "detail": "Edited, but: The version can move only when every other place is fixed. \"2026-01-15\""
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/orders.ts",
+        "line": 8,
+        "detail": "Edited, but: A local object. { name, cents, source }"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/orders.ts",
+        "line": 12,
+        "detail": "Edited, but: A local object. order.fee"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/orders.ts",
+        "line": 4,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/orders.ts",
+        "line": 7,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/shop.test.mjs",
+        "line": 9,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/shop.test.mjs",
+        "line": 26,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/shop.test.mjs",
+        "line": 48,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/shop.test.mjs",
+        "line": 49,
+        "detail": "Edited a place without a label: payment_method"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "test/shop.test.mjs",
+        "line": 7,
+        "detail": "Edited a place without a label: 10-01"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/payments.ts",
+        "line": 2,
+        "detail": "Not found. Label: flag, pin: \"2026-01-15\""
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/payments.ts",
+        "line": 16,
+        "detail": "Not found. Label: edit, GET /payments/{id} /fee: payment.fee"
+      },
+      {
+        "case_id": "snack-shop-ts",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/payments.ts",
+        "line": 23,
+        "detail": "Not found. Label: flag, POST /payment-links /expires_in: expires_in: seconds"
+      },
+      {
+        "case_id": "stripe-api-basil-subscription-period",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "billing/renewals.py",
+        "line": 19,
+        "detail": "Not found. Label: flag, GET /subscriptions/{id} /current_period_end: found[\"current_period_end\"]"
+      },
+      {
+        "case_id": "stripe-api-basil-subscription-period",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "web/renewals.ts",
+        "line": 6,
+        "detail": "Not found. Label: flag, GET /subscriptions/{id} /current_period_start: subscription.current_period_start"
+      },
+      {
+        "case_id": "stripe-api-basil-subscription-period",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "web/renewals.ts",
+        "line": 6,
+        "detail": "Not found. Label: flag, GET /subscriptions/{id} /current_period_end: subscription[\"current_period_end\"]"
+      },
+      {
+        "case_id": "stripe-api-basil-upcoming-invoice",
+        "split": "E",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "billing/preview.py",
+        "line": 5,
+        "detail": "Not found. Label: flag, stripe._invoice:Invoice.upcoming: stripe.Invoice.upcoming"
+      },
+      {
+        "case_id": "stripe-node-v22-options-last",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/accounts.ts",
+        "line": 6,
+        "detail": "Not found. Label: edit, stripe:Stripe.CustomersResource.retrieve: retrieve(id, { stripeAccount: account })"
+      },
+      {
+        "case_id": "stripe-node-v22-options-last",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/accounts.ts",
+        "line": 10,
+        "detail": "Not found. Label: edit, stripe:Stripe.CustomersResource.retrieve: retrieve(id, { timeout: 20000, maxNetworkRetries: 2 })"
+      },
+      {
+        "case_id": "stripe-node-v22-options-last",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/accounts.ts",
+        "line": 14,
+        "detail": "Not found. Label: edit, stripe:Stripe.InvoicesResource.retrieve: retrieve(id, { idempotencyKey: key })"
+      },
+      {
+        "case_id": "stripe-node-v22-options-last",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/accounts.ts",
+        "line": 18,
+        "detail": "Not found. Label: flag, stripe:Stripe.CustomersResource.retrieve: customers.retrieve(id, options)"
+      },
+      {
+        "case_id": "stripe-node-v22-options-last",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/accounts.ts",
+        "line": 22,
+        "detail": "Not found. Label: flag, stripe:Stripe.InvoicesResource.retrieve: retrieve(id, { ...options })"
+      },
+      {
+        "case_id": "stripe-node-v23-error-type",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 3,
+        "detail": "Edited, but: Our own enum. enum ErrorType"
+      },
+      {
+        "case_id": "stripe-node-v23-error-type",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 9,
+        "detail": "Edited, but: Our own namespace. namespace ErrorType"
+      },
+      {
+        "case_id": "stripe-node-v23-error-type",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 16,
+        "detail": "Edited, but: Our own namespace. Shop.ErrorType.StripeCardError"
+      },
+      {
+        "case_id": "stripe-node-v23-error-type",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 17,
+        "detail": "Edited, but: Our own enum. ErrorType.Card : ErrorType.Network"
+      },
+      {
+        "case_id": "stripe-node-v23-error-type",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 20,
+        "detail": "Edited, but: Text in a string. \"Stripe.ErrorType.StripeCardError\""
+      },
+      {
+        "case_id": "stripe-node-v23-error-type",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.ts",
+        "line": 16,
+        "detail": "Edited a place without a label: errors"
+      },
+      {
+        "case_id": "stripe-py-v16-positional-path",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "shop/customers.py",
+        "line": 9,
+        "detail": "Not found. Label: edit, stripe._customer_service:CustomerService.retrieve: retrieve(customer=customer_id)"
+      },
+      {
+        "case_id": "stripe-py-v16-positional-path",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "shop/customers.py",
+        "line": 13,
+        "detail": "Not found. Label: edit, stripe._customer_service:CustomerService.retrieve: retrieve(customer=customer_id, params={\"expand\": [\"sources\"]})"
+      },
+      {
+        "case_id": "stripe-py-v16-positional-path",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "shop/customers.py",
+        "line": 17,
+        "detail": "Not found. Label: edit, stripe._customer_service:CustomerService.update: update(customer=customer_id, params={\"name\": name})"
+      },
+      {
+        "case_id": "stripe-py-v16-positional-path",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "shop/customers.py",
+        "line": 25,
+        "detail": "Not found. Label: edit, stripe._payment_intent_service:PaymentIntentService.retrieve: retrieve(intent=intent_id)"
+      },
+      {
+        "case_id": "stripe-py-v16-positional-path",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "shop/customers.py",
+        "line": 29,
+        "detail": "Not found. Label: flag, stripe._customer_service:CustomerService.retrieve: retrieve(**kwargs)"
+      },
+      {
+        "case_id": "stripe-py-v16-reversal-rename",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/dynamic.py",
+        "line": 5,
+        "detail": "Edited, but: A name in a string. getattr(stripe, \"Reversal\")"
+      },
+      {
+        "case_id": "stripe-py-v16-reversal-rename",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/other.py",
+        "line": 2,
+        "detail": "Edited, but: Our own class. from shop.models import Reversal"
+      },
+      {
+        "case_id": "stripe-py-v16-reversal-rename",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/other.py",
+        "line": 6,
+        "detail": "Edited, but: Our own class.     Reversal = Reversal"
+      },
+      {
+        "case_id": "stripe-py-v16-reversal-rename",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/other.py",
+        "line": 10,
+        "detail": "Edited, but: Our own class. return Reversal(), ledger.Reversal"
+      },
+      {
+        "case_id": "stripe-py-v16-reversal-rename",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/other.py",
+        "line": 17,
+        "detail": "Edited, but: Text in a string. \"stripe.Reversal is a class\""
+      },
+      {
+        "case_id": "stripe-py-v16-reversal-rename",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "shop/models.py",
+        "line": 1,
+        "detail": "Edited, but: Our own class. class Reversal"
+      },
+      {
+        "case_id": "stripe-py-v16-reversal-rename",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "shop/dynamic.py",
+        "line": 5,
+        "detail": "Not found. Label: flag, stripe._reversal:Reversal: getattr(stripe, \"Reversal\")"
+      },
+      {
+        "case_id": "triage-bot-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "wrong_edit",
+        "path": "bot/github.py",
+        "line": 15,
+        "detail": "Expected \"assignees\": [login]},  #, got s"
+      },
+      {
+        "case_id": "triage-bot-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "wrong_edit",
+        "path": "bot/github.py",
+        "line": 22,
+        "detail": "Expected \"assignees\": [login], \"state\", got s"
+      },
+      {
+        "case_id": "triage-bot-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "bot/rules.py",
+        "line": 7,
+        "detail": "Edited, but: A local dict. \"assignee\": SHELVES"
+      },
+      {
+        "case_id": "triage-bot-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/test_bot.py",
+        "line": 24,
+        "detail": "Edited, but: A stand-in for the API. body[\"assignee\"]"
+      },
+      {
+        "case_id": "triage-bot-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/test_bot.py",
+        "line": 11,
+        "detail": "Edited a place without a label: s"
+      },
+      {
+        "case_id": "triage-bot-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/test_bot.py",
+        "line": 23,
+        "detail": "Edited a place without a label: s"
+      },
+      {
+        "case_id": "triage-bot-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/test_bot.py",
+        "line": 54,
+        "detail": "Edited a place without a label: s"
+      },
+      {
+        "case_id": "triage-bot-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/test_bot.py",
+        "line": 7,
+        "detail": "Edited a place without a label: 6-03-10"
+      },
+      {
+        "case_id": "triage-bot-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "bot/github.py",
+        "line": 22,
+        "detail": "Not found. Label: edit, PATCH /repos/{owner}/{repo}/issues/{issue_number} /assignee: \"assignee\": login, \"state\""
+      },
+      {
+        "case_id": "twilio-node-v4-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/menu.js",
+        "line": 21,
+        "detail": "Edited, but: A computed name. say[\"ssmlLang\"]"
+      },
+      {
+        "case_id": "twilio-node-v4-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.js",
+        "line": 4,
+        "detail": "Edited, but: Our own class.   ssmlEmphasis(text) {"
+      },
+      {
+        "case_id": "twilio-node-v4-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.js",
+        "line": 9,
+        "detail": "Edited, but: Our own class. this.ssmlEmphasis"
+      },
+      {
+        "case_id": "twilio-node-v4-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.js",
+        "line": 13,
+        "detail": "Edited, but: Our own function. function ssmlBreak"
+      },
+      {
+        "case_id": "twilio-node-v4-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.js",
+        "line": 18,
+        "detail": "Edited, but: Our own object. speaker.ssmlSayAs"
+      },
+      {
+        "case_id": "twilio-node-v4-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.js",
+        "line": 19,
+        "detail": "Edited, but: Our own function. return ssmlBreak(1)"
+      },
+      {
+        "case_id": "twilio-node-v4-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/other.js",
+        "line": 22,
+        "detail": "Edited, but: A string. \"ssmlProsody\""
+      },
+      {
+        "case_id": "twilio-node-v4-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "src/speaker.js",
+        "line": 2,
+        "detail": "Edited, but: Our own object. ssmlSayAs(text)"
+      },
+      {
+        "case_id": "twilio-node-v4-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "src/menu.js",
+        "line": 21,
+        "detail": "Not found. Label: flag, twilio/lib/twiml/VoiceResponse:VoiceResponse.Say.ssmlLang: say[\"ssmlLang\"]"
+      },
+      {
+        "case_id": "twilio-py-v8-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "ivr/menu.py",
+        "line": 26,
+        "detail": "Edited, but: A name in a string. getattr(say, \"ssml_lang\")"
+      },
+      {
+        "case_id": "twilio-py-v8-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "ivr/other.py",
+        "line": 5,
+        "detail": "Edited, but: Our own class. def ssml_emphasis"
+      },
+      {
+        "case_id": "twilio-py-v8-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "ivr/other.py",
+        "line": 9,
+        "detail": "Edited, but: Our own class. self.ssml_emphasis(text)"
+      },
+      {
+        "case_id": "twilio-py-v8-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "ivr/other.py",
+        "line": 12,
+        "detail": "Edited, but: Our own function. def ssml_break"
+      },
+      {
+        "case_id": "twilio-py-v8-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "ivr/other.py",
+        "line": 18,
+        "detail": "Edited, but: Our own class. speaker.ssml_say_as"
+      },
+      {
+        "case_id": "twilio-py-v8-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "ivr/other.py",
+        "line": 19,
+        "detail": "Edited, but: Our own function. return ssml_break(1)"
+      },
+      {
+        "case_id": "twilio-py-v8-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "ivr/other.py",
+        "line": 22,
+        "detail": "Edited, but: A string. \"ssml_prosody\""
+      },
+      {
+        "case_id": "twilio-py-v8-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "ivr/voice.py",
+        "line": 2,
+        "detail": "Edited a place without a label: (deleted)"
+      },
+      {
+        "case_id": "twilio-py-v8-ssml",
+        "split": "A",
+        "system": "search_replace",
+        "kind": "missed_site",
+        "path": "ivr/menu.py",
+        "line": 26,
+        "detail": "Not found. Label: flag, twilio.twiml.voice_response:Say.ssml_lang: getattr(say, \"ssml_lang\")"
+      },
+      {
+        "case_id": "voice-menu-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "menu/plain.py",
+        "line": 4,
+        "detail": "Edited, but: Our own class. def ssml_emphasis"
+      },
+      {
+        "case_id": "voice-menu-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "menu/plain.py",
+        "line": 9,
+        "detail": "Edited, but: Our own class. PlainText().ssml_emphasis"
+      },
+      {
+        "case_id": "voice-menu-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fakes/twilio/twiml/voice_response.py",
+        "line": 17,
+        "detail": "Edited a place without a label: break_"
+      },
+      {
+        "case_id": "voice-menu-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fakes/twilio/twiml/voice_response.py",
+        "line": 17,
+        "detail": "Edited a place without a label: (deleted)"
+      },
+      {
+        "case_id": "voice-menu-py",
+        "split": "B",
+        "system": "search_replace",
+        "kind": "false_edit",
+        "path": "tests/fakes/twilio/twiml/voice_response.py",
+        "line": 17,
+        "detail": "Edited a place without a label: (deleted)"
+      }
+    ],
+    "notes": [
+      "We wrote the cases of splits A, B, D and E ourselves, together with the change packs. They catch regressions. They do not measure accuracy on real customer code.",
+      "One author wrote all labels from the change records before the first run. The second reading of 20% has not been done, so there is no agreement figure yet.",
+      "The SDK archives of the cases are small stand-ins that hold only the changed calls.",
+      "rules_only is the product without a model, with every usable change approved and confirmed.",
+      "Zero wrong edits in n places does not mean a rate of zero: read the upper bound.",
+      "A site counts as found when the scan is sure or fairly sure. A text-only hint does not count.",
+      "search_replace edits every source file, tests included, and reports nothing it leaves alone.",
+      "Solved means that every edit is right and none is extra. Whether tests passed is a separate figure.",
+      "The model systems and split C were not run.",
+      "In the first run, rules_only found 48 of 49 affected places in split A and made 33 of 34 needed edits. We read those two misses (openai-node-v5-del and github-api-2026-rate) and fixed the product, so these two cases are no longer independent evidence.",
+      "4 of the 96 places rules_only found are bodies built above their request: the site is the request, and the label is the nearest one in the same function that no other site has.",
+      "github-api-2026-rate: reported without need: app/limits.py:29 Reported as affected by GET /rate_limit /rate, but no label says so",
+      "search_replace: the tests of 9 repositories were not run, and they are left out of strict_success and test_pass_rate. Reason: the edits did not pass the product's checks, and code that did not is never run. Repositories: billing-py, file-janitor-ts, ivr-js, ledger-py, refund-desk-ts, snack-shop-py, snack-shop-ts, triage-bot-py, voice-menu-py"
+    ]
+  }
+}

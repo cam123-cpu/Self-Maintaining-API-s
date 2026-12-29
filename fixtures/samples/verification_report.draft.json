@@ -1,0 +1,193 @@
+{
+  "snapshot_id": "snap_f74217411fdae8f5",
+  "patch_id": "7e98669767ffb9792506a3317dd4a81dda0e3b169f8c1ea695f0f8a72da96db2",
+  "languages": [
+    "typescript"
+  ],
+  "has_model_edits": true,
+  "checks": [
+    {
+      "name": "edits_apply",
+      "status": "passed",
+      "detail": "All file hashes match and no edits overlap",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "allowed_paths",
+      "status": "passed",
+      "detail": "1 file changed, and it was scanned",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "edit_windows",
+      "status": "passed",
+      "detail": "Every edit is inside its site's function or statement",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "forbidden_content",
+      "status": "passed",
+      "detail": "No new process, network, eval or encoded content",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "secrets",
+      "status": "passed",
+      "detail": "No credential pattern in the patch",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "parses",
+      "status": "passed",
+      "detail": "1 of 1 edited files parse",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "idempotent",
+      "status": "passed",
+      "detail": "A rescan offers no further automatic edit",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "old_usage_gone",
+      "status": "passed",
+      "detail": "No old usage at the edited sites",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "new_contract",
+      "status": "passed",
+      "detail": "Every edited site matches the new API description",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "types_delta",
+      "status": "passed",
+      "detail": "No new compiler errors in 1 edited file",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "tests_baseline",
+      "status": "passed",
+      "detail": "2 of 2 tests passed before the change",
+      "command": "node --test (with V8 coverage)",
+      "duration_ms": 1840
+    },
+    {
+      "name": "tests_after",
+      "status": "passed",
+      "detail": "2 of 2 tests passed after the change",
+      "command": "node --test (with V8 coverage)",
+      "duration_ms": 1840
+    },
+    {
+      "name": "changed_lines_executed",
+      "status": "passed",
+      "detail": "Every edited site was executed by a test",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "sites_resolved",
+      "status": "failed",
+      "detail": "2 of 4 affected sites were left unfixed",
+      "command": null,
+      "duration_ms": null
+    }
+  ],
+  "sites": [
+    {
+      "site_id": "site_d010c29e8a484b53",
+      "contract": "passed",
+      "executed": true
+    },
+    {
+      "site_id": "site_3b31484d534abd2a",
+      "contract": "passed",
+      "executed": true
+    }
+  ],
+  "tests": {
+    "before": {
+      "command": "node --test (with V8 coverage)",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 1840,
+      "cases": [
+        {
+          "name": "creates a payment",
+          "status": "passed"
+        },
+        {
+          "name": "creates a payment link",
+          "status": "passed"
+        }
+      ],
+      "executed": [
+        {
+          "path": "src/checkout.ts",
+          "lines": [
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            10,
+            14,
+            15,
+            16,
+            17,
+            19
+          ]
+        }
+      ]
+    },
+    "after": {
+      "command": "node --test (with V8 coverage)",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 1840,
+      "cases": [
+        {
+          "name": "creates a payment",
+          "status": "passed"
+        },
+        {
+          "name": "creates a payment link",
+          "status": "passed"
+        }
+      ],
+      "executed": [
+        {
+          "path": "src/checkout.ts",
+          "lines": [
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            10,
+            14,
+            15,
+            16,
+            17,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  "label": "partly_verified"
+}

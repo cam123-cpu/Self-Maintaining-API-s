@@ -1,0 +1,51 @@
+{
+  "id": "refund-desk-ts",
+  "split": "B",
+  "repo": "fixtures/repos/refund-desk-ts",
+  "release": {
+    "provider": "acmepay",
+    "from_version": "4.2.0",
+    "to_version": "5.0.0",
+    "old": "sdk/acmepay-4.2.0.tgz",
+    "new": "sdk/acmepay-5.0.0.tgz"
+  },
+  "source": "https://docs.acmepay.example/changelog/2026-10-01",
+  "tests": "node",
+  "labels": [
+    {
+      "path": "src/desk.ts",
+      "label": "edit",
+      "change": "acmepay:Refunds.del",
+      "find": "this.client.refunds.del",
+      "replace": "this.client.refunds.cancel"
+    },
+    {
+      "path": "src/desk.ts",
+      "label": "edit",
+      "change": "acmepay:Refunds.retrieve",
+      "find": "retrieve(paymentId, refundId)",
+      "replace": "retrieve(refundId, { payment_id: paymentId })"
+    },
+    {
+      "path": "src/desk.ts",
+      "label": "edit",
+      "change": "acmepay:Refunds.del",
+      "find": "await client.refunds.del",
+      "replace": "await client.refunds.cancel"
+    },
+    {
+      "path": "src/cache.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "  del(key: string)",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/cache.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "cache.del",
+      "why": "Our own class"
+    }
+  ]
+}

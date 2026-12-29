@@ -1,0 +1,44 @@
+{
+  "provider": "stripe",
+  "package": "stripe-api",
+  "surface": "openapi",
+  "from_version": "2025-02-24.acacia",
+  "to_version": "2025-03-31.basil",
+  "source_url": "https://docs.stripe.com/changelog/basil/2025-03-31/deprecate-subscription-current-period-start-and-end",
+  "changes": [
+    {
+      "kind": "response.field_removed",
+      "location": {
+        "method": "GET",
+        "path": "/subscriptions/{id}",
+        "pointer": "/current_period_end",
+        "direction": "response"
+      },
+      "contract_effect": "conditional",
+      "replacement": {
+        "target": "items.data[].current_period_end, one value for each subscription item",
+        "basis": "reviewed_pack",
+        "source_url": "https://docs.stripe.com/changelog/basil/2025-03-31/deprecate-subscription-current-period-start-and-end"
+      },
+      "works_on": "new_only",
+      "note": "No transform: with several items the application must choose one"
+    },
+    {
+      "kind": "response.field_removed",
+      "location": {
+        "method": "GET",
+        "path": "/subscriptions/{id}",
+        "pointer": "/current_period_start",
+        "direction": "response"
+      },
+      "contract_effect": "conditional",
+      "replacement": {
+        "target": "items.data[].current_period_start, one value for each subscription item",
+        "basis": "reviewed_pack",
+        "source_url": "https://docs.stripe.com/changelog/basil/2025-03-31/deprecate-subscription-current-period-start-and-end"
+      },
+      "works_on": "new_only",
+      "note": "No transform: with several items the application must choose one"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Jobs get a read-only token, and no job uses a secret.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  SMA_OFFLINE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  backend:
+    name: Backend (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+      - name: Install Python packages by hash, wheels only
+        run: |
+          python -m pip install --require-hashes --only-binary :all: -r backend/requirements-dev.txt
+      - name: Install the TypeScript worker
+        run: npm ci
+        working-directory: tsworker
+      - name: Lint
+        run: |
+          python -m ruff check --config backend/pyproject.toml backend evals scripts .github/scripts --exclude evals/cases
+          python -m ruff format --check --config backend/pyproject.toml backend evals scripts .github/scripts --exclude evals/cases
+      - name: Types
+        run: python -m mypy
+        working-directory: backend
+      - name: Tests
+        run: python -m pytest -q
+        working-directory: backend
+      - name: Benchmark gates
+        run: python -m sma eval
+        working-directory: backend
+        env:
+          SMA_TEST_EXECUTION: fixtures
+      - name: Worker tests
+        run: npm test
+        working-directory: tsworker
+      - name: Compare our OpenAPI diff with oasdiff
+        if: runner.os == 'Linux'
+        run: python ../.github/scripts/oasdiff_crosscheck.py
+        working-directory: backend
+
+  frontend:
+    name: Frontend (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Browser tests
+        if: runner.os == 'Linux'
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          npm run e2e
+
+  supply-chain:
+    name: Workflows and dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Audit the workflows
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: "1.33.1"
+          advanced-security: false
+          online-audits: false
+      - name: Known vulnerabilities in locked dependencies
+        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+        with:
+          scan-args: |-
+            --lockfile=requirements.txt:backend/requirements-dev.txt
+            --lockfile=frontend/package-lock.json
+            --lockfile=tsworker/package-lock.json

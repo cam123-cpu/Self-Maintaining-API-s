@@ -1,0 +1,28 @@
+{
+  "provider": "openai",
+  "package": "openai",
+  "surface": "python_sdk",
+  "from_version": "1.109.1",
+  "to_version": "2.0.0",
+  "effective_at": "2025-09-30T00:00:00Z",
+  "source_url": "https://github.com/openai/openai-python/blob/main/CHANGELOG.md",
+  "changes": [
+    {
+      "kind": "sdk.type_changed",
+      "location": {
+        "symbol": {
+          "module": "openai.types.responses.response_function_tool_call_output_item",
+          "name": "ResponseFunctionToolCallOutputItem.output",
+          "kind": "attribute",
+          "access": [
+            "openai:OpenAI().conversations.last_tool_output().output",
+            "openai.types.responses:ResponseFunctionToolCallOutputItem().output"
+          ]
+        }
+      },
+      "contract_effect": "conditional",
+      "works_on": "both",
+      "note": "The value may now be a list; what to do with one is a product decision"
+    }
+  ]
+}

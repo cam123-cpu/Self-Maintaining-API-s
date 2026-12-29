@@ -1,0 +1,44 @@
+{
+  "id": "express-5-req-param",
+  "split": "E",
+  "repo": "evals/cases/express-5-req-param",
+  "release": {
+    "provider": "express",
+    "from_version": "4.22.3",
+    "to_version": "5.0.0",
+    "old": "sdk/express-4.22.3.tgz",
+    "new": "sdk/express-5.0.0.tgz"
+  },
+  "source": "https://expressjs.com/en/guide/migrating-5.html",
+  "tests": null,
+  "labels": [
+    {
+      "path": "src/routes.ts",
+      "label": "flag",
+      "change": "express:express.Request.param",
+      "find": "id = req.param",
+      "why": "The value may come from the path, the body or the query"
+    },
+    {
+      "path": "src/routes.ts",
+      "label": "flag",
+      "change": "express:express.Request.param",
+      "find": "order: req.param",
+      "why": "The value may come from the path, the body or the query"
+    },
+    {
+      "path": "src/routes.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "req.params.id",
+      "why": "The new form"
+    },
+    {
+      "path": "src/routes.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "template.param(\"id\")",
+      "why": "Our own object"
+    }
+  ]
+}

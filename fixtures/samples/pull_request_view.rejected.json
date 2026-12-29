@@ -1,0 +1,12 @@
+{
+  "run_id": "run_e5rejected",
+  "kind": "none",
+  "dry_run": true,
+  "reason": "A required check failed: new_contract",
+  "title": null,
+  "branch": null,
+  "base_branch": "main",
+  "body": null,
+  "patch": "--- a/src/links.ts\n+++ b/src/links.ts\n@@ -3,7 +3,7 @@\n export async function createLink(amount: number, seconds: number) {\n   const response = await fetch(`${API}/payment-links`, {\n     method: \"POST\",\n-    body: JSON.stringify({ amount, expires_in: seconds }),\n+    body: JSON.stringify({ amount, expiresAt: seconds }),\n   });\n   return (await response.json()).url;\n }\n",
+  "delivery": null
+}

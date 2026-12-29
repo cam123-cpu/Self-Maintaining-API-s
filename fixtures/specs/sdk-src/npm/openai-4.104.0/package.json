@@ -1,0 +1,7 @@
+{
+  "name": "openai",
+  "version": "4.104.0",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "license": "MIT"
+}

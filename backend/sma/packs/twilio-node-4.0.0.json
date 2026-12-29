@@ -1,0 +1,318 @@
+{
+  "provider": "twilio",
+  "package": "twilio",
+  "surface": "ts_sdk",
+  "from_version": "3.84.1",
+  "to_version": "4.0.0",
+  "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md",
+  "changes": [
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlBreak",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlBreak",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlBreak"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "break",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlBreak()` and `Say.break_()` replaced by `Say.break()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "break"
+      },
+      "works_on": "new_only",
+      "before": "say.ssmlBreak(...)",
+      "after": "say.break(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.break_",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().break_",
+            "twilio/lib/twiml/VoiceResponse:default().say().break_"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "break",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlBreak()` and `Say.break_()` replaced by `Say.break()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "break"
+      },
+      "works_on": "new_only",
+      "before": "say.break_(...)",
+      "after": "say.break(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlEmphasis",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlEmphasis",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlEmphasis"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "emphasis",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlEmphasis()` replaced by `Say.emphasis()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "emphasis"
+      },
+      "works_on": "both",
+      "before": "say.ssmlEmphasis(...)",
+      "after": "say.emphasis(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlLang",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlLang",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlLang"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "lang",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlLang()` replaced by `Say.lang()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "lang"
+      },
+      "works_on": "both",
+      "before": "say.ssmlLang(...)",
+      "after": "say.lang(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlP",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlP",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlP"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "p",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlP()` replaced by `Say.p()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "p"
+      },
+      "works_on": "both",
+      "before": "say.ssmlP(...)",
+      "after": "say.p(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlPhoneme",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlPhoneme",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlPhoneme"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "phoneme",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlPhoneme()` replaced by `Say.phoneme()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "phoneme"
+      },
+      "works_on": "both",
+      "before": "say.ssmlPhoneme(...)",
+      "after": "say.phoneme(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlProsody",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlProsody",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlProsody"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "prosody",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlProsody()` replaced by `Say.prosody()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "prosody"
+      },
+      "works_on": "both",
+      "before": "say.ssmlProsody(...)",
+      "after": "say.prosody(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlS",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlS",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlS"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "s",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlS()` replaced by `Say.s()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "s"
+      },
+      "works_on": "both",
+      "before": "say.ssmlS(...)",
+      "after": "say.s(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlSayAs",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlSayAs",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlSayAs"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "sayAs",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlSayAs()` replaced by `Say.sayAs()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "sayAs"
+      },
+      "works_on": "both",
+      "before": "say.ssmlSayAs(...)",
+      "after": "say.sayAs(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlSub",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlSub",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlSub"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "sub",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlSub()` replaced by `Say.sub()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "sub"
+      },
+      "works_on": "both",
+      "before": "say.ssmlSub(...)",
+      "after": "say.sub(...)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "twilio/lib/twiml/VoiceResponse",
+          "name": "VoiceResponse.Say.ssmlW",
+          "kind": "method",
+          "access": [
+            "twilio:default.twiml.VoiceResponse().say().ssmlW",
+            "twilio/lib/twiml/VoiceResponse:default().say().ssmlW"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "w",
+        "basis": "provider_quote",
+        "quote": "`Say.ssmlW()` replaced by `Say.w()`",
+        "source_url": "https://github.com/twilio/twilio-node/blob/main/UPGRADE.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "w"
+      },
+      "works_on": "both",
+      "before": "say.ssmlW(...)",
+      "after": "say.w(...)"
+    }
+  ]
+}

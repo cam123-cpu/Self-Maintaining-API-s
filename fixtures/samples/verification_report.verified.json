@@ -1,0 +1,194 @@
+{
+  "snapshot_id": "snap_0de2e7bae013e7d8",
+  "patch_id": "9a849804033f44080777b5e9f11e614104db3154cc0e96449e56ded8effa1f89",
+  "languages": [
+    "python"
+  ],
+  "has_model_edits": false,
+  "checks": [
+    {
+      "name": "edits_apply",
+      "status": "passed",
+      "detail": "All file hashes match and no edits overlap",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "allowed_paths",
+      "status": "passed",
+      "detail": "1 file changed, and it was scanned",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "edit_windows",
+      "status": "passed",
+      "detail": "Every edit is inside its site's function or statement",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "forbidden_content",
+      "status": "passed",
+      "detail": "No new process, network, eval or encoded content",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "secrets",
+      "status": "passed",
+      "detail": "No credential pattern in the patch",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "parses",
+      "status": "passed",
+      "detail": "1 of 1 edited files parse",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "idempotent",
+      "status": "passed",
+      "detail": "A rescan offers no further automatic edit",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "old_usage_gone",
+      "status": "passed",
+      "detail": "No old usage at the edited sites",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "new_contract",
+      "status": "passed",
+      "detail": "Every edited site matches the new API description",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "types_delta",
+      "status": "not_run",
+      "detail": "Python type checking is not part of version 1",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "tests_baseline",
+      "status": "passed",
+      "detail": "2 of 2 tests passed before the change",
+      "command": "python -m coverage run -m pytest",
+      "duration_ms": 1840
+    },
+    {
+      "name": "tests_after",
+      "status": "passed",
+      "detail": "2 of 2 tests passed after the change",
+      "command": "python -m coverage run -m pytest",
+      "duration_ms": 1840
+    },
+    {
+      "name": "changed_lines_executed",
+      "status": "passed",
+      "detail": "Every edited site was executed by a test",
+      "command": null,
+      "duration_ms": null
+    },
+    {
+      "name": "sites_resolved",
+      "status": "passed",
+      "detail": "No affected site was left unfixed",
+      "command": null,
+      "duration_ms": null
+    }
+  ],
+  "sites": [
+    {
+      "site_id": "site_8a5713c94a7702f7",
+      "contract": "passed",
+      "executed": true
+    },
+    {
+      "site_id": "site_cf0ba61a54fb33d0",
+      "contract": "passed",
+      "executed": true
+    },
+    {
+      "site_id": "site_5a099d4c24ff9fdd",
+      "contract": "passed",
+      "executed": true
+    }
+  ],
+  "tests": {
+    "before": {
+      "command": "python -m coverage run -m pytest",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 1840,
+      "cases": [
+        {
+          "name": "tests/test_payments.py::test_charge",
+          "status": "passed"
+        },
+        {
+          "name": "tests/test_payments.py::test_fee",
+          "status": "passed"
+        }
+      ],
+      "executed": [
+        {
+          "path": "app/payments.py",
+          "lines": [
+            1,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            13,
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    "after": {
+      "command": "python -m coverage run -m pytest",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 1840,
+      "cases": [
+        {
+          "name": "tests/test_payments.py::test_charge",
+          "status": "passed"
+        },
+        {
+          "name": "tests/test_payments.py::test_fee",
+          "status": "passed"
+        }
+      ],
+      "executed": [
+        {
+          "path": "app/payments.py",
+          "lines": [
+            1,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            13,
+            14,
+            15
+          ]
+        }
+      ]
+    }
+  },
+  "label": "verified"
+}

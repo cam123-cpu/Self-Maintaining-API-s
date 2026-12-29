@@ -1,0 +1,30 @@
+{
+  "snapshot_id": "snap_0de2e7bae013e7d8",
+  "release_id": "rel_e69584b03bb9f04c",
+  "delivery_mode": "pull_request",
+  "reason": "Every affected site can be fixed, so the version pin can move too",
+  "routes": [
+    {
+      "site_id": "site_8a5713c94a7702f7",
+      "route": "codemod",
+      "reason": "codemod_ready",
+      "detail": "The change is approved and its conditions hold"
+    },
+    {
+      "site_id": "site_cf0ba61a54fb33d0",
+      "route": "codemod",
+      "reason": "codemod_ready",
+      "detail": "The change is approved and its conditions hold"
+    },
+    {
+      "site_id": "site_5a099d4c24ff9fdd",
+      "route": "codemod",
+      "reason": "codemod_ready",
+      "detail": "The change is approved and its conditions hold"
+    }
+  ],
+  "pin_moves": [
+    "site_8a5713c94a7702f7"
+  ],
+  "required_upgrade": null
+}

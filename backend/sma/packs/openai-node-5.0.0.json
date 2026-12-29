@@ -1,0 +1,240 @@
+{
+  "provider": "openai",
+  "package": "openai",
+  "surface": "ts_sdk",
+  "from_version": "4.104.0",
+  "to_version": "5.0.0",
+  "effective_at": "2025-05-29T00:00:00Z",
+  "source_url": "https://github.com/openai/openai-node/blob/master/MIGRATION.md",
+  "changes": [
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "openai/resources/files",
+          "name": "Files.del",
+          "kind": "method",
+          "access": [
+            "openai:default().files.del",
+            "openai:OpenAI().files.del"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "files.delete(id)",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/openai/openai-node/blob/master/MIGRATION.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "delete"
+      },
+      "works_on": "new_only",
+      "before": "files.del(id)",
+      "after": "files.delete(id)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "openai/resources/models",
+          "name": "Models.del",
+          "kind": "method",
+          "access": [
+            "openai:default().models.del",
+            "openai:OpenAI().models.del"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "models.delete(id)",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/openai/openai-node/blob/master/MIGRATION.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "delete"
+      },
+      "works_on": "new_only",
+      "before": "models.del(id)",
+      "after": "models.delete(id)"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "openai/resources/vector-stores/vector-stores",
+          "name": "VectorStores.del",
+          "kind": "method",
+          "access": [
+            "openai:default().vectorStores.del",
+            "openai:OpenAI().vectorStores.del"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "vectorStores.delete(id)",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/openai/openai-node/blob/master/MIGRATION.md"
+      },
+      "transform": {
+        "type": "rename_symbol",
+        "new_name": "delete"
+      },
+      "works_on": "new_only",
+      "before": "vectorStores.del(id)",
+      "after": "vectorStores.delete(id)"
+    },
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "openai/resources/vector-stores/files",
+          "name": "Files.retrieve",
+          "kind": "method",
+          "access": [
+            "openai:default().vectorStores.files.retrieve",
+            "openai:OpenAI().vectorStores.files.retrieve"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "vectorStores.files.retrieve(fileId, { vector_store_id })",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/openai/openai-node/blob/master/MIGRATION.md"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "store",
+            "position": 0,
+            "value": "string"
+          },
+          {
+            "ref": "file",
+            "position": 1,
+            "value": "string"
+          },
+          {
+            "ref": "options",
+            "position": 2,
+            "required": false
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "file"
+          },
+          {
+            "type": "object",
+            "entries": [
+              {
+                "key": "vector_store_id",
+                "ref": "store"
+              }
+            ]
+          },
+          {
+            "type": "pass",
+            "ref": "options"
+          }
+        ]
+      },
+      "works_on": "new_only",
+      "before": "vectorStores.files.retrieve(vectorStoreId, fileId)",
+      "after": "vectorStores.files.retrieve(fileId, { vector_store_id })"
+    },
+    {
+      "kind": "sdk.signature_changed",
+      "location": {
+        "symbol": {
+          "module": "openai/resources/vector-stores/files",
+          "name": "Files.content",
+          "kind": "method",
+          "access": [
+            "openai:default().vectorStores.files.content",
+            "openai:OpenAI().vectorStores.files.content"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "vectorStores.files.content(fileId, { vector_store_id })",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/openai/openai-node/blob/master/MIGRATION.md"
+      },
+      "transform": {
+        "type": "rewrite_args",
+        "old_args": [
+          {
+            "ref": "store",
+            "position": 0,
+            "value": "string"
+          },
+          {
+            "ref": "file",
+            "position": 1,
+            "value": "string"
+          },
+          {
+            "ref": "options",
+            "position": 2,
+            "required": false
+          }
+        ],
+        "new_args": [
+          {
+            "type": "pass",
+            "ref": "file"
+          },
+          {
+            "type": "object",
+            "entries": [
+              {
+                "key": "vector_store_id",
+                "ref": "store"
+              }
+            ]
+          },
+          {
+            "type": "pass",
+            "ref": "options"
+          }
+        ]
+      },
+      "works_on": "new_only",
+      "before": "vectorStores.files.content(vectorStoreId, fileId)",
+      "after": "vectorStores.files.content(fileId, { vector_store_id })"
+    },
+    {
+      "kind": "sdk.symbol_removed_or_renamed",
+      "location": {
+        "symbol": {
+          "module": "openai/resources/vector-stores/files",
+          "name": "Files.del",
+          "kind": "method",
+          "access": [
+            "openai:default().vectorStores.files.del",
+            "openai:OpenAI().vectorStores.files.del"
+          ]
+        }
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "vectorStores.files.delete(fileId, { vector_store_id })",
+        "basis": "reviewed_pack",
+        "source_url": "https://github.com/openai/openai-node/blob/master/MIGRATION.md"
+      },
+      "works_on": "new_only",
+      "before": "vectorStores.files.del(vectorStoreId, fileId)",
+      "after": "vectorStores.files.delete(fileId, { vector_store_id })",
+      "note": "No transform: the name and the argument order change together, and half of that is wrong code"
+    }
+  ]
+}

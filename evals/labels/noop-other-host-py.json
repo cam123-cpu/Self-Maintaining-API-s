@@ -1,0 +1,37 @@
+{
+  "id": "noop-other-host-py",
+  "split": "D",
+  "repo": "fixtures/repos/noop-other-host-py",
+  "release": {
+    "provider": "acmepay",
+    "from_version": "2026-01-15",
+    "to_version": "2026-10-01",
+    "old": "acmepay/openapi-2026-01-15.yaml",
+    "new": "acmepay/openapi-2026-10-01.yaml"
+  },
+  "source": "https://docs.acmepay.example/changelog/2026-10-01",
+  "tests": null,
+  "labels": [
+    {
+      "path": "pay/client.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"2026-01-15\"",
+      "why": "The version of another provider"
+    },
+    {
+      "path": "pay/client.py",
+      "label": "ignore",
+      "change": null,
+      "find": "\"source\": token",
+      "why": "Another host with the same path"
+    },
+    {
+      "path": "pay/client.py",
+      "label": "ignore",
+      "change": null,
+      "find": ".json()[\"fee\"]",
+      "why": "Another host with the same path"
+    }
+  ]
+}

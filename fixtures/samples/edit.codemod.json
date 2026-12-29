@@ -1,0 +1,9 @@
+{
+  "start_byte": 159,
+  "end_byte": 167,
+  "path": "app/payments.py",
+  "file_sha256": "cd67783a1aa13623e6cbb6cf5c23c84e7eaca9e0c6ee2cf57b80eddffad5e02b",
+  "replacement_b64": "InBheW1lbnRfbWV0aG9kIg==",
+  "site_id": "site_cf0ba61a54fb33d0",
+  "author": "codemod"
+}

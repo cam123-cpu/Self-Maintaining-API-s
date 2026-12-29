@@ -1,0 +1,51 @@
+{
+  "id": "voice-menu-py",
+  "split": "B",
+  "repo": "fixtures/repos/voice-menu-py",
+  "release": {
+    "provider": "twilio",
+    "from_version": "7.17.0",
+    "to_version": "8.0.0",
+    "old": "sdk/twilio-7.17.0-py3-none-any.whl",
+    "new": "sdk/twilio-8.0.0-py3-none-any.whl"
+  },
+  "source": "https://github.com/twilio/twilio-python/blob/main/UPGRADE.md",
+  "tests": "pytest",
+  "labels": [
+    {
+      "path": "menu/calls.py",
+      "label": "edit",
+      "change": "twilio.twiml.voice_response:Say.ssml_emphasis",
+      "find": "say.ssml_emphasis",
+      "replace": "say.emphasis"
+    },
+    {
+      "path": "menu/calls.py",
+      "label": "edit",
+      "change": "twilio.twiml.voice_response:Say.ssml_break",
+      "find": "say.ssml_break",
+      "replace": "say.break_"
+    },
+    {
+      "path": "menu/calls.py",
+      "label": "edit",
+      "change": "twilio.twiml.voice_response:Say.ssml_say_as",
+      "find": "line.ssml_say_as",
+      "replace": "line.say_as"
+    },
+    {
+      "path": "menu/plain.py",
+      "label": "ignore",
+      "change": null,
+      "find": "def ssml_emphasis",
+      "why": "Our own class"
+    },
+    {
+      "path": "menu/plain.py",
+      "label": "ignore",
+      "change": null,
+      "find": "PlainText().ssml_emphasis",
+      "why": "Our own class"
+    }
+  ]
+}

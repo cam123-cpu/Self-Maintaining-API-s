@@ -1,0 +1,109 @@
+{
+  "provider": "github",
+  "package": "github-rest-api",
+  "surface": "openapi",
+  "from_version": "2022-11-28",
+  "to_version": "2026-03-10",
+  "effective_at": "2026-03-10T00:00:00Z",
+  "source_url": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes",
+  "changes": [
+    {
+      "kind": "response.field_renamed_or_moved",
+      "location": {
+        "method": "GET",
+        "path": "/rate_limit",
+        "pointer": "/rate",
+        "direction": "response"
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "resources.core",
+        "basis": "provider_quote",
+        "quote": "read rate limit information from `resources.core` instead of `rate`.",
+        "source_url": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes"
+      },
+      "transform": {
+        "type": "move_response_field",
+        "from_path": [
+          "rate"
+        ],
+        "to_path": [
+          "resources",
+          "core"
+        ]
+      },
+      "works_on": "both",
+      "after": "resources: { core }"
+    },
+    {
+      "kind": "request.field_renamed",
+      "location": {
+        "method": "POST",
+        "path": "/repos/{owner}/{repo}/issues",
+        "pointer": "/assignee",
+        "direction": "request"
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "assignees, a list of logins",
+        "basis": "provider_quote",
+        "quote": "Use the `assignees` array parameter instead of the singular `assignee`",
+        "source_url": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes"
+      },
+      "transform": {
+        "type": "rename_request_field",
+        "old_name": "assignee",
+        "new_name": "assignees",
+        "wrap": "list"
+      },
+      "works_on": "both",
+      "after": "assignees: array of string"
+    },
+    {
+      "kind": "request.field_renamed",
+      "location": {
+        "method": "PATCH",
+        "path": "/repos/{owner}/{repo}/issues/{issue_number}",
+        "pointer": "/assignee",
+        "direction": "request"
+      },
+      "contract_effect": "breaking",
+      "replacement": {
+        "target": "assignees, a list of logins",
+        "basis": "provider_quote",
+        "quote": "Use the `assignees` array parameter instead of the singular `assignee`",
+        "source_url": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes"
+      },
+      "transform": {
+        "type": "rename_request_field",
+        "old_name": "assignee",
+        "new_name": "assignees",
+        "wrap": "list"
+      },
+      "works_on": "both",
+      "after": "assignees: array of string"
+    },
+    {
+      "kind": "server.changed",
+      "location": {},
+      "contract_effect": "conditional",
+      "replacement": {
+        "target": "2026-03-10",
+        "basis": "reviewed_pack",
+        "source_url": "https://docs.github.com/en/rest/about-the-rest-api/breaking-changes"
+      },
+      "transform": {
+        "type": "set_version_pin",
+        "pin": "http_header",
+        "name": "X-GitHub-Api-Version",
+        "from_values": [
+          "2022-11-28"
+        ],
+        "to_value": "2026-03-10"
+      },
+      "works_on": "new_only",
+      "before": "X-GitHub-Api-Version: 2022-11-28",
+      "after": "X-GitHub-Api-Version: 2026-03-10"
+    }
+  ]
+}

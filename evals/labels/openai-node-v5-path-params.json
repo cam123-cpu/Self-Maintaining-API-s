@@ -1,0 +1,93 @@
+{
+  "id": "openai-node-v5-path-params",
+  "split": "A",
+  "repo": "evals/cases/openai-node-v5-path-params",
+  "release": {
+    "provider": "openai",
+    "from_version": "4.104.0",
+    "to_version": "5.0.0",
+    "old": "sdk/openai-4.104.0.tgz",
+    "new": "sdk/openai-5.0.0.tgz"
+  },
+  "source": "https://github.com/openai/openai-node/blob/master/MIGRATION.md",
+  "tests": null,
+  "labels": [
+    {
+      "path": "src/files.ts",
+      "label": "edit",
+      "change": "openai/resources/vector-stores/files:Files.retrieve",
+      "find": "retrieve(storeId, fileId)",
+      "replace": "retrieve(fileId, { vector_store_id: storeId })"
+    },
+    {
+      "path": "src/files.ts",
+      "label": "edit",
+      "change": "openai/resources/vector-stores/files:Files.retrieve",
+      "find": "retrieve(\"vs_123\", \"file_456\")",
+      "replace": "retrieve(\"file_456\", { vector_store_id: \"vs_123\" })"
+    },
+    {
+      "path": "src/files.ts",
+      "label": "edit",
+      "change": "openai/resources/vector-stores/files:Files.content",
+      "find": "content(store.id, `file_${fileId}`)",
+      "replace": "content(`file_${fileId}`, { vector_store_id: store.id })"
+    },
+    {
+      "path": "src/files.ts",
+      "label": "edit",
+      "change": "openai/resources/vector-stores/files:Files.retrieve",
+      "find": "retrieve(storeId, fileId, { timeout: 5000 })",
+      "replace": "retrieve(fileId, { vector_store_id: storeId }, { timeout: 5000 })"
+    },
+    {
+      "path": "src/files.ts",
+      "label": "flag",
+      "change": "openai/resources/vector-stores/files:Files.retrieve",
+      "find": "retrieve(...ids)",
+      "why": "The arguments are not visible"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "drive.files.retrieve(\"vs_123\", \"file_456\")",
+      "why": "Our own class"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "vectorStores.files.list(storeId)",
+      "why": "The method did not change"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "client.files.retrieve(fileId)",
+      "why": "Another method"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "files.retrieve(storeId, fileId)\"",
+      "why": "Text in a string"
+    },
+    {
+      "path": "src/other.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "pair = retrieve(\"vs_123\", \"file_456\")",
+      "why": "Our own function"
+    },
+    {
+      "path": "src/migrated.ts",
+      "label": "ignore",
+      "change": null,
+      "find": "retrieve(fileId, { vector_store_id: storeId })",
+      "why": "Already migrated"
+    }
+  ]
+}

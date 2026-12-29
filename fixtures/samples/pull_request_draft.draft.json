@@ -1,0 +1,19 @@
+{
+  "change_key": "d819b7afe7339df8dea8eef2f9ad0975e7849b8f4e4841aab54385c3e1966603",
+  "repo_id": "repo_snack-shop-ts",
+  "branch": "sma/d819b7afe7339df8",
+  "base_branch": "main",
+  "base_sha": null,
+  "title": "Update AcmePay API usage for 2026-10-01",
+  "body": "AcmePay API 2026-01-15 to 2026-10-01. Source: https://docs.acmepay.example/changelog/2026-10-01\n\n| Place | Change | Written by |\n|---|---|---|\n| `src/checkout.ts:5` | source is now payment_method when creating a payment | codemod |\n| `src/checkout.ts:14` | expires_in was removed from payment links | AI-written |\n\n## Checked\n\n- edits_apply: All file hashes match and no edits overlap\n- allowed_paths: 1 file changed, and it was scanned\n- edit_windows: Every edit is inside its site's function or statement\n- forbidden_content: No new process, network, eval or encoded content\n- secrets: No credential pattern in the patch\n- parses: 1 of 1 edited files parse\n- idempotent: A rescan offers no further automatic edit\n- old_usage_gone: No old usage at the edited sites\n- new_contract: Every edited site matches the new API description\n- types_delta: No new compiler errors in 1 edited file\n- tests_baseline: 2 of 2 tests passed before the change\n- tests_after: 2 of 2 tests passed after the change\n- changed_lines_executed: Every edited site was executed by a test\n\n## Not checked\n\n- sites_resolved (failed): 2 of 4 affected sites were left unfixed\n- Mocked tests may never reach the real API\n\n## Left unchanged\n\n- The version cannot move while risk_score is still used\n- The provider removed risk_score and names no replacement\n\n## Undo\n\nRevert this pull request.\n\n<!-- sma:change_key=d819b7afe7339df8dea8eef2f9ad0975e7849b8f4e4841aab54385c3e1966603 -->\n",
+  "is_draft": true,
+  "patch": "--- a/src/checkout.ts\n+++ b/src/checkout.ts\n@@ -5,7 +5,7 @@\n   const response = await fetch(`${API}/payments`, {\n     method: \"POST\",\n     headers: HEADERS,\n-    body: JSON.stringify({ amount, source: token }),\n+    body: JSON.stringify({ amount, payment_method: token }),\n   });\n   return (await response.json()).id;\n }\n@@ -14,7 +14,7 @@\n   const response = await fetch(`${API}/payment-links`, {\n     method: \"POST\",\n     headers: HEADERS,\n-    body: JSON.stringify({ amount, expires_in: seconds }),\n+    body: JSON.stringify({ amount, expires_at: new Date(Date.now() + seconds * 1000).toISOString() }),\n   });\n   return (await response.json()).url;\n }\n",
+  "files": [
+    {
+      "path": "src/checkout.ts",
+      "mode": "100644",
+      "before_sha256": "0f851d42b624ebb6892638139466d00c316ce656843451681bbc129cfcb74b15",
+      "after_sha256": "6eeb6397dea8401d9a38a513cd72c62bdd4c8660a7e676a9856219d5b2724a99"
+    }
+  ]
+}

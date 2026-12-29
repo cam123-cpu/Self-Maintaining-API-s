@@ -1,0 +1,373 @@
+{
+  "run": {
+    "id": "run_a1verified",
+    "repo_id": "repo_snack-shop-py",
+    "repo_name": "snack-shop-py",
+    "release_id": "rel_e69584b03bb9f04c",
+    "provider": "acmepay",
+    "package": "acmepay-api",
+    "from_version": "2026-01-15",
+    "to_version": "2026-10-01",
+    "status": "finished",
+    "outcome": "pull_request",
+    "label": "verified",
+    "created_at": "2026-12-28T15:00:00Z",
+    "finished_at": "2026-12-28T15:01:00Z",
+    "sites_total": 3,
+    "sites_fixed": 3,
+    "cost_micro_usd": 0
+  },
+  "stages": [
+    {
+      "name": "snapshot",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:00Z",
+      "finished_at": "2026-12-28T15:00:06Z",
+      "detail": null,
+      "artifact_sha256": "9063feb1e6b069501557b93a0c3ab14ad7331ed9fda7e443e5e2e144d9b4e102"
+    },
+    {
+      "name": "scan",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:06Z",
+      "finished_at": "2026-12-28T15:00:12Z",
+      "detail": null,
+      "artifact_sha256": "645c068e9bb53b77b1ceccdc5e6ae88a0b20b1ab46b260e2e60a57e762f8fed4"
+    },
+    {
+      "name": "plan",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:12Z",
+      "finished_at": "2026-12-28T15:00:18Z",
+      "detail": null,
+      "artifact_sha256": "1881b310bd8af80c7c090fe5f9ac4fd2a03d115ce4bc7fabbd1d799afe705da8"
+    },
+    {
+      "name": "fix",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:18Z",
+      "finished_at": "2026-12-28T15:00:24Z",
+      "detail": null,
+      "artifact_sha256": "2bdeae3b4a4019f8a31d472c1bbc881762430f08d7096f31b6143271219c5d5b"
+    },
+    {
+      "name": "verify",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:24Z",
+      "finished_at": "2026-12-28T15:00:30Z",
+      "detail": null,
+      "artifact_sha256": "fb2b25ba093750ab86ffb0382a1558d1821fd5c45f34a37174f2f54f9f7b373e"
+    },
+    {
+      "name": "review",
+      "status": "skipped",
+      "started_at": null,
+      "finished_at": null,
+      "detail": "No AI-written edits",
+      "artifact_sha256": null
+    },
+    {
+      "name": "deliver",
+      "status": "finished",
+      "started_at": "2026-12-28T15:00:36Z",
+      "finished_at": "2026-12-28T15:00:42Z",
+      "detail": null,
+      "artifact_sha256": "ef1391b88a94ef6ca3bbd09fcb08f416097541d0c93d2418a0daec6ac30932df"
+    }
+  ],
+  "detected_version": {
+    "value": "2026-01-15",
+    "source": "http_header",
+    "path": "app/payments.py"
+  },
+  "scan_complete": true,
+  "skipped": [],
+  "delivery_mode": "pull_request",
+  "delivery_reason": "Every affected site can be fixed, so the version pin can move too",
+  "required_upgrade": null,
+  "sites": [
+    {
+      "site": {
+        "start_byte": 86,
+        "end_byte": 98,
+        "id": "site_8a5713c94a7702f7",
+        "change_id": "chg_d724e4157d41bf40",
+        "language": "python",
+        "path": "app/payments.py",
+        "line": 4,
+        "end_line": 4,
+        "target": "Header AcmePay-Version",
+        "confidence": "exact",
+        "reason": "Header literal reaches requests to the AcmePay API",
+        "window": {
+          "start_byte": 56,
+          "end_byte": 99
+        },
+        "import_spans": []
+      },
+      "change_title": "API version 2026-10-01",
+      "group": "fixed",
+      "author": "codemod",
+      "abstention": null,
+      "code_before": "HEADERS = {\"AcmePay-Version\": \"2026-01-15\"}",
+      "code_after": "HEADERS = {\"AcmePay-Version\": \"2026-10-01\"}"
+    },
+    {
+      "site": {
+        "start_byte": 191,
+        "end_byte": 263,
+        "id": "site_cf0ba61a54fb33d0",
+        "change_id": "chg_1bb73852dac4f98d",
+        "language": "python",
+        "path": "app/payments.py",
+        "line": 9,
+        "end_line": 9,
+        "target": "POST https://api.acmepay.example/v1/payments",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 102,
+          "end_byte": 296
+        },
+        "import_spans": []
+      },
+      "change_title": "source is now payment_method when creating a payment",
+      "group": "fixed",
+      "author": "codemod",
+      "abstention": null,
+      "code_before": "    body = {\"amount\": amount, \"source\": token}\n    response = requests.post(f\"{API}/payments\", headers=HEADERS, json=body, timeout=10)",
+      "code_after": "    body = {\"amount\": amount, \"payment_method\": token}\n    response = requests.post(f\"{API}/payments\", headers=HEADERS, json=body, timeout=10)"
+    },
+    {
+      "site": {
+        "start_byte": 430,
+        "end_byte": 444,
+        "id": "site_5a099d4c24ff9fdd",
+        "change_id": "chg_231aef9cba5d56b3",
+        "language": "python",
+        "path": "app/payments.py",
+        "line": 15,
+        "end_line": 15,
+        "target": "GET https://api.acmepay.example/v1/payments/{}",
+        "confidence": "exact",
+        "reason": "Method and URL resolve to one operation",
+        "window": {
+          "start_byte": 299,
+          "end_byte": 444
+        },
+        "import_spans": []
+      },
+      "change_title": "fee moved to charges.fee",
+      "group": "fixed",
+      "author": "codemod",
+      "abstention": null,
+      "code_before": "    return payment[\"fee\"]",
+      "code_after": "    return payment[\"charges\"][\"fee\"]"
+    }
+  ],
+  "patch": "--- a/app/payments.py\n+++ b/app/payments.py\n@@ -1,15 +1,15 @@\n import requests\n \n API = \"https://api.acmepay.example/v1\"\n-HEADERS = {\"AcmePay-Version\": \"2026-01-15\"}\n+HEADERS = {\"AcmePay-Version\": \"2026-10-01\"}\n \n \n def charge(token, amount):\n-    body = {\"amount\": amount, \"source\": token}\n+    body = {\"amount\": amount, \"payment_method\": token}\n     response = requests.post(f\"{API}/payments\", headers=HEADERS, json=body, timeout=10)\n     return response.json()[\"id\"]\n \n \n def fee_for(payment_id):\n     payment = requests.get(f\"{API}/payments/{payment_id}\", headers=HEADERS, timeout=10).json()\n-    return payment[\"fee\"]\n+    return payment[\"charges\"][\"fee\"]\n",
+  "verification": {
+    "snapshot_id": "snap_0de2e7bae013e7d8",
+    "patch_id": "9a849804033f44080777b5e9f11e614104db3154cc0e96449e56ded8effa1f89",
+    "languages": [
+      "python"
+    ],
+    "has_model_edits": false,
+    "checks": [
+      {
+        "name": "edits_apply",
+        "status": "passed",
+        "detail": "All file hashes match and no edits overlap",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "allowed_paths",
+        "status": "passed",
+        "detail": "1 file changed, and it was scanned",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "edit_windows",
+        "status": "passed",
+        "detail": "Every edit is inside its site's function or statement",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "forbidden_content",
+        "status": "passed",
+        "detail": "No new process, network, eval or encoded content",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "secrets",
+        "status": "passed",
+        "detail": "No credential pattern in the patch",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "parses",
+        "status": "passed",
+        "detail": "1 of 1 edited files parse",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "idempotent",
+        "status": "passed",
+        "detail": "A rescan offers no further automatic edit",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "old_usage_gone",
+        "status": "passed",
+        "detail": "No old usage at the edited sites",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "new_contract",
+        "status": "passed",
+        "detail": "Every edited site matches the new API description",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "types_delta",
+        "status": "not_run",
+        "detail": "Python type checking is not part of version 1",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "tests_baseline",
+        "status": "passed",
+        "detail": "2 of 2 tests passed before the change",
+        "command": "python -m coverage run -m pytest",
+        "duration_ms": 1840
+      },
+      {
+        "name": "tests_after",
+        "status": "passed",
+        "detail": "2 of 2 tests passed after the change",
+        "command": "python -m coverage run -m pytest",
+        "duration_ms": 1840
+      },
+      {
+        "name": "changed_lines_executed",
+        "status": "passed",
+        "detail": "Every edited site was executed by a test",
+        "command": null,
+        "duration_ms": null
+      },
+      {
+        "name": "sites_resolved",
+        "status": "passed",
+        "detail": "No affected site was left unfixed",
+        "command": null,
+        "duration_ms": null
+      }
+    ],
+    "sites": [
+      {
+        "site_id": "site_8a5713c94a7702f7",
+        "contract": "passed",
+        "executed": true
+      },
+      {
+        "site_id": "site_cf0ba61a54fb33d0",
+        "contract": "passed",
+        "executed": true
+      },
+      {
+        "site_id": "site_5a099d4c24ff9fdd",
+        "contract": "passed",
+        "executed": true
+      }
+    ],
+    "tests": {
+      "before": {
+        "command": "python -m coverage run -m pytest",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 1840,
+        "cases": [
+          {
+            "name": "tests/test_payments.py::test_charge",
+            "status": "passed"
+          },
+          {
+            "name": "tests/test_payments.py::test_fee",
+            "status": "passed"
+          }
+        ],
+        "executed": [
+          {
+            "path": "app/payments.py",
+            "lines": [
+              1,
+              3,
+              4,
+              7,
+              8,
+              9,
+              10,
+              13,
+              14,
+              15
+            ]
+          }
+        ]
+      },
+      "after": {
+        "command": "python -m coverage run -m pytest",
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_ms": 1840,
+        "cases": [
+          {
+            "name": "tests/test_payments.py::test_charge",
+            "status": "passed"
+          },
+          {
+            "name": "tests/test_payments.py::test_fee",
+            "status": "passed"
+          }
+        ],
+        "executed": [
+          {
+            "path": "app/payments.py",
+            "lines": [
+              1,
+              3,
+              4,
+              7,
+              8,
+              9,
+              10,
+              13,
+              14,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "label": "verified"
+  },
+  "review": null,
+  "delivery": {
+    "change_key": "7e5a5e81545413e2fe71c5419499401acc367277056906241e098404da0324c3",
+    "mode": "dry_run",
+    "state": "planned",
+    "url": null,
+    "detail": null
+  },
+  "model_usage": null,
+  "error": null
+}

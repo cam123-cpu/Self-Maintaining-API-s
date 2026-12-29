@@ -1,0 +1,71 @@
+/*
+ * The only place with colour values. contrast.test.ts checks every text and shape pair in both themes.
+ * Both blocks must define the same names.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f7f8f8;
+  --surface: #ffffff;
+  --sunken: #eef0f1;
+  --line: #d5dadc;
+  --line-strong: #7d888d;
+  --text: #171c1f;
+  --muted: #54606a;
+  --accent: #0b5a63;
+  --accent-hover: #084850;
+  --on-accent: #ffffff;
+  --good: #176337;
+  --warn: #7f4d00;
+  --bad: #a8231c;
+  --bad-hover: #871913;
+  --on-bad: #ffffff;
+  --good-tint: #e4f2e8;
+  --warn-tint: #faf0dc;
+  --bad-tint: #fbe9e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111517;
+    --surface: #181d20;
+    --sunken: #22292c;
+    --line: #333c40;
+    --line-strong: #7b888e;
+    --text: #e5e9ea;
+    --muted: #a3afb5;
+    --accent: #74c3cc;
+    --accent-hover: #97d6dd;
+    --on-accent: #0b1a1c;
+    --good: #82c99a;
+    --warn: #e0b063;
+    --bad: #f2988f;
+    --bad-hover: #f7b5ae;
+    --on-bad: #2a0b08;
+    --good-tint: #172d20;
+    --warn-tint: #312610;
+    --bad-tint: #381d1b;
+  }
+}
+
+:root {
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  --size-title: 1.625rem;
+  --size-section: 1.0625rem;
+  --size-body: 0.9375rem;
+  --size-small: 0.8125rem;
+  --size-code: 0.8125rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+
+  --radius: 3px;
+  --page: 76rem;
+  --prose: 68ch;
+}
