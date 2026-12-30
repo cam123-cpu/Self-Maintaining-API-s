@@ -1,0 +1,43 @@
+{
+  "releases": [
+    {
+      "id": "rel_b1f20dbc824d7c7d",
+      "provider": "acmepay",
+      "package": "acmepay-api",
+      "surface": "openapi",
+      "from_version": "2026-01-15",
+      "to_version": "2026-10-01",
+      "effective_at": "2026-10-01T00:00:00Z",
+      "created_at": "2026-12-28T14:00:00Z",
+      "changes_total": 8,
+      "by_effect": [
+        {
+          "effect": "breaking",
+          "count": 4
+        },
+        {
+          "effect": "conditional",
+          "count": 3
+        },
+        {
+          "effect": "behavioral",
+          "count": 1
+        }
+      ],
+      "fixable": 4,
+      "awaiting_decision": 0
+    }
+  ],
+  "detections": [],
+  "outdated": [
+    {
+      "id": "rel_0000000000000000",
+      "provider": "acmepay",
+      "package": "acmepay-api",
+      "from_version": "2026-01-15",
+      "to_version": "2026-10-01",
+      "created_at": "2026-12-28T14:00:00Z",
+      "compared_again": false
+    }
+  ]
+}

@@ -25,7 +25,7 @@ from sma.contracts import (
     decide_outcome,
 )
 from sma.db import Database, RunRecord
-from sma.errors import ArtifactMissing
+from sma.errors import ArtifactMissing, ReleaseOutdated
 from sma.interfaces import artifacts
 from sma.pipeline import DeliverResult, RunState, load_state, safe_patch
 
@@ -120,6 +120,8 @@ def release_detail(db: Database, release_id: str) -> ReleaseDetail:
     decided = db.approvals(release)
     return ReleaseDetail(
         summary=release_summary(db, release, created_at),
+        from_identity=release.from_identity,
+        to_identity=release.to_identity,
         crosscheck_notes=release.crosscheck_notes,
         changes=tuple(change_view(change, decided.get(change.id)) for change in release.changes),
     )
@@ -155,11 +157,23 @@ def _delivered(db: Database, state: RunState) -> DeliverResult | None:
     return DeliverResult(draft=draft, delivery=record.delivery)
 
 
+def _saved_state(db: Database, record: RunRecord) -> RunState:
+    try:
+        return load_state(db, record)
+    except ReleaseOutdated:
+        raise ReleaseOutdated(
+            "This run used a release that was saved before we checked which package and version its files "
+            "are, so it can only be listed. Nothing was deleted: if it wrote a patch, that is still in "
+            f"runs/{record.summary.id} in the data folder. "
+            "Compare the two versions again and start a new run to see a current result"
+        ) from None
+
+
 def run_detail(db: Database, run_id: str) -> RunDetail:
     # Rows are read twice: a stage may finish between the two reads, so take the stages first.
     stages = db.stages(run_id)
     record = db.run(run_id)
-    state = load_state(db, record)
+    state = _saved_state(db, record)
     plan = state.fix.plan if state.fix is not None else state.plan.plan if state.plan is not None else None
     bundle = state.bundle()
     label = state.verification.label if state.verification is not None else None
@@ -251,7 +265,7 @@ def _text(data: bytes) -> str:
 
 
 def pull_request_view(db: Database, record: RunRecord) -> PullRequestView:
-    state = load_state(db, record)
+    state = _saved_state(db, record)
     bundle = state.bundle()
     delivered = _delivered(db, state)
     base = record.repo.base_branch

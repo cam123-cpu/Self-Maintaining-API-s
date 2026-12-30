@@ -68,9 +68,14 @@ python -m sma detect github 2022-11-28 2026-03-10
 python -m sma serve                   # approve changes and start a run
 ```
 
-`detect` knows a fixed list of providers. Use `--old FILE --new FILE` for versions it has no files for. The folder
-is only read; a patch lands in `.sma/runs/<run>/`. With the dashboard stopped, `python -m sma run REPO RELEASE`
-does the same as the button.
+`detect` knows a fixed list of providers. Use `--old FILE --new FILE` for versions it has no files for. Each
+file must state the right package or API and exactly the version you gave, or detection stops. For GitHub, only the
+files in our catalog are accepted. Stripe's published OpenAPI file cannot be used yet; its Python and npm packages can.
+This rules out a mix-up, not a forged file.
+
+The repository folder is only read; a patch lands in `.sma/runs/<run>/`. With the dashboard stopped,
+`python -m sma run REPO RELEASE` does the same as the button. Releases saved by a version without this check must be
+compared again, and their old runs can only be listed.
 
 `python -m sma eval` runs the benchmark. It runs tests of example repositories only with `--run-fixture-tests` or
 `SMA_TEST_EXECUTION=fixtures`. Without them the figures about tests are left out.

@@ -13,7 +13,11 @@ TEXT = {"type": "string"}
 
 
 def spec(
-    path: Path, parameters: list[dict[str, Any]], fields: tuple[str, ...], extra: dict[str, Any]
+    path: Path,
+    version: str,
+    parameters: list[dict[str, Any]],
+    fields: tuple[str, ...],
+    extra: dict[str, Any],
 ) -> Path:
     item = {"type": "object", "properties": {name: TEXT for name in fields}}
     answer = {
@@ -26,7 +30,7 @@ def spec(
     responses = {"200": {"description": "ok", "content": {"application/json": {"schema": answer}}}}
     document = {
         "openapi": "3.0.3",
-        "info": {"title": "AcmePay", "version": "1"},
+        "info": {"title": "AcmePay API", "version": version},
         "servers": [{"url": API}],
         "paths": {"/payments": {"get": {"parameters": parameters, "responses": responses}}} | extra,
     }
@@ -78,8 +82,8 @@ def test_every_kind_of_place_is_found_in_both_languages(store, tmp_path: Path) -
         "acmepay",
         "1.0",
         "2.0",
-        spec(tmp_path / "old.json", before, ("fee", "net"), gone),
-        spec(tmp_path / "new.json", after, ("net",), {}),
+        spec(tmp_path / "old.json", "1.0", before, ("fee", "net"), gone),
+        spec(tmp_path / "new.json", "2.0", after, ("net",), {}),
     )
     report = scan.scan(snapshot({"a.py": PYTHON, "a.ts": SCRIPT}), release)
     changes = {change.id: change for change in release.changes}

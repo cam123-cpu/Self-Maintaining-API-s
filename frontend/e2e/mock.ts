@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-export type Scenario = "default" | "empty" | "stopped" | "error";
+export type Scenario = "default" | "empty" | "stopped" | "error" | "outdated";
 
 /** Start with fresh mock state, then open an address and wait until its data is there. */
 export async function open(page: Page, address: string, scenario: Scenario = "default"): Promise<void> {
@@ -20,8 +20,8 @@ export async function visit(page: Page, address: string): Promise<void> {
 export const ADDRESSES = [
   "/",
   "/changes",
-  "/changes/rel_e69584b03bb9f04c",
-  "/changes/rel_e69584b03bb9f04c/chg_01c7d867b07a962a",
+  "/changes/rel_b1f20dbc824d7c7d",
+  "/changes/rel_b1f20dbc824d7c7d/chg_3f8f293d60e72222",
   "/repos",
   "/runs/run_a1verified",
   "/runs/run_b2draftai",

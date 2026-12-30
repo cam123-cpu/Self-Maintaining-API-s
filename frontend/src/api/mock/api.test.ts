@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { loadSample } from "../samples.ts";
-import type { ReleaseDetail, RunDetail, RunSummary, StatusResponse } from "../types.ts";
+import type {
+  ReleaseDetail,
+  ReleaseListResponse,
+  RunDetail,
+  RunListResponse,
+  RunSummary,
+  StatusResponse,
+} from "../types.ts";
 import { MockApi } from "./api.ts";
 
 const PAIR = loadSample("run_create_request.shop");
@@ -41,7 +48,7 @@ describe("mock API", () => {
 
   it("records a decision, but not for an old version of the change", () => {
     const mock = new MockApi("default");
-    const sdk = "/releases/rel_a1b298da1b096ecb";
+    const sdk = "/releases/rel_50baac4378ec755a";
     const change = read<ReleaseDetail>(mock, sdk).changes[0]?.change;
     const decide = (fingerprint: string) =>
       mock.handle("POST", `/changes/${change?.id}/decision`, true, {
@@ -58,7 +65,22 @@ describe("mock API", () => {
   it("needs a separate confirmation for an inferred replacement", () => {
     const mock = new MockApi("default");
     const request = { ...loadSample<object>("decision_request.approve"), confirm_replacement: false };
-    expect(mock.handle("POST", "/changes/chg_01c7d867b07a962a/decision", true, request).status).toBe(422);
+    expect(mock.handle("POST", "/changes/chg_3f8f293d60e72222/decision", true, request).status).toBe(422);
+  });
+
+  it("keeps outdated releases in the list and refuses everything else about them", () => {
+    const mock = new MockApi("outdated");
+    const { releases, outdated } = read<ReleaseListResponse>(mock, "/releases");
+    expect(releases).toEqual([]);
+    expect(read<RunListResponse>(mock, "/runs").runs).toHaveLength(6);
+    for (const path of [`/releases/${outdated[0]?.id}`, "/runs/run_a1verified", "/runs/run_a1verified/pull-request"]) {
+      expect(mock.handle("GET", path, false, null), path).toMatchObject({
+        status: 409,
+        body: { error: { code: "release_outdated" } },
+      });
+    }
+    const request = { repo_id: "repo_ledger-py", release_id: outdated[0]?.id };
+    expect(mock.handle("POST", "/runs", true, request).status).toBe(409);
   });
 
   it("has an empty and a failing scenario", () => {

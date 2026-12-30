@@ -1,23 +1,23 @@
 {
   "snapshot_id": "snap_24c961292e8af167",
-  "release_id": "rel_e69584b03bb9f04c",
+  "release_id": "rel_b1f20dbc824d7c7d",
   "delivery_mode": "report_only",
   "reason": "No affected site can be fixed automatically",
   "routes": [
     {
-      "site_id": "site_378456a4eb064c4a",
+      "site_id": "site_b5d798e646bc8165",
       "route": "report",
       "reason": "no_replacement",
       "detail": "The provider removed risk_score and names no replacement"
     },
     {
-      "site_id": "site_101d90681e6a2f69",
+      "site_id": "site_2d12be811a24d99c",
       "route": "report",
       "reason": "business_choice",
       "detail": "Someone must choose the statement text"
     },
     {
-      "site_id": "site_db71576c64a0d6a3",
+      "site_id": "site_ba5f4e37b47e9224",
       "route": "report",
       "reason": "model_not_allowed",
       "detail": "This fix needs a model, which is off for this repository"

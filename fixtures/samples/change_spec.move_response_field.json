@@ -1,5 +1,5 @@
 {
-  "release_id": "rel_e69584b03bb9f04c",
+  "release_id": "rel_b1f20dbc824d7c7d",
   "surface": "openapi",
   "kind": "response.field_renamed_or_moved",
   "location": {
@@ -47,6 +47,6 @@
       "url": null
     }
   ],
-  "id": "chg_231aef9cba5d56b3",
-  "fingerprint": "30a935282a1dd0a6bf94a4ed50218a857ae0b37e8bff44ac1f5d9963b0621e7d"
+  "id": "chg_5ac6a00821b6e1cf",
+  "fingerprint": "7a49c1e7b149cc4f1df718fd3281d1b4b54db56d0fca419d6fa2ba38baeaf9d2"
 }

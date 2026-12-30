@@ -335,13 +335,18 @@ def test_yaml_merge_chain_stays_small() -> None:
         b'{"openapi": "3.0.0", "paths": {}, "x": ' + b"9" * 5000 + b"}",
         b'{"openapi": "3.0.0", "paths": ' + b"[" * 200_000,
         b"openapi: 3.0.0\npaths: !!python/object/apply:os.getcwd []\n",
-        b'{"openapi": "3.0.0", "paths": {"/a": {"$ref": "#/paths/~1a"}}}',
+        b'{"openapi": "3.0.0", "info": {"title": "t", "version": "1"},'
+        b'"paths": {"/a": {"$ref": "#/paths/~1a"}}}',
     ],
     ids=["huge integer", "deep", "python tag", "reference to itself"],
 )
 def test_hostile_specs_are_a_clean_error(tmp_path: Path, data: bytes) -> None:
     (tmp_path / "spec").write_bytes(data)
-    source = {"path": str(tmp_path / "spec"), "sha256": hashlib.sha256(data).hexdigest()}
+    source = {
+        "path": str(tmp_path / "spec"),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "expected": {"identity": "declared", "name": "t", "title": "t", "version": "1", "base_urls": []},
+    }
     job = {"kind": "openapi", "old": source, "new": source, "probes": [], "work_dir": str(tmp_path)}
     with pytest.raises(DetectError) as caught:
         run_job(job, timeout_s=30, max_memory=400_000_000)

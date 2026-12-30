@@ -28,9 +28,10 @@ def at(found: Release, pointer: str, path: str) -> ChangeSpec:
     return next(c for c in found.changes if (c.location.pointer, c.location.path) == (pointer, path))
 
 
-def write(path: Path, **props: dict[str, str]) -> Path:
+def write(path: Path, version: str = "1", **props: dict[str, str]) -> Path:
     document = spec({"/a": {"post": operation(fields(**props), fields(**props))}})
-    path.write_text(json.dumps({**document, "servers": [{"url": "https://a.example"}]}), encoding="utf-8")
+    document["info"] = {"title": "AcmePay API", "version": version}
+    path.write_text(json.dumps(document), encoding="utf-8")
     return path
 
 
@@ -118,7 +119,7 @@ def test_github_excerpt() -> None:
 @pytest.mark.usefixtures("store")
 def test_versions_without_a_pack(tmp_path: Path) -> None:
     old = write(tmp_path / "old.json", state={"type": "string"})
-    new = write(tmp_path / "new.json", status={"type": "string"})
+    new = write(tmp_path / "new.json", "2", status={"type": "string"})
     found = build_release("acmepay", "1", "2", old, new)
     assert any("no reviewed change pack" in note for note in found.crosscheck_notes)
     assert {c.kind for c in found.changes} == {"request.field_renamed", "response.field_renamed_or_moved"}
@@ -168,8 +169,8 @@ def test_the_files_overrule_the_pack(
 ) -> None:
     monkeypatch.setattr(release, "find_pack", lambda *_: rename_pack("long_name", "both"))
     paths = [
-        write(tmp_path / f"{age}.json", **{name: {"type": "string"} for name in names})
-        for age, names in (("old", old), ("new", new))
+        write(tmp_path / f"{version}.json", version, **{name: {"type": "string"} for name in names})
+        for version, names in (("1", old), ("2", new))
     ]
     found = build_release("acmepay", "1", "2", *paths)
     changes = [c for c in found.changes if c.location.direction == "request"]
@@ -183,7 +184,7 @@ def test_the_files_overrule_the_pack(
 def test_what_oasdiff_adds_is_unknown(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     missed = Finding("unknown", "unknown", "GET", "/b", pointer="#/oasdiff", before="oasdiff: gone")
     monkeypatch.setattr(release.oasdiff, "cross_check", lambda *_: CrossCheck("listed 1", (missed,)))
-    paths = [write(tmp_path / name) for name in ("a.json", "b.json")]
+    paths = [write(tmp_path / f"{version}.json", version) for version in ("1", "2")]
     found = build_release("acmepay", "1", "2", *paths)
     assert [(c.kind, c.evidence[0].source) for c in found.changes] == [("unknown", "oasdiff")]
 

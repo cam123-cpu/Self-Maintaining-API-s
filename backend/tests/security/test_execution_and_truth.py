@@ -178,7 +178,7 @@ def test_exe_3_code_that_names_the_api_and_is_not_read_is_not_a_complete_scan(
     assert report.sites or not report.complete, f"{name} calls the API, but the scan claims to be complete"
 
 
-def spec(field: str) -> str:
+def spec(field: str, version: str) -> str:
     """One operation. The field has the same type and description on both sides, so it looks renamed."""
     schema = {"type": "object", "properties": {field: {"type": "integer", "description": "What we keep"}}}
     answer = {"200": {"description": "ok", "content": {"application/json": {"schema": schema}}}}
@@ -186,7 +186,7 @@ def spec(field: str) -> str:
     return json.dumps(
         {
             "openapi": "3.0.3",
-            "info": {"title": "AcmePay", "version": "1"},
+            "info": {"title": "AcmePay API", "version": version},
             "servers": [{"url": "https://api.acmepay.example/v1"}],
             "paths": {"/payments/{id}": path | {"get": {"responses": answer}}},
         }
@@ -201,8 +201,8 @@ def test_exe_4_a_field_name_in_a_spec_is_not_run_by_the_benchmark(
     from evals import systems
     from evals.cases import Case
 
-    (temp / "old.json").write_text(spec("fee"), encoding="utf-8")
-    (temp / "new.json").write_text(spec('fee"]in[open("../../o","w")]or["'), encoding="utf-8")
+    (temp / "old.json").write_text(spec("fee", OLD), encoding="utf-8")
+    (temp / "new.json").write_text(spec('fee"]in[open("../../o","w")]or["', "2026-10-02"), encoding="utf-8")
     monkeypatch.setattr(systems, "SPECS", temp)
     text = json.loads((ROOT / "evals" / "labels" / "snack-shop-py.json").read_text(encoding="utf-8"))
     text["release"] |= {"to_version": "2026-10-02", "old": "old.json", "new": "new.json"}

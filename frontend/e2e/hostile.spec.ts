@@ -48,6 +48,17 @@ test("a hostile error message stays text", async ({ page }) => {
   expect(await page.evaluate(() => "hit" in window)).toBe(false);
 });
 
+test("hostile text stays text in releases to compare again", async ({ page }) => {
+  await serveHostile(page);
+  await open(page, "/changes", "outdated");
+  for (const name of ["Releases to compare again", "Comparisons in progress or failed"]) {
+    await expect(page.getByRole("table", { name })).toContainText(REVEALED);
+  }
+  await expect(page.locator("main img, main script, main [onerror]")).toHaveCount(0);
+  expect(await page.evaluate(() => "hit" in window)).toBe(false);
+  expect(await sidewaysScroll(page)).toBe(0);
+});
+
 test("a link to an unsafe address cannot be opened", async ({ page }) => {
   await page.route("**/pull-request", async (route) => {
     if (route.request().resourceType() === "document") return route.continue();

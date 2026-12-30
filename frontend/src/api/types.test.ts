@@ -139,9 +139,19 @@ const Detection = object<T.Detection>({
   release_id: nullable(text),
   error: nullable(ErrorBody),
 });
+const OutdatedRelease = object<T.OutdatedRelease>({
+  id: text,
+  provider: text,
+  package: text,
+  from_version: text,
+  to_version: text,
+  created_at: text,
+  compared_again: flag,
+});
 const ReleaseListResponse = object<T.ReleaseListResponse>({
   releases: list(ReleaseSummary),
   detections: list(Detection),
+  outdated: list(OutdatedRelease),
 });
 const ChangeView = object<T.ChangeView>({
   change: ChangeSpec,
@@ -149,8 +159,16 @@ const ChangeView = object<T.ChangeView>({
   fixability: oneOf("codemod", "model", "report"),
   approval: nullable(Approval),
 });
+const ArtifactIdentity = object<T.ArtifactIdentity>({
+  method: oneOf(...T.IDENTITY_METHODS),
+  name: text,
+  version: text,
+  sha256: text,
+});
 const ReleaseDetail = object<T.ReleaseDetail>({
   summary: ReleaseSummary,
+  from_identity: ArtifactIdentity,
+  to_identity: ArtifactIdentity,
   crosscheck_notes: list(text),
   changes: list(ChangeView),
 });
@@ -480,6 +498,7 @@ describe("shape checks", () => {
 const CLASSES: Record<string, AnyShape> = {
   Abstention,
   Approval,
+  ArtifactIdentity,
   CallSite,
   CaseResult,
   ChangeLocation,
@@ -511,6 +530,7 @@ const CLASSES: Record<string, AnyShape> = {
   ObjectEntry,
   Objection,
   OldArg,
+  OutdatedRelease,
   PassArg,
   PublishStatus,
   PullRequestView,

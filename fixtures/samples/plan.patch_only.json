@@ -1,11 +1,11 @@
 {
   "snapshot_id": "snap_7499c9c7b6043ad3",
-  "release_id": "rel_e69584b03bb9f04c",
+  "release_id": "rel_b1f20dbc824d7c7d",
   "delivery_mode": "patch_only",
   "reason": "The new code fails on the old version, and the version in use is unknown",
   "routes": [
     {
-      "site_id": "site_8b5799f35d43c261",
+      "site_id": "site_86747c9214d5853d",
       "route": "codemod",
       "reason": "codemod_ready",
       "detail": "The change is approved and its conditions hold"

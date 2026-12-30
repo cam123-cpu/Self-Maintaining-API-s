@@ -13,15 +13,54 @@ if __name__ == "__main__":  # `-I` leaves our own package off the import path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from sma.detect.findings import Findings
-from sma.detect.limits import limit_memory
-from sma.errors import DetectError, InputLimitExceeded
+from sma.detect.identity import (
+    Identity,
+    verify_openapi,
+    verify_pinned,
+    verify_same_extent,
+    verify_tarball,
+    verify_wheel,
+)
+from sma.detect.limits import MAX_INPUT_BYTES, limit_memory
+from sma.detect.load import Document, load_document
+from sma.errors import ArtifactIdentityError, DetectError, InputLimitExceeded
 
 
 def run(job: dict[str, Any]) -> dict[str, Any]:
     kind = job["kind"]
     old, new = _read(job["old"]), _read(job["new"])
-    if kind == "openapi":
-        return _openapi(old, new, job["probes"])
+    # Nothing is compared before both files have proved what they are.
+    before, first = _identify(kind, "old", old, job["old"]["expected"])
+    after, second = _identify(kind, "new", new, job["new"]["expected"])
+    if job["old"]["expected"]["identity"] == "pinned":
+        verify_same_extent(first, second, job["old"]["expected"]["excerpts"])
+    return {**_compare(job, old, new, [before, after]), "identities": [vars(first), vars(second)]}
+
+
+def _identify(kind: str, age: str, data: bytes, expected: dict[str, Any]) -> tuple[Document | None, Identity]:
+    name, version = expected["name"], expected["version"]
+    try:
+        document = load_document(data) if kind == "openapi" else None
+        if expected["identity"] == "pinned":
+            identity = verify_pinned(data, name, version, expected["pins"])
+        elif document is not None:
+            identity = verify_openapi(document, data, expected["title"], version, expected["base_urls"])
+        else:
+            identity = (verify_wheel if kind == "python_sdk" else verify_tarball)(data, name, version)
+    except ArtifactIdentityError as error:
+        raise ArtifactIdentityError(
+            f"the {age} file is not proved to be {name} {version}: {error}"
+        ) from error
+    except DetectError as error:
+        raise type(error)(f"the {age} file cannot be used: {error}") from error
+    return document, identity
+
+
+def _compare(job: dict[str, Any], old: bytes, new: bytes, documents: list[Document | None]) -> dict[str, Any]:
+    kind = job["kind"]
+    before, after = documents
+    if before is not None and after is not None:
+        return _openapi(before, after, job["probes"])
     if kind == "python_sdk":
         from sma.detect.sdk_python import diff_wheels
 
@@ -32,18 +71,19 @@ def run(job: dict[str, Any]) -> dict[str, Any]:
     return {**_reply(Findings()), "probes": find_symbols(old, new, job["probes"])}
 
 
-def _openapi(old: bytes, new: bytes, probes: list[list[str]]) -> dict[str, Any]:
-    from sma.detect.load import load_document
+def _openapi(before: Document, after: Document, probes: list[list[str]]) -> dict[str, Any]:
     from sma.detect.openapi import diff_documents, has_pointer, server_urls
 
-    before, after = load_document(old), load_document(new)
     answers = [[has_pointer(document, *probe) for document in (before, after)] for probe in probes]
     urls = [*server_urls(before), *server_urls(after)]
     return {**_reply(diff_documents(before, after)), "probes": answers, "servers": list(dict.fromkeys(urls))}
 
 
-def _read(source: dict[str, str]) -> bytes:
-    data = Path(source["path"]).read_bytes()
+def _read(source: dict[str, Any]) -> bytes:
+    with Path(source["path"]).open("rb") as file:
+        data = file.read(MAX_INPUT_BYTES + 1)
+    if len(data) > MAX_INPUT_BYTES:
+        raise InputLimitExceeded(f"a file is larger than {MAX_INPUT_BYTES} bytes")
     if hashlib.sha256(data).hexdigest() != source["sha256"]:
         raise DetectError("a file changed while it was being read")
     return data

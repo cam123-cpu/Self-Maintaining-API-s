@@ -6,10 +6,10 @@ import { testApp } from "../../app/test-app.tsx";
 
 const { open, intercept, requests } = testApp();
 
-const RELEASE = "rel_e69584b03bb9f04c";
-const SDK = "rel_a1b298da1b096ecb";
-const QUOTED = "chg_1bb73852dac4f98d";
-const GUESSED = "chg_01c7d867b07a962a";
+const RELEASE = "rel_b1f20dbc824d7c7d";
+const SDK = "rel_50baac4378ec755a";
+const QUOTED = "chg_417a7d773668d782";
+const GUESSED = "chg_3f8f293d60e72222";
 const NEW_FINGERPRINT = "0".repeat(64);
 
 const posts = () => requests().filter((call) => call.startsWith("POST"));
@@ -54,11 +54,11 @@ describe("change detail", () => {
   });
 
   it.each([
-    [SDK, "chg_f91f39c0c22f80bc", "Rename Refunds.del to cancel where it is used."],
-    [RELEASE, "chg_231aef9cba5d56b3", "Read charges.fee from the response instead of fee."],
+    [SDK, "chg_a4620563c969baac", "Rename Refunds.del to cancel where it is used."],
+    [RELEASE, "chg_5ac6a00821b6e1cf", "Read charges.fee from the response instead of fee."],
     [
       RELEASE,
-      "chg_d724e4157d41bf40",
+      "chg_48df7f3ba58d8a9e",
       "Set the request header AcmePay-Version to 2026-10-01 where it is now 2026-01-15.",
     ],
   ])("explains the fix of %s %s", async (release, change, sentence) => {
@@ -86,15 +86,15 @@ describe("change detail", () => {
   });
 
   it("shows how arguments move", async () => {
-    open(`/changes/${SDK}/chg_0a93ff46f415d7fe`);
+    open(`/changes/${SDK}/chg_14f44069458c8f79`);
     expect((await screen.findByRole("region", { name: "New arguments" })).textContent).toBe(
       "(refund, { payment_id: payment })",
     );
   });
 
   it.each([
-    ["chg_b6413ac66ea16c81", /because no replacement is known/],
-    ["chg_77370a2938a3bc9e", /because of the provider's text alone/],
+    ["chg_2ec8d2832c97d467", /because no replacement is known/],
+    ["chg_e64afacab1281c0a", /because of the provider's text alone/],
   ])("offers no approval for %s, which has nothing safe to apply", async (change, reason) => {
     open(`/changes/${RELEASE}/${change}`);
     expect(await screen.findByText(reason)).toBeTruthy();
@@ -102,11 +102,11 @@ describe("change detail", () => {
   });
 
   it("approves with the fingerprint that was shown, then offers the next change", async () => {
-    open(`/changes/${SDK}/chg_f91f39c0c22f80bc`);
+    open(`/changes/${SDK}/chg_a4620563c969baac`);
     await press("Approve");
     expect(await screen.findByText("Approved")).toBeTruthy();
     expect(posts()).toEqual([
-      'POST /changes/chg_f91f39c0c22f80bc/decision {"decision":"approve","fingerprint":"f8550a9ac3be6fee0100a5a85fd510d3954053650b8a73b05795aa6b70dfc3b6","confirm_replacement":false}',
+      'POST /changes/chg_a4620563c969baac/decision {"decision":"approve","fingerprint":"6328a102d0d03f29a61d894603d04b8976806761c88fcb89133682f6b40984f6","confirm_replacement":false}',
     ]);
     expect(document.activeElement?.textContent).toContain("Approved");
     fireEvent.click(screen.getByRole("link", { name: "Refunds.retrieve changed" }));

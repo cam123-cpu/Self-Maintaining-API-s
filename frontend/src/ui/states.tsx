@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import type { ApiError } from "../api/client.ts";
 import type { Resource } from "../api/use-resource.ts";
+import { paths } from "../app/paths.ts";
 import { Button } from "./Button.tsx";
 import { ExternalText } from "./external.tsx";
 import "./states.css";
@@ -38,6 +40,8 @@ interface ErrorProps {
 }
 
 export function ErrorNotice({ title, error, onRetry }: ErrorProps) {
+  // Trying again cannot help here: the release needs a new comparison first.
+  const outdated = error.code === "release_outdated";
   return (
     <div className="error" role="alert">
       <p className="error-title">{title}</p>
@@ -47,7 +51,12 @@ export function ErrorNotice({ title, error, onRetry }: ErrorProps) {
       <p className="error-code">
         Code: <code>{error.code}</code>
       </p>
-      {onRetry && <Button onClick={onRetry}>Try again</Button>}
+      {outdated && (
+        <p>
+          <Link to={paths.changes()}>Go to Changes to compare again</Link>
+        </p>
+      )}
+      {onRetry && !outdated && <Button onClick={onRetry}>Try again</Button>}
     </div>
   );
 }

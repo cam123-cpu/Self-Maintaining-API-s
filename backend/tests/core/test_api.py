@@ -148,7 +148,7 @@ def test_github_mode_without_its_switches_is_shown_as_dry_run(db, settings, work
 
 
 def test_empty_lists(api) -> None:
-    assert api.get("/api/releases").json() == {"releases": [], "detections": []}
+    assert api.get("/api/releases").json() == {"releases": [], "detections": [], "outdated": []}
     assert api.get("/api/repos").json() == {"repos": []}
     assert api.get("/api/runs").json() == {"runs": []}
     assert api.get("/api/evals").json() == {"latest": None}

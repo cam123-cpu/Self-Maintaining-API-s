@@ -13,7 +13,7 @@ In this document, "the gate" is the set of checks every patch must pass before i
 | We do not trust | So |
 |---|---|
 | The code, file names and settings in a customer's repository | We read them as text. We never import, install, build or lint them, and never run `git` on them |
-| API descriptions, SDK packages and changelogs from providers | They are size-limited, parsed in a separate process, and cannot start a fix without a person's approval |
+| API descriptions, SDK packages and changelogs from providers | They are size-limited, parsed in a separate process, must show which package and version they are, and cannot start a fix without a person's approval |
 | The AI model, both the one that writes edits and the one that reviews them | It has no tools, no keys and no network. Its edits must pass the same gate as everything else. It can lower our confidence, never raise it |
 | Other web pages in your browser | The dashboard refuses their requests |
 | Text on GitHub, such as commit messages and other people's pull requests | We accept a commit as ours only with a seal that needs the app's private key |
@@ -65,6 +65,15 @@ Tests are in `backend/tests/` unless a path is given. "Proves" means that the te
 | Archives have limits on size, count and names | `test_unsafe_archives_fail_the_run`, `test_decompression_bomb_is_stopped` |
 | API descriptions cannot expand without limit or load other files | `detect/test_load.py`: `test_yaml_alias_bomb_is_refused`, `test_reference_outside_the_file_is_refused` |
 | They are parsed in a process that we can stop, without our secrets | `detect/test_isolate.py`: `test_time_limit_kills_the_child`, `test_environment_has_no_secrets` |
+| A file must show that it is the requested package in the requested version before anything is compared. If not, detection stops and nothing is saved | `detect/test_identity.py`: `test_any_other_artifact_is_refused_and_not_saved`, `test_identity_comes_before_the_diff`, `test_an_unpinned_github_file_is_refused` |
+| A package is refused if npm or pip would read another version in it than we do, as far as we know their rules (open risk 30) | `security/test_p0_1_identity.py`: `test_idn_1_npm_reads_another_package_json`, `test_idn_7_a_wheel_that_pip_refuses`, `test_idn_8_npm_drops_a_drive_letter`, `test_idn_9_a_wheel_entry_with_a_second_name`, `test_idn_10_other_ways_to_install_over_the_metadata`; `detect/test_tarball.py`: `test_what_readers_disagree_about_is_refused` |
+| A wheel is refused if pip would put other code over the code that we compare | `security/test_p0_1_identity.py`: `test_idn_14_pip_installs_other_code_than_we_compare`; `detect/test_identity.py`: `test_a_wheel_that_installs_other_code_than_we_compare` |
+| An API description is refused if it states its identity twice, or holds something that we know YAML readers understand differently | `security/test_p0_1_identity.py`: `test_idn_2_a_line_break_only_in_yaml_1_1`, `test_idn_3_an_identity_stated_twice_behind_a_merge_key`, `test_idn_4_a_title_from_another_place_in_the_file`, `test_idn_11_a_key_that_is_an_object`, `test_idn_12_more_characters_that_only_some_yaml_readers_know` |
+| A server address must be the one in our catalog, and a path must fit behind it | `detect/test_identity.py`: `test_servers_that_do_not_fit`; `security/test_p0_1_identity.py`: `test_idn_13_a_server_whose_paths_go_nowhere` |
+| Everything in a release comes from the bytes that were checked, also if a file is swapped meanwhile | `security/test_p0_1_identity.py`: `test_held_a_swap_before_the_child_reads`, `test_idn_5_oasdiff_reads_a_file_nobody_checked` |
+| A complete GitHub description is never compared with an excerpt | `security/test_p0_1_identity.py`: `test_idn_6_a_full_file_against_an_excerpt` |
+| What the files proved is part of the release ID and of every fingerprint, so an approval does not carry over to other files | `detect/test_identity.py`: `test_identity_changes_the_release_and_every_fingerprint` |
+| A release saved before this check cannot be approved or run, and is kept | `core/test_outdated.py`: `test_it_cannot_start_a_run`, `test_its_changes_cannot_be_approved`, `test_a_waiting_run_ends_with_a_reason` |
 | Downloads come only from listed provider hosts | `detect/test_fetch.py`: `test_other_hosts_are_refused`, `test_held_a_redirect_is_never_followed_and_no_token_leaves` |
 | The TypeScript worker reads nothing from disk | `test_the_worker_reads_nothing_from_disk_and_names_stay_data` |
 | A file that crashes a parser cannot stop the product at every start: after the second crash in one stage the run ends. A normal stop does not count | `core/test_pipeline.py`: `test_a_stage_that_kills_the_process_twice_ends_the_run`; `test_r3_last_repairs_6_a_normal_stop_is_not_counted_as_a_crash` |
@@ -131,6 +140,8 @@ These attacks failed, beyond the tests in the tables above:
 ## What was found and repaired
 
 The first round found 36 problems: 1 critical, 8 high, 13 medium and 14 low. The second round found 10 more in or near the repairs: 3 medium and 7 low. The third found 22: 4 high, 6 medium and 12 low. That is 68 in three rounds, and the lead's own gap comes on top. All have been repaired, with limits where noted. Each has a test in `backend/tests/security/` that failed before the repair. The lead added three smaller points about unclear results, which are repaired too.
+
+Two further rounds attacked only the check of what a file proves about itself. They found 7 problems each, `idn-1` to `idn-14`. In many of them another program found a different version in a file that we accepted. All are repaired, each with a test in `security/test_p0_1_identity.py`. No other agent has attacked the repairs of `idn-8` to `idn-14`.
 
 **The most serious one** (`mod-1`): a hostile model edit could hide an import from the gate, and then ran on this computer when our own example tests were started. It needed a model key, permission for the model, and test execution switched on. The gate now reads code as tokens and allows only known abilities. Before, it searched for forbidden words.
 
@@ -216,6 +227,16 @@ The first round found 36 problems: 1 critical, 8 high, 13 medium and 14 low. The
 24. If the program crashes or is killed twice during the same stage, the run ends and you must start a new one, also when nothing was wrong with the files. A normal stop, such as Ctrl+C, does not count.
 25. If a person changes the base branch of our open pull request on GitHub, we do not notice.
 26. Branches of finished pull requests stay until a person deletes them. With 100 or more branches whose names start with `sma`, delivery stops and says so.
+
+**In what a file proves about itself**
+
+27. **The identity check stops a mix-up, not a forgery.** A wheel, npm package or API description says its own name and version, and whoever makes a file can write anything there. We do not check who published it. That needs the checksums of the package registries and is planned with the watcher. Until then, get files for `--old` and `--new` from the provider yourself.
+28. GitHub's API descriptions do not state their version, so only files whose SHA-256 is in our catalog are accepted. That says the file is the one we listed, and no more.
+29. Of the servers in an API description, only the list at the top of the file is checked. An address set for a single path or operation is not.
+30. We compared our reading of packages with npm 11 and pip 26 on Windows only. Another installer, such as uv, pnpm or yarn, may read a package made for that purpose differently. One example we accept is a wheel with a second zip file in front of it. We read pip's rules for placing files in its source and did not run `pip install`. For YAML we compared about 42,000 random files that we accept with the reader `yaml` for npm: none gave it another title, version or server, but in 57 it missed the title or version, or read it under another name.
+31. A real package that is built in an unusual way can be refused. We tried 78 npm packages and 50 wheels from the public registries, and all but one were accepted. The npm registry corrected some very old version numbers in its list and not in the package. `express` 1.0.0-rc4 says `1.0.0rc4` in its own `package.json`, so it is refused under the listed version.
+32. Runs from before this check are listed but cannot be opened, also finished ones. Their data is kept. If such a run wrote a patch, it is still in `runs/<run>/` in the data folder.
+33. A fingerprint covers the two files through the release ID, which is 64 bits long. Somebody who makes both files could search for two pairs with the same ID, which takes about four billion tries. We did not try it. A change that our own comparison found also carries the full SHA-256 of a file. A change that comes only from a reviewed list, as every TypeScript change does, has no such second lock.
 
 ## What must exist before more is allowed
 

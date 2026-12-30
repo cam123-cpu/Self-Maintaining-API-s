@@ -1,7 +1,7 @@
 {
   "latest": {
-    "generated_at": "2026-12-29T22:37:01.860137Z",
-    "code_version": "0.1.0 (code ad90bc9e66a2)",
+    "generated_at": "2026-12-30T06:44:08.280926Z",
+    "code_version": "0.1.0 (code caa2118a02ec)",
     "model_id": null,
     "results": [
       {
@@ -77,7 +77,7 @@
           }
         ],
         "cost_micro_usd": 0,
-        "duration_ms": 795
+        "duration_ms": 2105
       },
       {
         "system": "search_replace",
@@ -125,7 +125,7 @@
           }
         ],
         "cost_micro_usd": 0,
-        "duration_ms": 642
+        "duration_ms": 1513
       },
       {
         "system": "search_replace",
@@ -182,7 +182,7 @@
           }
         ],
         "cost_micro_usd": 0,
-        "duration_ms": 632
+        "duration_ms": 1395
       },
       {
         "system": "search_replace",
@@ -221,7 +221,7 @@
           }
         ],
         "cost_micro_usd": 0,
-        "duration_ms": 322
+        "duration_ms": 823
       },
       {
         "system": "rules_only",
@@ -296,7 +296,7 @@
           }
         ],
         "cost_micro_usd": 0,
-        "duration_ms": 19387
+        "duration_ms": 41833
       },
       {
         "system": "rules_only",
@@ -344,7 +344,7 @@
           }
         ],
         "cost_micro_usd": 0,
-        "duration_ms": 1048
+        "duration_ms": 2343
       },
       {
         "system": "rules_only",
@@ -401,7 +401,7 @@
           }
         ],
         "cost_micro_usd": 0,
-        "duration_ms": 19902
+        "duration_ms": 44257
       },
       {
         "system": "rules_only",
@@ -440,7 +440,7 @@
           }
         ],
         "cost_micro_usd": 0,
-        "duration_ms": 1561
+        "duration_ms": 3320
       }
     ],
     "misses": [

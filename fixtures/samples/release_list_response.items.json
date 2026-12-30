@@ -1,7 +1,7 @@
 {
   "releases": [
     {
-      "id": "rel_e69584b03bb9f04c",
+      "id": "rel_b1f20dbc824d7c7d",
       "provider": "acmepay",
       "package": "acmepay-api",
       "surface": "openapi",
@@ -28,7 +28,7 @@
       "awaiting_decision": 0
     },
     {
-      "id": "rel_a1b298da1b096ecb",
+      "id": "rel_50baac4378ec755a",
       "provider": "acmepay",
       "package": "acmepay",
       "surface": "ts_sdk",
@@ -61,5 +61,6 @@
         "message": "The new description uses a remote $ref"
       }
     }
-  ]
+  ],
+  "outdated": []
 }

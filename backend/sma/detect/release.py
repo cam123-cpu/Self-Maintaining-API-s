@@ -10,6 +10,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from sma.contracts import (
+    ArtifactIdentity,
     ChangeBody,
     ChangeLocation,
     ChangeSpec,
@@ -29,11 +30,11 @@ from sma.detect import oasdiff
 from sma.detect.catalog import Product, find_product
 from sma.detect.findings import Finding
 from sma.detect.isolate import run_job
+from sma.detect.limits import MAX_INPUT_BYTES
 from sma.errors import DetectError, InputLimitExceeded, InvalidSpec
 from sma.interfaces import artifacts
 from sma.packs import PROOFLESS_KINDS, Pack, PackChange, find_pack, to_pointer
 
-MAX_INPUT_BYTES = 60_000_000
 _SUFFIXES: dict[str, Surface] = {
     ".json": "openapi",
     ".yaml": "openapi",
@@ -65,15 +66,20 @@ def build(provider: str, from_version: str, to_version: str, old_path: Path, new
     product = find_product(provider, surface)
     old, new = _read(old_path), _read(new_path)
     shas = hashlib.sha256(old).hexdigest(), hashlib.sha256(new).hexdigest()
-    release_id = compute_release_id(provider, product.package, surface, from_version, to_version, *shas)
-    source = _Source(*shas, surface, release_id)
+    inputs = [
+        {"path": str(path.resolve()), "sha256": sha, "expected": _expected(product, version)}
+        for path, sha, version in zip((old_path, new_path), shas, (from_version, to_version), strict=True)
+    ]
     pack = find_pack(provider, surface, from_version, to_version)
     questions = _questions(pack)
-    reply = _run(product, source, old_path, new_path, questions)
+    reply = _run(product, inputs, questions)
+    old_identity, new_identity = _identities(reply)
+    release_id = compute_release_id(provider, product.package, surface, old_identity, new_identity)
+    source = _Source(*shas, surface, release_id)
     findings = [Finding(**item) for item in reply["findings"]]
     notes = [*reply["notes"], *_ignored_note(reply["ignored"])]
     if surface == "openapi":
-        check = oasdiff.cross_check(old_path.resolve(), new_path.resolve(), findings, _oasdiff_command())
+        check = _cross_check(old, new, old_path.suffix, findings)
         findings += check.missed
         notes.append(check.note)
     answers = dict(zip(questions, reply["probes"], strict=True))
@@ -91,6 +97,8 @@ def build(provider: str, from_version: str, to_version: str, old_path: Path, new
             to_version=to_version,
             from_sha=source.old_sha,
             to_sha=source.new_sha,
+            from_identity=old_identity,
+            to_identity=new_identity,
             base_urls=base_urls if surface == "openapi" else (),
             effective_at=pack.effective_at if pack else None,
             crosscheck_notes=tuple([*notes, *pack_notes]),
@@ -104,6 +112,15 @@ def build(provider: str, from_version: str, to_version: str, old_path: Path, new
 
 
 _oasdiff_command = oasdiff.installed_command
+
+
+def _cross_check(old: bytes, new: bytes, suffix: str, findings: Sequence[Finding]) -> oasdiff.CrossCheck:
+    """oasdiff gets a private copy of the checked bytes. The caller's files may have changed since."""
+    with tempfile.TemporaryDirectory(prefix="sma-oasdiff-", ignore_cleanup_errors=True) as folder:
+        paths = [Path(folder, f"{age}{suffix}") for age in ("old", "new")]
+        for path, data in zip(paths, (old, new), strict=True):
+            path.write_bytes(data)
+        return oasdiff.cross_check(paths[0], paths[1], findings, _oasdiff_command())
 
 
 def _surface(path: Path) -> Surface:
@@ -124,16 +141,36 @@ def _read(path: Path) -> bytes:
     return data
 
 
+def _expected(product: Product, version: str) -> dict[str, Any]:
+    """What the child process holds a file against. Everything here comes from the catalog or the request."""
+    return {
+        "identity": product.identity,
+        "name": product.package,
+        "version": version,
+        "title": product.title,
+        "base_urls": product.base_urls,
+        "pins": product.pins(version),
+        "excerpts": [item.sha256 for item in product.excerpts],
+    }
+
+
+def _identities(reply: dict[str, Any]) -> list[ArtifactIdentity]:
+    try:
+        return [ArtifactIdentity.model_validate(item) for item in reply["identities"]]
+    except ValidationError as error:
+        raise DetectError("the name or version of a file cannot be handled") from error
+
+
 def _run(
-    product: Product, source: _Source, old_path: Path, new_path: Path, questions: Sequence[_Question]
+    product: Product, inputs: Sequence[dict[str, Any]], questions: Sequence[_Question]
 ) -> dict[str, Any]:
     # A killed child may hold files open for a moment, and that must not hide the real error.
     with tempfile.TemporaryDirectory(prefix="sma-detect-", ignore_cleanup_errors=True) as work_dir:
         return run_job(
             {
-                "kind": source.surface,
-                "old": {"path": str(old_path.resolve()), "sha256": source.old_sha},
-                "new": {"path": str(new_path.resolve()), "sha256": source.new_sha},
+                "kind": product.surface,
+                "old": inputs[0],
+                "new": inputs[1],
                 "import_name": product.import_name,
                 "probes": questions,
                 "work_dir": work_dir,

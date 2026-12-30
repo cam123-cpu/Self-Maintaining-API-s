@@ -38,6 +38,14 @@ OLD_SPEC, NEW_SPEC = sha("sample: AcmePay spec 2026-01-15"), sha("sample: AcmePa
 OLD_SDK, NEW_SDK = sha("sample: acmepay-4.2.0.tgz"), sha("sample: acmepay-5.0.0.tgz")
 
 
+def identities(method: str, name: str, *sides: tuple[str, str]) -> list[c.ArtifactIdentity]:
+    return [c.ArtifactIdentity(method=method, name=name, version=v, sha256=digest) for v, digest in sides]
+
+
+API_IDENTITIES = identities("openapi_info", "AcmePay API", (OLD, OLD_SPEC), (NEW, NEW_SPEC))
+SDK_IDENTITIES = identities("npm_package_json", "acmepay", ("4.2.0", OLD_SDK), ("5.0.0", NEW_SDK))
+
+
 def quote(target: str, text: str) -> c.Replacement:
     return c.Replacement(target=target, basis="provider_quote", quote=text, source_url=GUIDE)
 
@@ -67,8 +75,8 @@ def spec_change(release_id: str, kind: str, method: str | None, path: str | None
 
 
 def make_api_release() -> tuple[c.Release, dict[str, c.ChangeSpec]]:
-    ident = ("acmepay", "acmepay-api", "openapi", OLD, NEW, OLD_SPEC, NEW_SPEC)
-    rid = c.compute_release_id(*ident)
+    ident = ("acmepay", "acmepay-api", "openapi")
+    rid = c.compute_release_id(*ident, *API_IDENTITIES)
     changes = {
         "source": spec_change(
             rid,
@@ -178,6 +186,8 @@ def make_api_release() -> tuple[c.Release, dict[str, c.ChangeSpec]]:
         to_version=NEW,
         from_sha=OLD_SPEC,
         to_sha=NEW_SPEC,
+        from_identity=API_IDENTITIES[0],
+        to_identity=API_IDENTITIES[1],
         base_urls=(HOST,),
         effective_at=datetime(2026, 10, 1, tzinfo=UTC),
         crosscheck_notes=("oasdiff not available",),
@@ -187,8 +197,8 @@ def make_api_release() -> tuple[c.Release, dict[str, c.ChangeSpec]]:
 
 
 def make_sdk_release() -> tuple[c.Release, dict[str, c.ChangeSpec]]:
-    ident = ("acmepay", "acmepay", "ts_sdk", "4.2.0", "5.0.0", OLD_SDK, NEW_SDK)
-    rid = c.compute_release_id(*ident)
+    ident = ("acmepay", "acmepay", "ts_sdk")
+    rid = c.compute_release_id(*ident, *SDK_IDENTITIES)
 
     def change(kind: str, name: str, before: str, after: str, transform) -> c.ChangeSpec:
         member = name.split(".")[-1]
@@ -249,6 +259,8 @@ def make_sdk_release() -> tuple[c.Release, dict[str, c.ChangeSpec]]:
         to_version="5.0.0",
         from_sha=OLD_SDK,
         to_sha=NEW_SDK,
+        from_identity=SDK_IDENTITIES[0],
+        to_identity=SDK_IDENTITIES[1],
         changes=tuple(changes.values()),
     )
     return release, changes
@@ -1175,9 +1187,25 @@ def build_samples() -> dict[str, c.Contract]:
         "release_list_response.items": c.ReleaseListResponse(
             releases=(api_summary, release_summary(SDK_RELEASE, 2)), detections=(failed,)
         ),
+        "release_list_response.outdated": c.ReleaseListResponse(
+            releases=(api_summary,),
+            outdated=(
+                c.OutdatedRelease(
+                    id="rel_" + "0" * 16,
+                    provider="acmepay",
+                    package="acmepay-api",
+                    from_version=OLD,
+                    to_version=NEW,
+                    created_at=at(-60),
+                    compared_again=False,
+                ),
+            ),
+        ),
         "release_list_response.empty": c.ReleaseListResponse(releases=()),
         "release_detail.acmepay": c.ReleaseDetail(
             summary=api_summary,
+            from_identity=RELEASE.from_identity,
+            to_identity=RELEASE.to_identity,
             crosscheck_notes=RELEASE.crosscheck_notes,
             changes=tuple(change_view(key) for key in CHANGES),
         ),

@@ -13,7 +13,7 @@
     "allow_publish": false
   },
   "release": {
-    "id": "rel_e69584b03bb9f04c",
+    "id": "rel_b1f20dbc824d7c7d",
     "provider": "acmepay",
     "package": "acmepay-api",
     "surface": "openapi",
@@ -21,6 +21,18 @@
     "to_version": "2026-10-01",
     "from_sha": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565",
     "to_sha": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175",
+    "from_identity": {
+      "method": "openapi_info",
+      "name": "AcmePay API",
+      "version": "2026-01-15",
+      "sha256": "d28392de81ece27999fd19feb13e294f9f4e9f9df1c18f29a3d2bf23bcc02565"
+    },
+    "to_identity": {
+      "method": "openapi_info",
+      "name": "AcmePay API",
+      "version": "2026-10-01",
+      "sha256": "69a7de1d68a13838a5ea063068cb67e08edf0c3c7ec5267bba55aec4311e2175"
+    },
     "base_urls": [
       "https://api.acmepay.example/v1"
     ],
@@ -30,7 +42,7 @@
     ],
     "changes": [
       {
-        "release_id": "rel_e69584b03bb9f04c",
+        "release_id": "rel_b1f20dbc824d7c7d",
         "surface": "openapi",
         "kind": "request.field_renamed",
         "location": {
@@ -74,11 +86,11 @@
             "url": null
           }
         ],
-        "id": "chg_1bb73852dac4f98d",
-        "fingerprint": "080e4b898e9f8940862ccbf34d21491074de048e0ce6342d7269215c5da5ca02"
+        "id": "chg_417a7d773668d782",
+        "fingerprint": "2262815243358d18bda976eefb1e94bf4e6dcaed3f579d5c8d115a32f27a1224"
       },
       {
-        "release_id": "rel_e69584b03bb9f04c",
+        "release_id": "rel_b1f20dbc824d7c7d",
         "surface": "openapi",
         "kind": "response.field_renamed_or_moved",
         "location": {
@@ -126,11 +138,11 @@
             "url": null
           }
         ],
-        "id": "chg_231aef9cba5d56b3",
-        "fingerprint": "30a935282a1dd0a6bf94a4ed50218a857ae0b37e8bff44ac1f5d9963b0621e7d"
+        "id": "chg_5ac6a00821b6e1cf",
+        "fingerprint": "7a49c1e7b149cc4f1df718fd3281d1b4b54db56d0fca419d6fa2ba38baeaf9d2"
       },
       {
-        "release_id": "rel_e69584b03bb9f04c",
+        "release_id": "rel_b1f20dbc824d7c7d",
         "surface": "openapi",
         "kind": "server.changed",
         "location": {
@@ -176,11 +188,11 @@
             "url": null
           }
         ],
-        "id": "chg_d724e4157d41bf40",
-        "fingerprint": "38cd16d0814f4c96063af6a705853e8198f9f2492dbb4982a9fd6a19386c75db"
+        "id": "chg_48df7f3ba58d8a9e",
+        "fingerprint": "96cd4ee5e6c6afa02d96a43ced50708fdd86c3ba22d9435bf5572aeed81893ed"
       },
       {
-        "release_id": "rel_e69584b03bb9f04c",
+        "release_id": "rel_b1f20dbc824d7c7d",
         "surface": "openapi",
         "kind": "request.field_removed",
         "location": {
@@ -218,11 +230,11 @@
             "url": null
           }
         ],
-        "id": "chg_f2262e7485f7a541",
-        "fingerprint": "c7552430a2ff7eefc6c69c184a3261b1ab48617ef18ce8a8ed346f03a0d8ee53"
+        "id": "chg_c2e33d781c4f0a6c",
+        "fingerprint": "96bd5cb83edecbb189779d89ba28555260be35ccab81190181a5c0192135f65a"
       },
       {
-        "release_id": "rel_e69584b03bb9f04c",
+        "release_id": "rel_b1f20dbc824d7c7d",
         "surface": "openapi",
         "kind": "response.field_renamed_or_moved",
         "location": {
@@ -269,11 +281,11 @@
             "url": null
           }
         ],
-        "id": "chg_01c7d867b07a962a",
-        "fingerprint": "62773ff7a793fbb443d2bdf6b5922b7ce07e936dbb76412b4a0f35921e658311"
+        "id": "chg_3f8f293d60e72222",
+        "fingerprint": "f89e9d447cebaec18ddf60b20166eccf77719f1b01dc5c0cef25d11baa518828"
       },
       {
-        "release_id": "rel_e69584b03bb9f04c",
+        "release_id": "rel_b1f20dbc824d7c7d",
         "surface": "openapi",
         "kind": "response.field_removed",
         "location": {
@@ -306,11 +318,11 @@
             "url": null
           }
         ],
-        "id": "chg_b6413ac66ea16c81",
-        "fingerprint": "a176a4ecea22afca9ddf96d83b8011679fc1130febaa0f19cefc0ad8e0a67095"
+        "id": "chg_2ec8d2832c97d467",
+        "fingerprint": "284faa653aa371ee3cfb1cb61d407710cd3ecc29ba0f71cd3a6b0b93e6132b06"
       },
       {
-        "release_id": "rel_e69584b03bb9f04c",
+        "release_id": "rel_b1f20dbc824d7c7d",
         "surface": "openapi",
         "kind": "request.field_required",
         "location": {
@@ -343,11 +355,11 @@
             "url": null
           }
         ],
-        "id": "chg_1273750213ce45c9",
-        "fingerprint": "511e71a0b6fee34a09a719c74b392106b0f8cba1234a16b4e790a052fa8fdd3f"
+        "id": "chg_38bd0bebf96c94d1",
+        "fingerprint": "510f8426ee38570383b966bf9a840d11a2d9ff7e7d2d5348288b6cc5f16a4757"
       },
       {
-        "release_id": "rel_e69584b03bb9f04c",
+        "release_id": "rel_b1f20dbc824d7c7d",
         "surface": "openapi",
         "kind": "behavior.changed",
         "location": {
@@ -373,43 +385,43 @@
             "url": "https://docs.acmepay.example/changelog/2026-10-01"
           }
         ],
-        "id": "chg_77370a2938a3bc9e",
-        "fingerprint": "69bb30a8adac73a72d16f6234ad2bb6e6952e363d6faf221b2bc4a40796e2131"
+        "id": "chg_e64afacab1281c0a",
+        "fingerprint": "cee0e85ceaf2b33e395c518befa71113f153cbd65053d16341c0bd15bd3036ad"
       }
     ]
   },
   "approvals": [
     {
-      "change_id": "chg_1bb73852dac4f98d",
-      "fingerprint": "080e4b898e9f8940862ccbf34d21491074de048e0ce6342d7269215c5da5ca02",
+      "change_id": "chg_417a7d773668d782",
+      "fingerprint": "2262815243358d18bda976eefb1e94bf4e6dcaed3f579d5c8d115a32f27a1224",
       "decision": "approve",
       "replacement_confirmed": false,
       "decided_at": "2026-12-28T14:30:00Z"
     },
     {
-      "change_id": "chg_231aef9cba5d56b3",
-      "fingerprint": "30a935282a1dd0a6bf94a4ed50218a857ae0b37e8bff44ac1f5d9963b0621e7d",
+      "change_id": "chg_5ac6a00821b6e1cf",
+      "fingerprint": "7a49c1e7b149cc4f1df718fd3281d1b4b54db56d0fca419d6fa2ba38baeaf9d2",
       "decision": "approve",
       "replacement_confirmed": false,
       "decided_at": "2026-12-28T14:30:00Z"
     },
     {
-      "change_id": "chg_d724e4157d41bf40",
-      "fingerprint": "38cd16d0814f4c96063af6a705853e8198f9f2492dbb4982a9fd6a19386c75db",
+      "change_id": "chg_48df7f3ba58d8a9e",
+      "fingerprint": "96cd4ee5e6c6afa02d96a43ced50708fdd86c3ba22d9435bf5572aeed81893ed",
       "decision": "approve",
       "replacement_confirmed": false,
       "decided_at": "2026-12-28T14:30:00Z"
     },
     {
-      "change_id": "chg_f2262e7485f7a541",
-      "fingerprint": "c7552430a2ff7eefc6c69c184a3261b1ab48617ef18ce8a8ed346f03a0d8ee53",
+      "change_id": "chg_c2e33d781c4f0a6c",
+      "fingerprint": "96bd5cb83edecbb189779d89ba28555260be35ccab81190181a5c0192135f65a",
       "decision": "approve",
       "replacement_confirmed": false,
       "decided_at": "2026-12-28T14:30:00Z"
     },
     {
-      "change_id": "chg_01c7d867b07a962a",
-      "fingerprint": "62773ff7a793fbb443d2bdf6b5922b7ce07e936dbb76412b4a0f35921e658311",
+      "change_id": "chg_3f8f293d60e72222",
+      "fingerprint": "f89e9d447cebaec18ddf60b20166eccf77719f1b01dc5c0cef25d11baa518828",
       "decision": "approve",
       "replacement_confirmed": true,
       "decided_at": "2026-12-28T14:30:00Z"
@@ -447,7 +459,7 @@
   },
   "scan": {
     "snapshot_id": "snap_0de2e7bae013e7d8",
-    "release_id": "rel_e69584b03bb9f04c",
+    "release_id": "rel_b1f20dbc824d7c7d",
     "detected_version": {
       "value": "2026-01-15",
       "source": "http_header",
@@ -457,8 +469,8 @@
       {
         "start_byte": 86,
         "end_byte": 98,
-        "id": "site_8a5713c94a7702f7",
-        "change_id": "chg_d724e4157d41bf40",
+        "id": "site_9af5b2fa3367fd3e",
+        "change_id": "chg_48df7f3ba58d8a9e",
         "language": "python",
         "path": "app/payments.py",
         "line": 4,
@@ -475,8 +487,8 @@
       {
         "start_byte": 191,
         "end_byte": 263,
-        "id": "site_cf0ba61a54fb33d0",
-        "change_id": "chg_1bb73852dac4f98d",
+        "id": "site_dfa5d4b6464f56e2",
+        "change_id": "chg_417a7d773668d782",
         "language": "python",
         "path": "app/payments.py",
         "line": 9,
@@ -493,8 +505,8 @@
       {
         "start_byte": 430,
         "end_byte": 444,
-        "id": "site_5a099d4c24ff9fdd",
-        "change_id": "chg_231aef9cba5d56b3",
+        "id": "site_23872bded1ef2e7b",
+        "change_id": "chg_5ac6a00821b6e1cf",
         "language": "python",
         "path": "app/payments.py",
         "line": 15,
@@ -514,31 +526,31 @@
   },
   "plan": {
     "snapshot_id": "snap_0de2e7bae013e7d8",
-    "release_id": "rel_e69584b03bb9f04c",
+    "release_id": "rel_b1f20dbc824d7c7d",
     "delivery_mode": "pull_request",
     "reason": "Every affected site can be fixed, so the version pin can move too",
     "routes": [
       {
-        "site_id": "site_8a5713c94a7702f7",
+        "site_id": "site_9af5b2fa3367fd3e",
         "route": "codemod",
         "reason": "codemod_ready",
         "detail": "The change is approved and its conditions hold"
       },
       {
-        "site_id": "site_cf0ba61a54fb33d0",
+        "site_id": "site_dfa5d4b6464f56e2",
         "route": "codemod",
         "reason": "codemod_ready",
         "detail": "The change is approved and its conditions hold"
       },
       {
-        "site_id": "site_5a099d4c24ff9fdd",
+        "site_id": "site_23872bded1ef2e7b",
         "route": "codemod",
         "reason": "codemod_ready",
         "detail": "The change is approved and its conditions hold"
       }
     ],
     "pin_moves": [
-      "site_8a5713c94a7702f7"
+      "site_9af5b2fa3367fd3e"
     ],
     "required_upgrade": null
   },
@@ -549,7 +561,7 @@
       "path": "app/payments.py",
       "file_sha256": "cd67783a1aa13623e6cbb6cf5c23c84e7eaca9e0c6ee2cf57b80eddffad5e02b",
       "replacement_b64": "IjIwMjYtMTAtMDEi",
-      "site_id": "site_8a5713c94a7702f7",
+      "site_id": "site_9af5b2fa3367fd3e",
       "author": "codemod"
     },
     {
@@ -558,7 +570,7 @@
       "path": "app/payments.py",
       "file_sha256": "cd67783a1aa13623e6cbb6cf5c23c84e7eaca9e0c6ee2cf57b80eddffad5e02b",
       "replacement_b64": "InBheW1lbnRfbWV0aG9kIg==",
-      "site_id": "site_cf0ba61a54fb33d0",
+      "site_id": "site_dfa5d4b6464f56e2",
       "author": "codemod"
     },
     {
@@ -567,7 +579,7 @@
       "path": "app/payments.py",
       "file_sha256": "cd67783a1aa13623e6cbb6cf5c23c84e7eaca9e0c6ee2cf57b80eddffad5e02b",
       "replacement_b64": "WyJjaGFyZ2VzIl1bImZlZSJd",
-      "site_id": "site_5a099d4c24ff9fdd",
+      "site_id": "site_23872bded1ef2e7b",
       "author": "codemod"
     }
   ],
@@ -682,17 +694,17 @@
     ],
     "sites": [
       {
-        "site_id": "site_8a5713c94a7702f7",
+        "site_id": "site_9af5b2fa3367fd3e",
         "contract": "passed",
         "executed": true
       },
       {
-        "site_id": "site_cf0ba61a54fb33d0",
+        "site_id": "site_dfa5d4b6464f56e2",
         "contract": "passed",
         "executed": true
       },
       {
-        "site_id": "site_5a099d4c24ff9fdd",
+        "site_id": "site_23872bded1ef2e7b",
         "contract": "passed",
         "executed": true
       }

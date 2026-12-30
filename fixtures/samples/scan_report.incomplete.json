@@ -1,13 +1,13 @@
 {
   "snapshot_id": "snap_24c961292e8af167",
-  "release_id": "rel_e69584b03bb9f04c",
+  "release_id": "rel_b1f20dbc824d7c7d",
   "detected_version": null,
   "sites": [
     {
       "start_byte": 169,
       "end_byte": 190,
-      "id": "site_378456a4eb064c4a",
-      "change_id": "chg_b6413ac66ea16c81",
+      "id": "site_b5d798e646bc8165",
+      "change_id": "chg_2ec8d2832c97d467",
       "language": "python",
       "path": "reports/daily.py",
       "line": 8,
@@ -24,8 +24,8 @@
     {
       "start_byte": 225,
       "end_byte": 293,
-      "id": "site_101d90681e6a2f69",
-      "change_id": "chg_1273750213ce45c9",
+      "id": "site_2d12be811a24d99c",
+      "change_id": "chg_38bd0bebf96c94d1",
       "language": "python",
       "path": "reports/daily.py",
       "line": 12,
@@ -42,8 +42,8 @@
     {
       "start_byte": 333,
       "end_byte": 425,
-      "id": "site_db71576c64a0d6a3",
-      "change_id": "chg_f2262e7485f7a541",
+      "id": "site_ba5f4e37b47e9224",
+      "change_id": "chg_c2e33d781c4f0a6c",
       "language": "python",
       "path": "reports/daily.py",
       "line": 16,

@@ -107,17 +107,17 @@
   ],
   "sites": [
     {
-      "site_id": "site_8a5713c94a7702f7",
+      "site_id": "site_9af5b2fa3367fd3e",
       "contract": "passed",
       "executed": true
     },
     {
-      "site_id": "site_cf0ba61a54fb33d0",
+      "site_id": "site_dfa5d4b6464f56e2",
       "contract": "passed",
       "executed": true
     },
     {
-      "site_id": "site_5a099d4c24ff9fdd",
+      "site_id": "site_23872bded1ef2e7b",
       "contract": "passed",
       "executed": true
     }

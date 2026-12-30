@@ -1,6 +1,6 @@
 # Stand-in for tests, not Stripe's file. It holds one operation, reduced to the fields that changed.
 openapi: 3.0.0
-info: { title: Stripe API excerpt, version: "2025-03-31.basil" }
+info: { title: Stripe API, version: "2025-03-31.basil" }
 servers:
   - url: https://api.stripe.com/v1
 paths:

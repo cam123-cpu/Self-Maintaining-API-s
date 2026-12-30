@@ -40,6 +40,7 @@ from sma.contracts import (
     StatusResponse,
 )
 from sma.db import Database, NotFound, QueueFull, RunActive, StaleFingerprint, now
+from sma.errors import ReleaseOutdated
 from sma.pipeline import Worker
 
 ACTOR = "dashboard"
@@ -97,6 +98,10 @@ def _add_error_handlers(app: FastAPI) -> None:
     async def not_found(_: Request, error: NotFound) -> JSONResponse:
         return _error(404, "not_found", "There is nothing with this ID")
 
+    @app.exception_handler(ReleaseOutdated)
+    async def outdated(_: Request, error: ReleaseOutdated) -> JSONResponse:
+        return _error(409, error.code, str(error))
+
     @app.exception_handler(RequestValidationError)
     async def invalid(_: Request, error: RequestValidationError) -> JSONResponse:
         # Name the field, not the value: the value came from outside.
@@ -121,8 +126,13 @@ def _add_routes(app: FastAPI, db: Database, settings: Settings, worker: Worker, 
 
     @app.get("/api/releases")
     def releases() -> ReleaseListResponse:
-        items = [views.release_summary(db, release, created) for release, created in db.releases()]
-        return ReleaseListResponse(releases=tuple(items), detections=tuple(db.detections()))
+        usable, outdated = db.saved_releases()
+        items = [views.release_summary(db, release, created) for release, created in usable]
+        return ReleaseListResponse(
+            releases=tuple(items),
+            detections=tuple(db.detections()),
+            outdated=tuple(outdated),
+        )
 
     @app.get("/api/releases/{release_id}")
     def release(release_id: str) -> ReleaseDetail:
