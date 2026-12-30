@@ -76,9 +76,12 @@ class DetectModule(Protocol):
     ) -> Release:
         """Diff two local files (spec, wheel or npm tarball) and merge the provider's reviewed pack.
 
+        Before anything is compared, each file has to prove that it is this package in this version. The proof
+        is in `Release.from_identity` and `to_identity`. After a failure nothing is saved.
         Puts both files in the artifact store; `from_sha` and `to_sha` are their hashes. A missing oasdiff is
         a note in `crosscheck_notes`, never a failure. Anything not covered is a change of kind `unknown`.
-        Raises UnknownProvider, InvalidSpec, InputLimitExceeded, ReferenceRefused, DetectError.
+        Raises UnknownProvider, ArtifactIdentityError, InvalidSpec, InputLimitExceeded, ReferenceRefused,
+        DetectError.
         """
         ...
 

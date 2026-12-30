@@ -44,7 +44,7 @@ from sma.contracts import (
     compute_change_key,
     decide_outcome,
 )
-from sma.db import Database, RunRecord
+from sma.db import Database, RunRecord, read_release
 from sma.errors import BaseBranchMoved, KillSwitchEngaged, RateLimited, RunCancelled, SmaError
 from sma.interfaces import (
     DetectModule,
@@ -212,7 +212,7 @@ class RunState:
 
 def load_state(db: Database, record: RunRecord) -> RunState:
     """Everything the finished stages of a run saved."""
-    release = Release.model_validate_json(artifacts().get(record.release_artifact))
+    release = read_release(record.release_artifact)
     state = RunState(record.summary.id, record.repo, release)
     for name, stage in db.stages(record.summary.id).items():
         if stage.artifact_sha256 is not None and stage.status in ("finished", "skipped"):

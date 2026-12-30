@@ -3,6 +3,8 @@
 import ctypes
 import sys
 
+MAX_INPUT_BYTES = 60_000_000  # one spec, wheel or npm tarball, as it is on disk
+
 
 def limit_memory(max_bytes: int) -> bool:
     """False when the operating system refuses; the caller still has its time limit."""

@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { loadSample } from "../../api/samples.ts";
 import type { ReleaseListResponse, RunListResponse } from "../../api/types.ts";
 import { testApp } from "../../app/test-app.tsx";
 
@@ -13,8 +14,8 @@ describe("overview", () => {
     open("/");
     const rows = await rowsOf("Changes waiting for your decision");
     expect(rows.map((row) => within(row).getByRole("link").getAttribute("href"))).toEqual([
-      "/changes/rel_a1b298da1b096ecb/chg_f91f39c0c22f80bc",
-      "/changes/rel_a1b298da1b096ecb/chg_0a93ff46f415d7fe",
+      "/changes/rel_50baac4378ec755a/chg_a4620563c969baac",
+      "/changes/rel_50baac4378ec755a/chg_14f44069458c8f79",
     ]);
     expect(rows[0]?.textContent).toContain("acmepay 4.2.0 to 5.0.0");
   });
@@ -27,6 +28,40 @@ describe("overview", () => {
     });
     open("/");
     expect(await screen.findByRole("link", { name: "7 more changes to decide" })).toBeTruthy();
+  });
+
+  it("does not call saved releases that must be compared again nothing", async () => {
+    open("/", "outdated");
+    expect(await screen.findByText("No release can be used yet")).toBeTruthy();
+    expect(screen.getByText(/^1 saved release must be compared again before you can use it/)).toBeTruthy();
+    expect(screen.queryByText("No release has been read yet")).toBeNull();
+  });
+
+  it.each([true, false])("names releases to compare again next to usable ones (changes wait: %s)", async (wait) => {
+    intercept("GET /releases", (reply) => {
+      const body = reply.body as ReleaseListResponse;
+      const old = { ...body.releases[0]!, id: "rel_0000000000000000" };
+      const { id, provider, package: name, from_version, to_version, created_at } = old;
+      const item = { id, provider, package: name, from_version, to_version, created_at, compared_again: false };
+      const releases = wait ? body.releases : body.releases.map((release) => ({ ...release, awaiting_decision: 0 }));
+      const done = { ...item, id: "rel_0000000000000002", compared_again: true };
+      const outdated = [item, { ...item, id: "rel_0000000000000001" }, done];
+      return { ...reply, body: { ...body, releases, outdated } satisfies ReleaseListResponse };
+    });
+    open("/");
+    expect(await screen.findByText(/^2 saved releases must be compared again before you can use them/)).toBeTruthy();
+    expect(screen.queryByText("Nothing waits for you") === null).toBe(wait);
+  });
+
+  it("does not ask again once the versions were compared again", async () => {
+    intercept("GET /releases", (reply) => {
+      const outdated = loadSample<ReleaseListResponse>("release_list_response.outdated").outdated;
+      const body = reply.body as ReleaseListResponse;
+      return { ...reply, body: { ...body, outdated: outdated.map((item) => ({ ...item, compared_again: true })) } };
+    });
+    open("/");
+    expect((await rowsOf("Changes waiting for your decision")).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/must be compared again/)).toBeNull();
   });
 
   it("puts the active run first and shows the rest on request", async () => {

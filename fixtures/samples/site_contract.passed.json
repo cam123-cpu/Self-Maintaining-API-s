@@ -1,5 +1,5 @@
 {
-  "site_id": "site_cf0ba61a54fb33d0",
+  "site_id": "site_dfa5d4b6464f56e2",
   "status": "passed",
   "detail": "POST /payments accepts amount and payment_method"
 }

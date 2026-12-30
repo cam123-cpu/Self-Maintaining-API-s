@@ -12,6 +12,7 @@ from sma import fix, scan
 from sma.contracts import (
     Abstention,
     Approval,
+    ArtifactIdentity,
     CallSite,
     ChangeBody,
     ChangeLocation,
@@ -63,8 +64,14 @@ def release(
 ) -> Release:
     """`changes` are ChangeBody fields; the ones every change needs have defaults."""
     old_sha, new_sha = artifacts().put(old), artifacts().put(new)
-    ident = ("acmepay", package, surface, *versions, old_sha, new_sha)
-    release_id = compute_release_id(*ident)
+    methods = {"openapi": "openapi_info", "python_sdk": "wheel_metadata", "ts_sdk": "npm_package_json"}
+    before, after = (
+        ArtifactIdentity.model_validate(
+            {"method": methods[surface], "name": package, "version": version, "sha256": sha}
+        )
+        for version, sha in zip(versions, (old_sha, new_sha), strict=True)
+    )
+    release_id = compute_release_id("acmepay", package, surface, before, after)
     if base_urls is None:
         base_urls = (API,) if surface == "openapi" else ()
     return Release(
@@ -76,6 +83,8 @@ def release(
         to_version=versions[1],
         from_sha=old_sha,
         to_sha=new_sha,
+        from_identity=before,
+        to_identity=after,
         base_urls=base_urls,
         changes=tuple(_change(release_id, surface, old_sha, fields) for fields in changes),
     )

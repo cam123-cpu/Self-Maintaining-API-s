@@ -15,7 +15,13 @@ DEFAULT_TIMEOUT_S = 180
 DEFAULT_MAX_MEMORY = 1_500_000_000
 _ERRORS: dict[str, type[DetectError]] = {
     kind.code: kind
-    for kind in (errors.InvalidSpec, errors.InputLimitExceeded, errors.ReferenceRefused, DetectError)
+    for kind in (
+        errors.ArtifactIdentityError,
+        errors.InvalidSpec,
+        errors.InputLimitExceeded,
+        errors.ReferenceRefused,
+        DetectError,
+    )
 }
 
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { api } from "../../api/client.ts";
-import type { Detection, ReleaseListResponse, ReleaseSummary } from "../../api/types.ts";
+import type { Detection, OutdatedRelease, ReleaseListResponse, ReleaseSummary } from "../../api/types.ts";
 import { useResource } from "../../api/use-resource.ts";
 import { paths } from "../../app/paths.ts";
 import {
@@ -50,8 +50,17 @@ const DETECTION_COLUMNS: readonly Column<Detection>[] = [
   { header: "Started", cell: (item) => formatTime(item.created_at) },
 ];
 
+const OUTDATED_COLUMNS: readonly Column<OutdatedRelease>[] = [
+  { header: "Release", cell: (release) => <ReleaseName release={release} /> },
+  { header: "Provider", cell: (release) => <ExternalText text={release.provider} /> },
+  { header: "Compared", cell: (release) => formatTime(release.created_at) },
+];
+
 const isReading = ({ detections }: ReleaseListResponse) =>
   detections.some((item) => item.status === "queued" || item.status === "running");
+
+/** Releases without a proof of their files, except where a newer comparison has taken their place. */
+const toCompareAgain = ({ outdated }: ReleaseListResponse) => outdated.filter((release) => !release.compared_again);
 
 export function ReleaseList() {
   const releases = useResource("releases", api.listReleases, isReading);
@@ -61,7 +70,11 @@ export function ReleaseList() {
         {(data) => (
           <>
             <Section title="Releases">
-              {data.releases.length === 0 ? (
+              {data.releases.length === 0 && toCompareAgain(data).length > 0 ? (
+                <Empty title="No release can be used yet">
+                  The ones you have must be compared again. They are listed below.
+                </Empty>
+              ) : data.releases.length === 0 ? (
                 <Empty title="No release has been read yet">
                   Compare two versions below, or run <code>python -m sma demo</code> to see the sample provider.
                 </Empty>
@@ -79,12 +92,32 @@ export function ReleaseList() {
                 />
               </Section>
             )}
+            {toCompareAgain(data).length > 0 && (
+              <Section
+                title="To compare again"
+                intro={
+                  <>
+                    These releases were saved before we checked which package and version each file is, so they
+                    cannot be opened, approved or run. Compare the same versions again below, then decide again. If
+                    you gave the files yourself, use <code>python -m sma detect</code> with <code>--old</code> and{" "}
+                    <code>--new</code>. A release leaves this list when that is done. Nothing is deleted.
+                  </>
+                }
+              >
+                <Table
+                  caption="Releases to compare again"
+                  columns={OUTDATED_COLUMNS}
+                  rows={toCompareAgain(data)}
+                  rowKey={(release) => release.id}
+                />
+              </Section>
+            )}
           </>
         )}
       </ResourceView>
       <Section
         title="Compare two versions"
-        intro="Only providers and versions in our catalog can be compared. The files are downloaded once and kept."
+        intro="Only providers and versions in our catalog can be compared. The files are downloaded once and kept. Each must be the right package and version, or nothing is compared."
       >
         <DetectForm onStarted={releases.reload} />
       </Section>
@@ -122,14 +155,20 @@ function DetectionStatus({ detection }: { readonly detection: Detection }) {
       </Badge>
     );
   }
+  const unidentified = detection.error.code === "artifact_identity";
   return (
     <>
       <Badge tone="bad" shape="cross">
-        Failed
+        {unidentified ? "Failed: file not identified" : "Failed"}
       </Badge>
       <p>
         <ExternalText text={detection.error.message} />
       </p>
+      {unidentified && (
+        <p>
+          Nothing was compared and no release was saved. We compare only files that show they are the requested package and version.
+        </p>
+      )}
     </>
   );
 }

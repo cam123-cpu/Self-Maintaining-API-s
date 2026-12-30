@@ -48,7 +48,11 @@ def make_change(release_id: str, old: str, new: str | None, *, inferred: bool = 
 
 def make_release(*, inferred: bool = False, provider: str = "acmepay", to_version: str = "2.0") -> c.Release:
     shas = (artifacts().put(b"old"), artifacts().put(b"new"))
-    release_id = c.compute_release_id(provider, "acmepay", "python_sdk", "1.0", to_version, *shas)
+    identities = [
+        c.ArtifactIdentity(method="wheel_metadata", name="acmepay", version=version, sha256=sha)
+        for version, sha in zip(("1.0", to_version), shas, strict=True)
+    ]
+    release_id = c.compute_release_id(provider, "acmepay", "python_sdk", *identities)
     return c.Release(
         id=release_id,
         provider=provider,
@@ -58,6 +62,8 @@ def make_release(*, inferred: bool = False, provider: str = "acmepay", to_versio
         to_version=to_version,
         from_sha=shas[0],
         to_sha=shas[1],
+        from_identity=identities[0],
+        to_identity=identities[1],
         changes=[
             make_change(release_id, "old_name", "new_name", inferred=inferred),
             make_change(release_id, "model_name", None),

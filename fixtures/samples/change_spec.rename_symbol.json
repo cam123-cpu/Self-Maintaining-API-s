@@ -1,5 +1,5 @@
 {
-  "release_id": "rel_a1b298da1b096ecb",
+  "release_id": "rel_50baac4378ec755a",
   "surface": "ts_sdk",
   "kind": "sdk.symbol_removed_or_renamed",
   "location": {
@@ -41,6 +41,6 @@
       "url": "https://docs.acmepay.example/changelog/2026-10-01"
     }
   ],
-  "id": "chg_f91f39c0c22f80bc",
-  "fingerprint": "f8550a9ac3be6fee0100a5a85fd510d3954053650b8a73b05795aa6b70dfc3b6"
+  "id": "chg_a4620563c969baac",
+  "fingerprint": "6328a102d0d03f29a61d894603d04b8976806761c88fcb89133682f6b40984f6"
 }

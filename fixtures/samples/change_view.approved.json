@@ -1,6 +1,6 @@
 {
   "change": {
-    "release_id": "rel_e69584b03bb9f04c",
+    "release_id": "rel_b1f20dbc824d7c7d",
     "surface": "openapi",
     "kind": "request.field_renamed",
     "location": {
@@ -44,14 +44,14 @@
         "url": null
       }
     ],
-    "id": "chg_1bb73852dac4f98d",
-    "fingerprint": "080e4b898e9f8940862ccbf34d21491074de048e0ce6342d7269215c5da5ca02"
+    "id": "chg_417a7d773668d782",
+    "fingerprint": "2262815243358d18bda976eefb1e94bf4e6dcaed3f579d5c8d115a32f27a1224"
   },
   "title": "source is now payment_method when creating a payment",
   "fixability": "codemod",
   "approval": {
-    "change_id": "chg_1bb73852dac4f98d",
-    "fingerprint": "080e4b898e9f8940862ccbf34d21491074de048e0ce6342d7269215c5da5ca02",
+    "change_id": "chg_417a7d773668d782",
+    "fingerprint": "2262815243358d18bda976eefb1e94bf4e6dcaed3f579d5c8d115a32f27a1224",
     "decision": "approve",
     "replacement_confirmed": false,
     "decided_at": "2026-12-28T14:30:00Z"

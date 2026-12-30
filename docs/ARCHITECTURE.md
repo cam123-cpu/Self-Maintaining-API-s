@@ -65,6 +65,7 @@ Shared behaviour: each stage takes and returns a Pydantic model saved as a JSON 
 
 - **Input:** provider ID, from-version, to-version, and two spec files or two SDK wheels. Sources are a fixed provider catalog or files given on the command line. There is no free-form URL field.
 - **Output:** `Release` with `ChangeSpec[]`.
+- **Identity first:** both files must prove which package and version they are before anything is compared. See section 16, "Artifact identity".
 - **OpenAPI:**
   1. Check size and depth limits. Refuse remote and `file:` references.
   2. Run the pinned oasdiff binary: `changelog -f json --allow-external-refs=false --stability-level draft`. Never use `breaking`; it hides removals that break customers.
@@ -247,6 +248,7 @@ ChangeSpec    id, fingerprint, release_id, surface(openapi|python_sdk|ts_sdk), k
               basis(diff|reviewed_pack|prose), replacement{target,basis,quote,source_url}|null,
               transform|null, works_on(both|new_only), evidence[]
 Release       id, provider, package, from_version, to_version, from_sha, to_sha,
+              from_identity, to_identity {method,name,version,sha256},
               effective_at, crosscheck_notes[], changes[]
 Snapshot      id, repo_id, base_ref, base_sha|null, files[{path,size,mode,sha256}], skipped[]
 CallSite      id, change_id, language, path, start_byte, end_byte, line, target,
@@ -292,7 +294,7 @@ JSON under `/api`, served by FastAPI on `127.0.0.1` only. The frontend polls onc
 | `GET /api/evals` | Latest benchmark results |
 | `POST /api/kill-switch` | Stop all runs and deliveries |
 
-- Errors are `{ "error": { "code", "message" } }`. A stale fingerprint returns 409.
+- Errors are `{ "error": { "code", "message" } }`. A stale fingerprint returns 409. So does a release saved before artifacts proved their identity (`release_outdated`); the release list has these under `outdated`, with `compared_again` once a usable release has the same package, surface and versions.
 - Registering a repository, setting `allow_publish` and enabling test execution are **command line only**, so a web page can never add a path or widen permissions.
 - The server refuses a non-loopback address. It checks `Host` and `Origin`, and every write needs an `X-SMA-Client` header. v1 has no login because it has one local user. It must not be exposed.
 
@@ -540,3 +542,23 @@ Measured on the development machine, 2026-12-28. Windows Smart App Control block
 3. Only `llm`, `publish`, `pipeline`, `api` and `__main__` read `config`.
 4. `verify.labels` calls `contracts.ceiling_label`; it never reimplements it.
 5. Pins are judged per repository in v1, which abstains more than the per-workspace rule in 4.4.
+
+### Artifact identity, 2026-12-29
+
+`detect/identity.py` runs in the child process of 4.1, on both files, before the diff. A name or version that is missing, repeated, unreadable or different stops detection with `artifact_identity`. A file that cannot be opened at all stops it with `invalid_spec`, and one over a limit with `input_limit_exceeded`. The message says which of the two files it is. There is no warning and no way around it, also not with `--old` and `--new`, and nothing is saved.
+
+| Artifact | What must be right |
+|---|---|
+| Wheel | One top-level `*.dist-info` folder, named after the package and version, and none inside `*.data`. Its `METADATA` has one `Name` (compared as PEP 503 says) and one `Version`. No code in `*.data` that pip would put over the package |
+| npm tarball | One `package.json` in the root folder, with one `name` and one `version`, both text |
+| OpenAPI | `info.title` as in the catalog and `info.version`. If the file lists servers, each is a base URL in the catalog. No YAML merge (`<<`) in the root, in `info` or in a server |
+| GitHub's OpenAPI | The SHA-256 is in the catalog for that version, because every file says `info.version: 1.1.4`. Both are complete files or both are our excerpts |
+
+1. Versions are compared as exact text: `1.0` is not `1.0.0`.
+2. `Product.identity` in `detect/catalog.py` says which way applies: `declared` or `pinned`.
+3. `Release.from_identity` and `to_identity` keep the result. The release ID covers them, and every change fingerprint covers the release ID. The contract also requires that the proved name is the release's package, except for an API title.
+4. Releases saved earlier have no identity. They stay in the database, but cannot be opened, approved or run. Detect them again. **Runs that used one are listed but cannot be opened, also finished ones,** because their report is built from the release. The message says where a patch would be: `runs/<run>/` in the data folder.
+5. Servers must match exactly, apart from letter case, port 443 and one final slash. An address with `?`, `#` or white space never matches. The scan puts the paths of the file behind the catalog's base URL, so another base would find nothing and look like a clean result. Stripe's own file has the server `https://api.stripe.com/` and paths that start with `/v1`, while our catalog and pack use `https://api.stripe.com/v1`. **It is therefore refused.** Bringing the two in line is not enough: with the server accepted, `2025-02-24.acacia` against `2025-03-31.basil` stops at the limit of 20,000 differences. Our tests use small stand-ins for these files.
+6. **Two programs must not read one file differently.** `detect/tarball.py` reads npm tarballs block by block and refuses what `tarfile` and npm disagree about, such as data after the end or a header with a wrong checksum. It also refuses a path with a colon or a Windows root (`//?/`) below the first folder, because npm removes those. A wheel is refused if an entry has two names, a colon, a Windows short name (`ACMEPA~1`), a name that Windows would change, or the same place as another entry. A YAML file is refused if it holds U+0085, U+2028, U+2029, a carriage return alone, or a byte order mark after the start, because readers disagree about these, or if an object is used as text or as a key. Two keys that become one, such as `200` and `'200'`, stop the diff.
+7. oasdiff gets a private copy of the bytes that were checked, never the caller's path.
+8. This is not proof of who published a file. See SECURITY.md, open risk 27.

@@ -18,10 +18,12 @@ interface Waiting {
   readonly rows: readonly Row[];
   readonly total: number;
   readonly releases: number;
+  /** Saved releases that still have to be compared again. Their changes are not counted. */
+  readonly outdated: number;
 }
 
 async function loadWaiting(signal: AbortSignal): Promise<Waiting> {
-  const { releases } = await api.listReleases(signal);
+  const { releases, outdated } = await api.listReleases(signal);
   // Each of these has at least one waiting change, so this many releases always fill the table.
   const open = releases.filter((release) => release.awaiting_decision > 0);
   const details = await Promise.all(open.slice(0, SHOWN).map((release) => api.getRelease(release.id, signal)));
@@ -31,6 +33,7 @@ async function loadWaiting(signal: AbortSignal): Promise<Waiting> {
       .slice(0, SHOWN),
     total: open.reduce((sum, release) => sum + release.awaiting_decision, 0),
     releases: releases.length,
+    outdated: outdated.filter((release) => !release.compared_again).length,
   };
 }
 
@@ -52,7 +55,14 @@ export function WaitingChanges() {
   const waiting = useResource("waiting", loadWaiting);
   return (
     <ResourceView resource={waiting} what="the waiting changes">
-      {({ rows, total, releases }) => {
+      {({ rows, total, releases, outdated }) => {
+        if (releases === 0 && outdated > 0) {
+          return (
+            <Empty title="No release can be used yet">
+              <CompareAgain amount={outdated} />
+            </Empty>
+          );
+        }
         if (releases === 0) {
           return (
             <Empty title="No release has been read yet">
@@ -64,6 +74,7 @@ export function WaitingChanges() {
           return (
             <Empty title="Nothing waits for you">
               Every change that we could fix has a decision. <Link to={paths.changes()}>See all changes</Link>
+              {outdated > 0 && <CompareAgain amount={outdated} />}
             </Empty>
           );
         }
@@ -80,9 +91,19 @@ export function WaitingChanges() {
                 <Link to={paths.changes()}>{count(total - rows.length, "more change")} to decide</Link>
               </p>
             )}
+            {outdated > 0 && <CompareAgain amount={outdated} />}
           </>
         );
       }}
     </ResourceView>
+  );
+}
+
+function CompareAgain({ amount }: { readonly amount: number }) {
+  return (
+    <p>
+      {count(amount, "saved release")} must be compared again before you can use {amount === 1 ? "it" : "them"}.{" "}
+      <Link to={paths.changes()}>See which</Link>
+    </p>
   );
 }

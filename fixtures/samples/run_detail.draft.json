@@ -3,7 +3,7 @@
     "id": "run_b2draftai",
     "repo_id": "repo_snack-shop-ts",
     "repo_name": "snack-shop-ts",
-    "release_id": "rel_e69584b03bb9f04c",
+    "release_id": "rel_b1f20dbc824d7c7d",
     "provider": "acmepay",
     "package": "acmepay-api",
     "from_version": "2026-01-15",
@@ -90,8 +90,8 @@
       "site": {
         "start_byte": 83,
         "end_byte": 95,
-        "id": "site_a16afdf21ce8269b",
-        "change_id": "chg_d724e4157d41bf40",
+        "id": "site_fadd1ffb800ec868",
+        "change_id": "chg_48df7f3ba58d8a9e",
         "language": "typescript",
         "path": "src/checkout.ts",
         "line": 2,
@@ -109,7 +109,7 @@
       "group": "left_alone",
       "author": null,
       "abstention": {
-        "site_id": "site_a16afdf21ce8269b",
+        "site_id": "site_fadd1ffb800ec868",
         "code": "pin_blocked",
         "detail": "The version cannot move while risk_score is still used"
       },
@@ -120,8 +120,8 @@
       "site": {
         "start_byte": 187,
         "end_byte": 313,
-        "id": "site_d010c29e8a484b53",
-        "change_id": "chg_1bb73852dac4f98d",
+        "id": "site_c670a8e3e5a81c35",
+        "change_id": "chg_417a7d773668d782",
         "language": "typescript",
         "path": "src/checkout.ts",
         "line": 5,
@@ -146,8 +146,8 @@
       "site": {
         "start_byte": 448,
         "end_byte": 585,
-        "id": "site_3b31484d534abd2a",
-        "change_id": "chg_f2262e7485f7a541",
+        "id": "site_b354d98ca80d7ce8",
+        "change_id": "chg_c2e33d781c4f0a6c",
         "language": "typescript",
         "path": "src/checkout.ts",
         "line": 14,
@@ -172,8 +172,8 @@
       "site": {
         "start_byte": 785,
         "end_byte": 803,
-        "id": "site_80daac8325636f4b",
-        "change_id": "chg_b6413ac66ea16c81",
+        "id": "site_3e8295863a3b5641",
+        "change_id": "chg_2ec8d2832c97d467",
         "language": "typescript",
         "path": "src/checkout.ts",
         "line": 24,
@@ -191,7 +191,7 @@
       "group": "left_alone",
       "author": null,
       "abstention": {
-        "site_id": "site_80daac8325636f4b",
+        "site_id": "site_3e8295863a3b5641",
         "code": "no_replacement",
         "detail": "The provider removed risk_score and names no replacement"
       },
@@ -309,12 +309,12 @@
     ],
     "sites": [
       {
-        "site_id": "site_d010c29e8a484b53",
+        "site_id": "site_c670a8e3e5a81c35",
         "contract": "passed",
         "executed": true
       },
       {
-        "site_id": "site_3b31484d534abd2a",
+        "site_id": "site_b354d98ca80d7ce8",
         "contract": "passed",
         "executed": true
       }

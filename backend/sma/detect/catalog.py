@@ -1,7 +1,7 @@
 """The fixed list of providers. Nothing outside this list can be fetched or diffed."""
 
 from dataclasses import dataclass
-from typing import Final
+from typing import Final, Literal
 
 from sma.contracts import Surface
 from sma.errors import UnknownProvider
@@ -30,9 +30,18 @@ class Product:
     base_urls: tuple[str, ...] = ()
     import_name: str | None = None  # python_sdk only
     files: tuple[SourceFile, ...] = ()
+    # How a file proves what it is (`detect/identity.py`). "declared": it states its own name and version.
+    # "pinned": it does not, so only files whose SHA-256 is in `files` or `excerpts` are accepted.
+    identity: Literal["declared", "pinned"] = "declared"
+    title: str | None = None  # openapi with a declared identity: `info.title`
+    excerpts: tuple[SourceFile, ...] = ()  # pinned like `files`, but never picked by `file()`
 
     def file(self, version: str) -> SourceFile | None:
         return next((item for item in self.files if item.version == version), None)
+
+    def pins(self, version: str) -> tuple[str, ...]:
+        """The SHA-256 of every file that is known to be this version. An excerpt fits only an excerpt."""
+        return tuple(item.sha256 for item in (*self.files, *self.excerpts) if item.version == version)
 
 
 # Hosts the fetcher may contact. No redirects are followed.
@@ -44,6 +53,7 @@ PRODUCTS: Final[tuple[Product, ...]] = (
         "openapi",
         "acmepay-api",
         base_urls=("https://api.acmepay.example/v1",),
+        title="AcmePay API",
         files=(
             SourceFile(
                 "2026-01-15",
@@ -97,6 +107,7 @@ PRODUCTS: Final[tuple[Product, ...]] = (
         "openapi",
         "github-rest-api",
         base_urls=("https://api.github.com",),
+        identity="pinned",  # every version of the file says `info.version: 1.1.4`
         files=(
             SourceFile(
                 "2022-11-28",
@@ -109,8 +120,20 @@ PRODUCTS: Final[tuple[Product, ...]] = (
                 f"{_GITHUB}2026-03-10.json",
             ),
         ),
+        excerpts=(
+            SourceFile(
+                "2022-11-28",
+                "f268c6494db2af518e62e9112b51b720a415de191276e415a2c317129b7a86c9",
+                fixture="github/2022-11-28.excerpt.json",
+            ),
+            SourceFile(
+                "2026-03-10",
+                "c86d64e3569c8be596ad5f7d7116e87c158433dd029afdc47aa633efaa665c2a",
+                fixture="github/2026-03-10.excerpt.json",
+            ),
+        ),
     ),
-    Product("stripe", "openapi", "stripe-api", base_urls=("https://api.stripe.com/v1",)),
+    Product("stripe", "openapi", "stripe-api", base_urls=("https://api.stripe.com/v1",), title="Stripe API"),
     Product("stripe", "python_sdk", "stripe", import_name="stripe"),
     Product("stripe", "ts_sdk", "stripe"),
     Product("twilio", "python_sdk", "twilio", import_name="twilio"),

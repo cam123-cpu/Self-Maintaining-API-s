@@ -19,6 +19,12 @@ class ArtifactMissing(SmaError):
     code = "artifact_missing"
 
 
+class ReleaseOutdated(SmaError):
+    """A saved release from before artifacts had to prove their identity. Detect it again."""
+
+    code = "release_outdated"
+
+
 # detect
 class DetectError(SmaError):
     """The release cannot be built. A partial diff is never returned."""
@@ -32,6 +38,12 @@ class UnknownProvider(DetectError):
 
 class InvalidSpec(DetectError):
     code = "invalid_spec"
+
+
+class ArtifactIdentityError(DetectError):
+    """A file does not prove that it is the requested package in the requested version."""
+
+    code = "artifact_identity"
 
 
 class InputLimitExceeded(DetectError):

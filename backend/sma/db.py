@@ -3,6 +3,7 @@
 One connection, guarded by a lock, is shared by the web threads and the worker.
 """
 
+import json
 import os
 import secrets
 import sqlite3
@@ -15,6 +16,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from sma.contracts import (
     STAGE_NAMES,
     Approval,
@@ -24,6 +27,7 @@ from sma.contracts import (
     ErrorBody,
     KillSwitchState,
     ModelUsage,
+    OutdatedRelease,
     Release,
     Repo,
     RunOutcome,
@@ -35,7 +39,7 @@ from sma.contracts import (
     canonical_json,
     sha256_hex,
 )
-from sma.errors import ArtifactMissing
+from sma.errors import ArtifactMissing, ReleaseOutdated
 from sma.interfaces import artifacts
 
 SCHEMA_VERSION = 1
@@ -300,11 +304,30 @@ class Database:
         row = self._one("SELECT artifact, created_at FROM release WHERE id = ?", release_id)
         if row is None:
             raise NotFound(release_id)
-        return _load_release(row)
+        return read_release(row["artifact"]), datetime.fromisoformat(row["created_at"])
 
     def releases(self) -> list[tuple[Release, datetime]]:
-        rows = self._all("SELECT artifact, created_at FROM release ORDER BY created_at DESC, id")
-        return [_load_release(row) for row in rows]
+        """The releases that can be used, newest first."""
+        return self.saved_releases()[0]
+
+    def saved_releases(self) -> tuple[list[tuple[Release, datetime]], list[OutdatedRelease]]:
+        """The releases that can be used, and those that have to be detected again."""
+        usable, old_rows = [], []
+        for row in self._all("SELECT * FROM release ORDER BY created_at DESC, id"):
+            try:
+                usable.append((read_release(row["artifact"]), datetime.fromisoformat(row["created_at"])))
+            except ReleaseOutdated:
+                old_rows.append(dict(row))
+        same = ("provider", "package", "surface", "from_version", "to_version")
+        current = {tuple(getattr(release, name) for name in same) for release, _ in usable}
+        outdated = []
+        for fields in old_rows:
+            # The table has no column for the surface, and two surfaces may share all the rest.
+            fields["surface"] = json.loads(artifacts().get(fields.pop("artifact"))).get("surface")
+            again = tuple(fields[name] for name in same) in current
+            del fields["surface"]
+            outdated.append(OutdatedRelease(**fields, compared_again=again))
+        return usable, outdated
 
     def create_detection(
         self, provider: str, from_version: str, to_version: str, status: str = "queued"
@@ -371,10 +394,14 @@ class Database:
             )
 
     def change_release(self, change_id: str) -> Release:
-        """The newest release that holds this change."""
+        """The newest release that holds this change. Raises ReleaseOutdated if only an outdated one does."""
         for release, _ in self.releases():
             if any(change.id == change_id for change in release.changes):
                 return release
+        for row in self._all("SELECT artifact FROM release"):
+            saved = json.loads(artifacts().get(row["artifact"]))
+            if any(change["id"] == change_id for change in saved["changes"]):
+                read_release(row["artifact"])  # raises ReleaseOutdated
         raise NotFound(change_id)
 
     def decide(self, change_id: str, approval: Approval, actor: str) -> None:
@@ -450,6 +477,7 @@ class Database:
             release = db.execute("SELECT artifact FROM release WHERE id = ?", (release_id,)).fetchone()
             if release is None:
                 raise NotFound(release_id)
+            read_release(release["artifact"])  # raises ReleaseOutdated before anything is saved
             try:
                 db.execute(
                     "INSERT INTO run "
@@ -770,9 +798,19 @@ def _delivery_record(row: sqlite3.Row) -> DeliveryRecord:
     )
 
 
-def _load_release(row: sqlite3.Row) -> tuple[Release, datetime]:
-    release = Release.model_validate_json(artifacts().get(row["artifact"]))
-    return release, datetime.fromisoformat(row["created_at"])
+def read_release(artifact: str) -> Release:
+    """A saved release. Raises ReleaseOutdated for one without the identity of its two artifacts."""
+    data = artifacts().get(artifact)
+    try:
+        return Release.model_validate_json(data)
+    except ValidationError:
+        saved = json.loads(data)
+        if isinstance(saved, dict) and not {"from_identity", "to_identity"} & saved.keys():
+            raise ReleaseOutdated(
+                "This release was saved before we checked which package and version its files are. "
+                "Compare the two versions again, then approve the changes again"
+            ) from None
+        raise
 
 
 def _error(row: sqlite3.Row) -> ErrorBody | None:

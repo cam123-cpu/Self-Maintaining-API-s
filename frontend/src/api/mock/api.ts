@@ -6,6 +6,7 @@ import {
   type DecisionRequest,
   type DetectRequest,
   type Detection,
+  type ArtifactIdentity,
   type ErrorBody,
   type EvalResponse,
   type PullRequestView,
@@ -24,8 +25,9 @@ import {
 /**
  * default  samples with one run in progress        empty    a new installation, offline and without a key
  * stopped  the kill switch is on                   error    every call fails
+ * outdated data of an earlier version that has to be compared again, which then failed on a wrong file
  */
-export const SCENARIOS = ["default", "empty", "stopped", "error"] as const;
+export const SCENARIOS = ["default", "empty", "stopped", "error", "outdated"] as const;
 export type Scenario = (typeof SCENARIOS)[number];
 
 export interface Reply {
@@ -39,14 +41,50 @@ const fail = (status: number, code: string, message: string): Reply => ({
   status,
   body: { error: { code, message } satisfies ErrorBody },
 });
+/** The words of backend/sma/db.py. */
+const outdated = (): Reply =>
+  fail(
+    409,
+    "release_outdated",
+    "This release was saved before we checked which package and version its files are. " +
+      "Compare the two versions again, then approve the changes again",
+  );
+/** The words of backend/sma/api/views.py. */
+const outdatedRun = (id = ""): Reply =>
+  fail(
+    409,
+    "release_outdated",
+    "This run used a release that was saved before we checked which package and version its files are, " +
+      `so it can only be listed. Nothing was deleted: if it wrote a patch, that is still in runs/${id} in the data folder. ` +
+      "Compare the two versions again and start a new run to see a current result",
+  );
+const WRONG_FILE: Detection = {
+  id: "det_wrongfile01",
+  provider: "acmepay",
+  from_version: "4.2.0",
+  to_version: "5.0.1",
+  status: "failed",
+  created_at: NOW,
+  release_id: null,
+  error: {
+    code: "artifact_identity",
+    message: "the new file is not proved to be acmepay 5.0.1: it states the version '5.0.0', not '5.0.1'",
+  },
+};
 const ok = (body: unknown, status = 200): Reply => ({ status, body });
 
 function sdkRelease(): ReleaseDetail {
   const summary = loadSample<ReleaseListResponse>("release_list_response.items").releases[1];
-  const release = loadSample<{ changes: ChangeSpec[] }>("release.ts_sdk");
+  const release = loadSample<{
+    changes: ChangeSpec[];
+    from_identity: ArtifactIdentity;
+    to_identity: ArtifactIdentity;
+  }>("release.ts_sdk");
   if (!summary) throw new Error("the release list sample has no second release");
   return {
     summary,
+    from_identity: release.from_identity,
+    to_identity: release.to_identity,
     crosscheck_notes: [],
     changes: release.changes.map((change) => ({
       change,
@@ -66,6 +104,7 @@ export class MockApi {
   private readonly scenario: Scenario;
   private readonly status: StatusResponse;
   private readonly detections: Detection[];
+  private readonly outdated: ReleaseListResponse["outdated"];
   private readonly pulls: PullRequestView[];
   private readonly planned = new Map<string, RunDetail>();
   private killSwitch: StatusResponse["kill_switch"];
@@ -94,6 +133,16 @@ export class MockApi {
       : ["running", "verified", "draft", "patch_only", "report_only", "rejected", "tool_error"].map((name) =>
           loadSample<RunDetail>(`run_detail.${name}`),
         );
+    this.outdated = [];
+    if (scenario === "outdated") {
+      this.outdated = loadSample<ReleaseListResponse>("release_list_response.outdated").outdated;
+      this.releases = [];
+      this.detections = [WRONG_FILE];
+      const release_id = this.outdated[0]?.id ?? "";
+      this.runs = this.runs
+        .filter((detail) => !isActive(detail.run))
+        .map((detail) => ({ ...detail, run: { ...detail.run, release_id } }));
+    }
     if (this.killSwitch.engaged) this.stopRuns();
   }
 
@@ -115,10 +164,12 @@ export class MockApi {
         return ok({
           releases: this.releases.map((release) => release.summary),
           detections: this.detections,
+          outdated: this.outdated,
         } satisfies ReleaseListResponse);
       case "POST releases/:id":
         return this.detect(body as DetectRequest);
       case "GET releases/:id":
+        if (this.isOutdated(id)) return outdated();
         return this.find(this.releases.find((release) => release.summary.id === id));
       case "POST changes/:id/decision":
         return this.decide(id ?? "", body as DecisionRequest);
@@ -131,10 +182,12 @@ export class MockApi {
       case "POST runs":
         return this.createRun(body as RunCreateRequest);
       case "GET runs/:id":
+        if (this.isRunOutdated(id)) return outdatedRun(id);
         return this.find(this.runs.find((detail) => detail.run.id === id));
       case "POST runs/:id/cancel":
         return this.cancel(id ?? "");
       case "GET runs/:id/pull-request":
+        if (this.isRunOutdated(id)) return outdatedRun(id);
         return this.find(this.pulls.find((pull) => pull.run_id === id));
       case "GET evals":
         return ok(
@@ -143,6 +196,14 @@ export class MockApi {
       default:
         return fail(404, "not_found", "There is nothing at this address");
     }
+  }
+
+  private isOutdated(releaseId: string | undefined): boolean {
+    return this.outdated.some((release) => release.id === releaseId);
+  }
+
+  private isRunOutdated(runId: string | undefined): boolean {
+    return this.isOutdated(this.runs.find((detail) => detail.run.id === runId)?.run.release_id);
   }
 
   private find(found: unknown): Reply {
@@ -227,6 +288,7 @@ export class MockApi {
   }
 
   private createRun(request: RunCreateRequest): Reply {
+    if (this.isOutdated(request.release_id)) return outdated();
     const repo = this.repos.find((view) => view.repo.id === request.repo_id);
     const release = this.releases.find((item) => item.summary.id === request.release_id);
     if (!repo || !release) return this.find(undefined);

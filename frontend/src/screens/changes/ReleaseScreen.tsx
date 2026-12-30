@@ -18,6 +18,7 @@ import {
   Table,
 } from "../../ui/index.ts";
 import { DecisionBadge } from "./DecisionBadge.tsx";
+import { FileIdentity } from "./FileIdentity.tsx";
 import { ReleaseName } from "./ReleaseName.tsx";
 import { StartRun } from "./StartRun.tsx";
 import { canApprove, FIX_WORDS, isWaiting, placeOf, releaseName, SURFACE_WORDS } from "./words.ts";
@@ -58,7 +59,8 @@ export function ReleaseScreen({ releaseId }: { readonly releaseId: string }) {
   );
 }
 
-function Release({ release: { summary, changes, crosscheck_notes: notes } }: { readonly release: ReleaseDetail }) {
+function Release({ release }: { readonly release: ReleaseDetail }) {
+  const { summary, changes, crosscheck_notes: notes } = release;
   const waiting = changes.filter(isWaiting);
   const decided = changes.filter((view) => canApprove(view.change) && view.approval !== null);
   const manual = changes.filter((view) => !canApprove(view.change));
@@ -116,6 +118,7 @@ function Release({ release: { summary, changes, crosscheck_notes: notes } }: { r
           <StartRun releaseId={summary.id} />
         </Section>
       )}
+      <FileIdentity release={release} />
     </>
   );
 }

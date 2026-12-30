@@ -15,6 +15,7 @@ from sma.detect.findings import Finding, Findings
 from sma.detect.load import Document
 from sma.detect.schema_diff import Place, SchemaDiff
 from sma.detect.schema_view import Placed, describe, resolve, view
+from sma.errors import InvalidSpec
 
 METHODS = ("get", "post", "put", "patch", "delete", "head", "options")
 Operation = dict[str, Any]
@@ -22,6 +23,8 @@ OpKey = tuple[str, str]  # method, path without parameter names
 
 
 def diff_documents(old: Document, new: Document) -> Findings:
+    for clash in (*old.clashes, *new.clashes):  # only one of the two was kept, so a change could be missed
+        raise InvalidSpec(f"two keys in one object both read as {ascii(clash[:80])}")
     return _OpenApiDiff(old, new).run()
 
 

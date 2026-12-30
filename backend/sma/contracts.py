@@ -12,6 +12,7 @@ import base64
 import binascii
 import hashlib
 import json
+import re
 from collections.abc import Iterable, Sequence
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -101,9 +102,15 @@ def _short_id(prefix: str, *parts: Any) -> str:
 
 
 def compute_release_id(
-    provider: str, package: str, surface: str, from_version: str, to_version: str, from_sha: str, to_sha: str
+    provider: str,
+    package: str,
+    surface: str,
+    from_identity: "ArtifactIdentity",
+    to_identity: "ArtifactIdentity",
 ) -> str:
-    return _short_id("rel", provider, package, surface, from_version, to_version, from_sha, to_sha)
+    """Covers what both artifacts proved to be. Every change fingerprint covers this ID in turn."""
+    sides = [identity.model_dump(mode="json") for identity in (from_identity, to_identity)]
+    return _short_id("rel", provider, package, surface, *sides)
 
 
 def compute_site_id(change_id: str, path: str, start_byte: int, end_byte: int) -> str:
@@ -563,6 +570,34 @@ def make_change(body: ChangeBody) -> ChangeSpec:
     return ChangeSpec(**fields, id=compute_change_id(body), fingerprint=compute_fingerprint(body))
 
 
+IdentityMethod = Literal["wheel_metadata", "npm_package_json", "openapi_info", "catalog_hash"]
+_IDENTITY_METHODS: Final[dict[str, IdentityMethod]] = {
+    "openapi": "openapi_info",
+    "python_sdk": "wheel_metadata",
+    "ts_sdk": "npm_package_json",
+}
+
+
+class ArtifactIdentity(Contract):
+    """What one artifact proved to be before it was compared.
+
+    Every method but `catalog_hash` repeats what the file says about itself. That rules out a mix-up. It does
+    not prove who published the file.
+    """
+
+    method: IdentityMethod
+    # `openapi_info`: the title in the file. `catalog_hash`: `Release.package`. SDKs: the package name, for
+    # Python in its normalised form (PEP 503).
+    name: ShortText
+    version: ShortText
+    sha256: Sha256
+
+
+def _python_name(package: str) -> str:
+    """The one spelling of a Python package name (PEP 503)."""
+    return re.sub(r"[-_.]+", "-", package).lower()
+
+
 class Release(Contract):
     """One provider package moving between two versions, on one surface."""
 
@@ -574,6 +609,8 @@ class Release(Contract):
     to_version: ShortText
     from_sha: Sha256  # artifact: old spec file, wheel or npm tarball
     to_sha: Sha256
+    from_identity: ArtifactIdentity
+    to_identity: ArtifactIdentity
     # Prefix of every raw HTTP call, such as "https://api.example.com/v1". Required for openapi.
     base_urls: tuple[HttpsUrl, ...] = ()
     effective_at: UtcTime | None = None
@@ -582,17 +619,27 @@ class Release(Contract):
 
     @model_validator(mode="after")
     def _check(self) -> Self:
+        for identity, version, sha256 in (
+            (self.from_identity, self.from_version, self.from_sha),
+            (self.to_identity, self.to_version, self.to_sha),
+        ):
+            if (identity.version, identity.sha256) != (version, sha256):
+                raise ValueError("an identity must match the version and hash of its artifact")
+            if identity.method not in ("catalog_hash", _IDENTITY_METHODS[self.surface]):
+                raise ValueError("an identity must be proved in the way that fits the surface")
+        if (self.from_identity.method, self.from_identity.name) != (
+            self.to_identity.method,
+            self.to_identity.name,
+        ):
+            raise ValueError("both artifacts must be the same package")
         expected = compute_release_id(
-            self.provider,
-            self.package,
-            self.surface,
-            self.from_version,
-            self.to_version,
-            self.from_sha,
-            self.to_sha,
+            self.provider, self.package, self.surface, self.from_identity, self.to_identity
         )
         if self.id != expected:
             raise ValueError("id does not match the release")
+        names = {"openapi_info": self.from_identity.name, "wheel_metadata": _python_name(self.package)}
+        if self.from_identity.name != names.get(self.from_identity.method, self.package):
+            raise ValueError("the proved name must be the package of the release")
         if self.surface == "openapi" and not self.base_urls:
             raise ValueError("an openapi release needs base_urls")
         _unique([change.id for change in self.changes], "change id")
@@ -1349,7 +1396,8 @@ class ErrorBody(Contract):
 
 
 class ErrorResponse(Contract):
-    """Codes: not_found, invalid_request, stale_fingerprint (409), run_active (409), forbidden_host,
+    """Codes: not_found, invalid_request, stale_fingerprint (409), run_active (409), release_outdated
+    (409), forbidden_host,
     forbidden_origin, missing_client_header, kill_switch_engaged (409), internal_error."""
 
     error: ErrorBody
@@ -1451,9 +1499,22 @@ class Detection(Contract):
         return self
 
 
+class OutdatedRelease(Contract):
+    """Saved before artifacts had to prove their identity. It is kept, but has to be detected again."""
+
+    id: ReleaseId
+    provider: Slug
+    package: ShortText
+    from_version: ShortText
+    to_version: ShortText
+    created_at: UtcTime
+    compared_again: bool  # a usable release has the same package, surface and versions
+
+
 class ReleaseListResponse(Contract):
     releases: tuple[ReleaseSummary, ...]
     detections: tuple[Detection, ...] = ()  # not finished, or failed
+    outdated: tuple[OutdatedRelease, ...] = ()  # cannot be opened, approved or run
 
 
 class ChangeView(Contract):
@@ -1475,6 +1536,8 @@ class ChangeView(Contract):
 
 class ReleaseDetail(Contract):
     summary: ReleaseSummary
+    from_identity: ArtifactIdentity
+    to_identity: ArtifactIdentity
     crosscheck_notes: tuple[Detail, ...]
     changes: tuple[ChangeView, ...]
 

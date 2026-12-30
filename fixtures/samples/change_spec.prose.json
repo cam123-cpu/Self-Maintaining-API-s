@@ -1,5 +1,5 @@
 {
-  "release_id": "rel_e69584b03bb9f04c",
+  "release_id": "rel_b1f20dbc824d7c7d",
   "surface": "openapi",
   "kind": "behavior.changed",
   "location": {
@@ -25,6 +25,6 @@
       "url": "https://docs.acmepay.example/changelog/2026-10-01"
     }
   ],
-  "id": "chg_77370a2938a3bc9e",
-  "fingerprint": "69bb30a8adac73a72d16f6234ad2bb6e6952e363d6faf221b2bc4a40796e2131"
+  "id": "chg_e64afacab1281c0a",
+  "fingerprint": "cee0e85ceaf2b33e395c518befa71113f153cbd65053d16341c0bd15bd3036ad"
 }

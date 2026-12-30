@@ -151,8 +151,19 @@ def detect(
     return app.db.release(done.release_id)[0]
 
 
+_PROOFS = {
+    "wheel_metadata": "as its METADATA says",
+    "npm_package_json": "as its package.json says",
+    "openapi_info": "as the file itself says",
+    "catalog_hash": "the exact file in our catalog",
+}
+
+
 def show_release(release: Release) -> None:
     say(f"{release.id}  {release.package} {release.from_version} -> {release.to_version}")
+    for age, identity in (("old", release.from_identity), ("new", release.to_identity)):
+        proof = _PROOFS[identity.method]
+        say(f"  {age} file: {identity.name} {identity.version}, {proof}, SHA-256 {identity.sha256[:16]}")
     for change in release.changes:
         how = "codemod" if change.transform else "stated" if change.replacement else "report"
         say(f"  {change.contract_effect:12} {how:8} {change_title(change)}")

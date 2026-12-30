@@ -18,7 +18,12 @@ def job(folder: Path, old: bytes, new: bytes, **extra: Any) -> dict[str, Any]:
     for name, data in (("old", old), ("new", new)):
         path = folder / f"{name}.json"
         path.write_bytes(data)
-        sources[name] = {"path": str(path), "sha256": hashlib.sha256(data).hexdigest()}
+        expected = {"identity": "declared", "name": "t", "title": "t", "version": "1", "base_urls": []}
+        sources[name] = {
+            "path": str(path),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "expected": expected,
+        }
     return {"kind": "openapi", "import_name": None, "probes": [], "work_dir": str(folder), **sources, **extra}
 
 

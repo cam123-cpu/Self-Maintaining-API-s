@@ -1,4 +1,4 @@
-import type { ChangeKind, ChangeSpec, ChangeView, ReleaseSummary, Surface } from "../../api/types.ts";
+import type { ChangeKind, ChangeSpec, ChangeView, IdentityMethod, ReleaseSummary, Surface } from "../../api/types.ts";
 import { visibleText } from "../../ui/index.ts";
 
 export const SURFACE_WORDS: Record<Surface, string> = {
@@ -11,6 +11,14 @@ export const FIX_WORDS: Record<ChangeView["fixability"], string> = {
   codemod: "Automatic",
   model: "Needs AI",
   report: "By hand",
+};
+
+/** How we know which package and version a file is. None of these says who published it. */
+export const IDENTITY_WORDS: Record<IdentityMethod, string> = {
+  wheel_metadata: "Stated by the file, in METADATA",
+  npm_package_json: "Stated by the file, in package.json",
+  openapi_info: "Stated by the file, in info",
+  catalog_hash: "SHA-256 matches our catalog",
 };
 
 export const KIND_WORDS: Record<ChangeKind, string> = {

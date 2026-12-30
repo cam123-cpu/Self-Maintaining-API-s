@@ -182,6 +182,20 @@ export interface EffectCount {
   readonly count: number;
 }
 
+export const IDENTITY_METHODS = ["wheel_metadata", "npm_package_json", "openapi_info", "catalog_hash"] as const;
+export type IdentityMethod = OneOf<typeof IDENTITY_METHODS>;
+
+/**
+ * What one file proved to be before it was compared. Every method but `catalog_hash` repeats what the file
+ * says about itself. None of them proves who published the file.
+ */
+export interface ArtifactIdentity {
+  readonly method: IdentityMethod;
+  readonly name: string;
+  readonly version: string;
+  readonly sha256: string;
+}
+
 export interface ReleaseSummary {
   readonly id: string;
   readonly provider: string;
@@ -214,10 +228,24 @@ export interface Detection {
   readonly error: ErrorBody | null;
 }
 
+/** Saved before files had to prove their identity. It is kept, but the versions have to be compared again. */
+export interface OutdatedRelease {
+  readonly id: string;
+  readonly provider: string;
+  readonly package: string;
+  readonly from_version: string;
+  readonly to_version: string;
+  readonly created_at: string;
+  /** A usable release has the same package, surface and versions, so nothing is left to do. */
+  readonly compared_again: boolean;
+}
+
 export interface ReleaseListResponse {
   readonly releases: readonly ReleaseSummary[];
   /** Not finished, or failed. */
   readonly detections: readonly Detection[];
+  /** Cannot be opened, approved or run. */
+  readonly outdated: readonly OutdatedRelease[];
 }
 
 export interface ChangeView {
@@ -229,6 +257,8 @@ export interface ChangeView {
 
 export interface ReleaseDetail {
   readonly summary: ReleaseSummary;
+  readonly from_identity: ArtifactIdentity;
+  readonly to_identity: ArtifactIdentity;
   readonly crosscheck_notes: readonly string[];
   readonly changes: readonly ChangeView[];
 }
